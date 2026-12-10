@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sistem Analitik Pentaksiran, SKPK 2.0 & OPR — Prasekolah Bestari</title>
+<title>PORTAL PRASEKOLAH BESTARI</title>
 <style>
   :root {
     --bg-base: #f4f8fb;
@@ -1329,6 +1329,32 @@
       height: 280mm !important;
     }
   }
+
+  /* ==========================================================================
+     MOD KUNCI KETAT PORTAL IBU BAPA (HANYA PAPAR PENCAPAIAN ANAK SENDIRI SAHAJA)
+     ========================================================================== */
+  body.parent-strict-lock .sidebar,
+  body.parent-strict-lock .topbar,
+  body.parent-strict-lock .main-wrapper,
+  body.parent-strict-lock .role-gate-overlay,
+  body.parent-strict-lock .modal-backdrop,
+  body.parent-strict-lock .parent-close-teacher-btn {
+    display: none !important;
+  }
+  body.parent-strict-lock #parentPortalOverlay {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 48%, #065f46 100%) !important;
+    padding: 18px 12px 42px !important;
+    z-index: 99999 !important;
+  }
+  body.parent-strict-lock .parent-card {
+    max-width: 720px !important;
+    border: 2px solid rgba(255,255,255,0.95) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35) !important;
+  }
+
 </style>
 
 <!-- Enjin Penjana Kod QR (Offline SVG Matrix + Sokongan Imbasan Telefon Pintar) -->
@@ -1539,7 +1565,7 @@ const MiniQR = (function() {
     <button type="button" class="btn btn-glass" style="position:absolute; top:14px; right:14px; padding:4px 10px; font-size:0.75rem;" onclick="closeRoleGateModal()">Tutup ✕</button>
     <div style="display:flex; justify-content:center; gap:12px; margin-bottom:12px;" id="gateLogosWrap"></div>
     <div style="font-size:0.72rem; font-weight:800; color:var(--emerald-dark); letter-spacing:0.06em; text-transform:uppercase;">Kementerian Pendidikan Malaysia • SK Pasir Kubu (ABA 8239)</div>
-    <h2 style="font-size:1.22rem; font-weight:800; color:var(--slate-900); margin-top:4px;">Dashboard Prasekolah Bestari (Sesi 2027)</h2>
+    <h2 style="font-size:1.22rem; font-weight:800; color:var(--slate-900); margin-top:4px;">PORTAL PRASEKOLAH BESTARI</h2>
     <p style="font-size:0.81rem; color:var(--slate-600); margin-top:4px;">Sila pilih peranan akses anda untuk meneruskan:</p>
 
     <div class="role-choice-grid" id="roleChoiceStep">
@@ -1577,7 +1603,7 @@ const MiniQR = (function() {
       </div>
     </div>
     <div style="margin-top:14px; padding-top:10px; border-top:1px dashed #cbd5e1; font-size:0.71rem; color:var(--slate-500);">
-      SK Pasir Kubu (ABA 8239) • Prasekolah Bestari • Sesi 2027 (16 Murid)
+      SK Pasir Kubu (ABA 8239) • Prasekolah Bestari • Kemaskini Berterusan (16 Murid)
     </div>
   </div>
 </div>
@@ -1709,8 +1735,8 @@ const MiniQR = (function() {
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
       <div class="page-title">
-        <h2 id="headerTitle">Dashboard Utama — Prasekolah Bestari</h2>
-        <p id="headerDesc">Sesi 2027 • 16 Murid • Kurikulum Prasekolah 2026, Tapak SKPK 2.0 &amp; OPR</p>
+        <h2 id="headerTitle">PORTAL PRASEKOLAH BESTARI</h2>
+        <p id="headerDesc">16 Murid • Kurikulum Prasekolah 2026, Tapak SKPK 2.0 &amp; OPR</p>
       </div>
     </div>
 
@@ -1758,6 +1784,10 @@ const MiniQR = (function() {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         Skala Gred
       </button>
+      <button type="button" class="btn btn-emerald" onclick="openBackupModal()" title="Muat turun salinan backup penuh (2026, 2027, 2028) atau pulihkan backup sedia ada">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Backup &amp; Restore
+      </button>
       <button class="btn btn-glass" onclick="exportFilteredCSV()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Eksport CSV
@@ -1777,7 +1807,7 @@ const MiniQR = (function() {
         <div>
           <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.06em; color:#6ee7b7; text-transform:uppercase;">Kementerian Pendidikan Malaysia • Unit Prasekolah</div>
           <h2 style="font-size:1.18rem; font-weight:800; letter-spacing:-0.01em; color:#ffffff; margin-top:2px;">SEKOLAH KEBANGSAAN PASIR KUBU (ABA 8239)</h2>
-          <div style="font-size:0.82rem; color:#e0f2fe; margin-top:2px;"><strong>Kelas:</strong> Prasekolah Bestari &nbsp;•&nbsp; <strong>Sesi Persekolahan:</strong> 2027 &nbsp;•&nbsp; <strong>Enrolmen:</strong> 16 Murid (4+ &amp; 5+)</div>
+          <div style="font-size:0.82rem; color:#e0f2fe; margin-top:2px;"><strong>Kelas:</strong> Prasekolah Bestari &nbsp;•&nbsp; <strong>Enrolmen:</strong> 16 Murid (4+ &amp; 5+) &nbsp;•&nbsp; <strong>Kemaskini Berterusan:</strong> 2026 – 2028+</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:9px;">
             <span class="hero-pill">Kurikulum Prasekolah 2026</span>
             <span class="hero-pill">Instrumen SKPK 2.0</span>
@@ -1814,9 +1844,12 @@ const MiniQR = (function() {
 
       <div class="filter-grid">
         <div class="filter-group">
-          <label for="fYear">Sesi Persekolahan</label>
+          <label for="fYear">Tahun Rekod</label>
           <select id="fYear" class="filter-select" onchange="applyFilters()">
-            <option value="2027" selected>Sesi 2027</option>
+            <option value="ALL" selected>Semua Tahun (2026–2028)</option>
+            <option value="2026">Tahun 2026</option>
+            <option value="2027">Tahun 2027</option>
+            <option value="2028">Tahun 2028</option>
           </select>
         </div>
         <div class="filter-group">
@@ -2421,7 +2454,7 @@ MOHAMAD AISY RAYYAN BIN MOHAMAD AZRUL FIRDAUS   19/20   95%"></textarea>
         <div class="card-header">
           <div>
             <div class="card-title">Kad Kod QR Prestasi Murid Untuk Ibu Bapa (1 Murid = 1 Kod QR)</div>
-            <div class="card-subtitle">Ibu bapa boleh mengimbas (scan) Kod QR anak menggunakan kamera telefon pintar untuk terus melihat prestasi IPPK, rekod bacaan &amp; kehadiran</div>
+            <div class="card-subtitle">Setiap Kod QR dikunci privasi secara individu — ibu bapa hanya boleh melihat laporan pencapaian, bacaan &amp; kehadiran anak sendiri sahaja (tidak boleh mengakses rekod murid lain atau menu portal guru)</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
             <div style="display:flex; align-items:center; gap:6px;">
@@ -2461,7 +2494,10 @@ MOHAMAD AISY RAYYAN BIN MOHAMAD AZRUL FIRDAUS   19/20   95%"></textarea>
           <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
             <button class="btn btn-emerald" onclick="saveAllSkpkToLocal()">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
-              Simpan Semua Data SKPK
+              Simpan Semua Data
+            </button>
+            <button type="button" class="btn btn-glass" onclick="openBackupModal()">
+              Backup / Restore Fail
             </button>
             <button class="btn btn-glass" onclick="exportSkpkCSV()">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -3483,6 +3519,43 @@ Peralatan pakai buang mesra alam & apron murid | 16 unit | 40.00</textarea>
   </div>
 </div>
 
+
+<!-- Modal Backup & Restore Data Sistem (2026 - 2028) -->
+<div class="modal-backdrop" id="backupModal">
+  <div class="modal-box" style="max-width:560px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="font-size:1.05rem; font-weight:800; color:var(--slate-900);">Backup &amp; Restore Data Portal Prasekolah Bestari</h3>
+      <button type="button" class="btn btn-glass" style="padding:4px 10px;" onclick="closeBackupModal()">Tutup</button>
+    </div>
+    <p style="font-size:0.8rem; color:var(--slate-600); margin-bottom:14px;">
+      Simpan salinan sandaran (<strong>Backup JSON</strong>) semua rekod merentas tahun <strong>2026, 2027 &amp; 2028</strong> (SKPK 2.0, markah murid, kehadiran idMe, rekod bacaan, portfolio, log surat, fail pengurusan &amp; OPR) ke dalam peranti atau Google Drive anda supaya data sentiasa selamat apabila berpindah komputer atau pelayar.
+    </p>
+
+    <div style="display:grid; grid-template-columns:1fr; gap:12px;">
+      <div style="padding:14px; border-radius:14px; background:rgba(16,185,129,0.08); border:1.5px solid rgba(16,185,129,0.28);">
+        <div style="font-size:0.86rem; font-weight:800; color:var(--emerald-dark); margin-bottom:4px;">1. Muat Turun Fail Backup Penuh (.JSON)</div>
+        <p style="font-size:0.76rem; color:var(--slate-600); margin-bottom:10px;">Simpan semua perubahan terkini ke dalam satu fail backup bertarikh hari ini.</p>
+        <button type="button" class="btn btn-emerald" style="width:100%; justify-content:center;" onclick="downloadFullSystemBackup()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Muat Turun Backup Sekarang (.JSON)
+        </button>
+      </div>
+
+      <div style="padding:14px; border-radius:14px; background:rgba(37,99,235,0.07); border:1.5px solid rgba(37,99,235,0.25);">
+        <div style="font-size:0.86rem; font-weight:800; color:var(--blue); margin-bottom:4px;">2. Pulihkan (Restore) Daripada Fail Backup</div>
+        <p style="font-size:0.76rem; color:var(--slate-600); margin-bottom:10px;">Pilih fail backup <code>.json</code> yang pernah disimpan sebelum ini untuk memulihkan semua rekod ke dalam portal ini.</p>
+        <input type="file" id="restoreBackupFileInput" accept=".json,application/json" style="display:none;" onchange="restoreFullSystemBackup(event)">
+        <button type="button" class="btn btn-primary" style="width:100%; justify-content:center;" onclick="document.getElementById('restoreBackupFileInput').click()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Muat Naik &amp; Pulihkan Fail Backup (.JSON)
+        </button>
+      </div>
+    </div>
+
+    <div id="backupLastSavedInfo" style="margin-top:12px; font-size:0.75rem; color:var(--slate-500); text-align:center;"></div>
+  </div>
+</div>
+
 <!-- Modal Kemaskini Markah & Umur Murid -->
 <div class="modal-backdrop" id="scoreModal">
   <div class="modal-box">
@@ -3777,7 +3850,21 @@ let SKPK_DATA = {
       { item: '3. Bilangan jenis alat permainan luar yang berfungsi dan selamat digunakan', val: 3 },
       { item: '4. Bilangan jenis peralatan sokongan berfungsi bagi MBK (Tidak Berkenaan)', val: 0 },
       { item: '5. Bilangan jenis alat muzik yang berfungsi di kelas prasekolah', val: 3 },
-      { item: '6. Bilangan perjumpaan formal dengan ibu bapa/penjaga melaporkan perkembangan murid', val: 2 }
+      { item: '6. Bilangan perjumpaan formal dengan ibu bapa/penjaga melaporkan perkembangan murid', val: 2 },
+      { item: '7. Peratus murid memperoleh Tahap Penguasaan 2 dan Tahap Penguasaan 3 dalam bidang pembelajaran:', val: '', isHeader: true },
+      { item: '   i. Bidang Pembelajaran Sosioemosi', val: 0, wajaran: 0, isPercent: true },
+      { item: '   ii. Bidang Pembelajaran Fizikal dan Kesejahteraan Diri', val: 0, wajaran: 0, isPercent: true },
+      { item: '   iii. Bidang Pembelajaran Kerohanian, Nilai dan Kewarganegaraan : Pendidikan Islam/Pendidikan Moral.*', val: 0, wajaran: 0, isPercent: true },
+      { item: '   iv. Bidang Pembelajaran Kerohanian, Nilai dan Kewarganegaraan : Pendidikan Kewarganegaraan.*', val: 0, wajaran: 0, isPercent: true },
+      { item: '   v. Bidang Pembelajaran Bahasa dan Literasi : Bahasa Melayu.*', val: 0, wajaran: 0, isPercent: true },
+      { item: '   vi. Bidang Pembelajaran Bahasa dan Literasi : Bahasa Inggeris.', val: 0, wajaran: 0, isPercent: true },
+      { item: '   vii. Bidang Pembelajaran Bahasa dan Literasi : Bahasa Cina/Bahasa Tamil.', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true },
+      { item: '   viii. Bidang Pembelajaran Kognitif.', val: 0, wajaran: 0, isPercent: true },
+      { item: '   ix. Bidang Pembelajaran Kreativiti dan Estetika.', val: 0, wajaran: 0, isPercent: true },
+      { item: '   x. Peratus Murid Berkeperluan Pendidikan Khas (MBPK) yang menguasai Bidang Pembelajaran Pengurusan Diri.', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true },
+      { item: '   xi. Peratus Murid Berkeperluan Pendidikan Khas (MBPK) yang menguasai Bidang Pembelajaran Kemahiran Asas Ketidakupayaan : Bahasa Isyarat.', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true },
+      { item: '   xii. Peratus Murid Berkeperluan Pendidikan Khas (MBPK) yang menguasai Bidang Pembelajaran Kemahiran Asas Ketidakupayaan : Braille.', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true },
+      { item: '   xiii. Peratus Murid Berkeperluan Pendidikan Khas (MBPK) yang menguasai Bidang Pembelajaran Kemahiran Asas Ketidakupayaan : Orientasi dan Mobiliti (O&M).', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true }
     ],
     subjective: [
       { no: 'PS 1', label: 'Dokumen Kurikulum Prasekolah Kebangsaan (KPK)', items: ['Dokumen KPK terkini (Kurikulum Prasekolah 2026)', 'Surat Pekeliling Ikhtisas (SPI) atau surat siaran berkaitan yang berkuat kuasa', 'Buku Panduan Guru Pelaksanaan KPK terkini', 'Dokumen tambahan terbitan KPM/pihak luar berkaitan prasekolah'], score: 4 },
@@ -3879,9 +3966,28 @@ function createBlankOrSessionSkpk(templateData, yearStr) {
   if (yearStr === '2026' || yearStr === '2028') {
     clone.dk1.scorePct = 0;
     ['dk2', 'dk3', 'dk4', 'dk5'].forEach(dk => {
-      clone[dk].objective.forEach(o => { o.val = 0; });
+      clone[dk].objective.forEach(o => {
+        if (o.isHeader) o.val = '';
+        else if (o.isNA) { o.val = 'TIDAK BERKENAAN'; o.wajaran = '-'; }
+        else { o.val = 0; if (o.wajaran !== undefined) o.wajaran = 0; }
+      });
       clone[dk].subjective.forEach(s => { s.score = 0; s.note = ''; });
     });
+    if (yearStr === '2026') {
+      const setObj2026 = (prefix, pctVal, wajVal) => {
+        const found = clone.dk3.objective.find(x => x.item.trim().startsWith(prefix));
+        if (found) { found.val = pctVal; found.wajaran = wajVal; }
+      };
+      setObj2026('i.', 100, 1);
+      setObj2026('ii.', 100, 1);
+      setObj2026('iii.', 56, 0.56);
+      setObj2026('iv.', 100, 1);
+      setObj2026('v.', 75, 1.5);
+      setObj2026('vi.', 56, 0.56);
+      setObj2026('vii.', 'TIDAK BERKENAAN', '-');
+      setObj2026('viii.', 81, 1.62);
+      setObj2026('ix.', 100, 1);
+    }
     clone.dk2.awards = [];
     clone.dk2.selectionMeetingDate = yearStr === '2026' ? '10 Julai 2025' : '10 Julai 2027';
     clone.takwim.forEach(t => { t.m = [0,0,0,0,0,0,0,0,0,0,0,0]; });
@@ -4909,11 +5015,32 @@ function setSkpkSubjectiveScore(dkKey, idx, val) {
 
 function renderSkpkDimensionChecklist(dkKey) {
   const dim = SKPK_DATA[dkKey];
-  const objRows = dim.objective.map((o, idx) => `
-    <tr>
+  const hasWajaran = dim.objective.some(o => o.isPercent || o.isNA || o.isHeader);
+  const objRows = dim.objective.map((o, idx) => {
+    if (o.isHeader) {
+      return `<tr style="background:#f1f5f9;">
+        <td colspan="${hasWajaran ? 3 : 2}" style="font-size:0.8rem; font-weight:800; color:var(--blue);">${o.item}</td>
+      </tr>`;
+    }
+    if (o.isNA) {
+      return `<tr>
+        <td style="font-size:0.78rem; padding-left:18px;">${o.item}</td>
+        <td colspan="${hasWajaran ? 2 : 1}" style="text-align:center;"><span class="badge badge-amber" style="font-size:0.7rem;">TIDAK BERKENAAN</span></td>
+      </tr>`;
+    }
+    if (o.isPercent) {
+      return `<tr>
+        <td style="font-size:0.78rem; padding-left:18px;">${o.item}</td>
+        <td style="width:92px;"><input type="number" step="any" class="filter-input" style="padding:4px 6px; width:78px; font-weight:700;" value="${o.val}" onchange="SKPK_DATA['${dkKey}'].objective[${idx}].val=Number(this.value)||0; saveAllSkpkToLocal(true);"></td>
+        <td style="width:88px;"><input type="number" step="0.01" class="filter-input" style="padding:4px 6px; width:74px; font-weight:700; color:var(--violet);" value="${o.wajaran ?? 0}" onchange="SKPK_DATA['${dkKey}'].objective[${idx}].wajaran=Number(this.value)||0; saveAllSkpkToLocal(true);"></td>
+      </tr>`;
+    }
+    return `<tr>
       <td style="font-size:0.79rem;">${o.item}</td>
-      <td style="width:100px;"><input type="number" class="filter-input" style="padding:4px 7px; width:82px;" value="${o.val}" onchange="SKPK_DATA['${dkKey}'].objective[${idx}].val=Number(this.value)||0; saveAllSkpkToLocal(true);"></td>
-    </tr>`).join('');
+      <td style="width:92px;"><input type="number" class="filter-input" style="padding:4px 7px; width:78px;" value="${o.val}" onchange="SKPK_DATA['${dkKey}'].objective[${idx}].val=Number(this.value)||0; saveAllSkpkToLocal(true);"></td>
+      ${hasWajaran ? '<td style="text-align:center; color:var(--slate-400);">-</td>' : ''}
+    </tr>`;
+  }).join('');
 
   const subjRows = dim.subjective.map((s, idx) => `
     <tr>
@@ -4938,7 +5065,7 @@ function renderSkpkDimensionChecklist(dkKey) {
       <p style="font-size:0.76rem; color:var(--slate-500);">Skala Skor: <strong>4</strong> = Dilaksanakan Sepenuhnya • <strong>3</strong> = Baik • <strong>2</strong> = Sederhana • <strong>1</strong> = Minimum • <strong>0</strong> = Tidak Dilaksanakan</p>
     </div>
     <div class="grid-2">
-      <div class="table-wrap"><table><thead><tr><th>Petunjuk Objektif (A)</th><th>Bilangan</th></tr></thead><tbody>${objRows}</tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Petunjuk Objektif (A)</th><th>${hasWajaran ? 'Bil / %' : 'Bilangan'}</th>${hasWajaran ? '<th>Skor</th>' : ''}</tr></thead><tbody>${objRows}</tbody></table></div>
       <div class="table-wrap"><table><thead><tr><th>Kod</th><th>Petunjuk Subjektif &amp; Senarai Semak Kriteria (B)</th><th>Skor (0–4)</th></tr></thead><tbody>${subjRows}</tbody></table></div>
     </div>`;
 }
@@ -5579,6 +5706,79 @@ function deleteKpmRefDocSlot(idx) {
   renderSkpkTabContent();
 }
 
+
+function openBackupModal() {
+  saveAllSkpkToLocal(true);
+  const infoEl = document.getElementById('backupLastSavedInfo');
+  if (infoEl) {
+    infoEl.textContent = 'Status: Semua rekod semasa (2026, 2027 & 2028) telah diselaraskan dan sedia untuk dimuat turun.';
+  }
+  document.getElementById('backupModal').classList.add('open');
+}
+
+function closeBackupModal() {
+  document.getElementById('backupModal').classList.remove('open');
+}
+
+function downloadFullSystemBackup() {
+  saveAllSkpkToLocal(true);
+  try {
+    const raw = localStorage.getItem('PRASEKOLAH_BESTARI_2027_DATA_V2') || '{}';
+    const logos = localStorage.getItem('PRASEKOLAH_BESTARI_OPR_LOGOS_V28') || '{}';
+    const backupBundle = {
+      portal: 'PORTAL PRASEKOLAH BESTARI',
+      exportedAt: new Date().toISOString(),
+      data: JSON.parse(raw),
+      logos: JSON.parse(logos)
+    };
+    const blob = new Blob([JSON.stringify(backupBundle, null, 2)], { type: 'application/json;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const dateStamp = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `Backup_Portal_Prasekolah_Bestari_${dateStamp}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    alert('Ralat semasa menjana fail backup: ' + err.message);
+  }
+}
+
+function restoreFullSystemBackup(evt) {
+  const file = evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      const dataObj = parsed.data ? parsed.data : parsed;
+      if (!dataObj || (!dataObj.skpk && !dataObj.skpkSessions && !dataObj.students)) {
+        alert('Fail yang dipilih bukan fail backup Portal Prasekolah Bestari yang sah.');
+        return;
+      }
+      if (!confirm('Pulihkan semua rekod daripada fail backup ini? Data semasa dalam pelayar akan digantikan dengan rekod backup.')) return;
+      localStorage.setItem('PRASEKOLAH_BESTARI_2027_DATA_V2', JSON.stringify(dataObj));
+      if (parsed.logos) {
+        localStorage.setItem('PRASEKOLAH_BESTARI_OPR_LOGOS_V28', JSON.stringify(parsed.logos));
+      }
+      loadFromLocal();
+      updateAll();
+      if (typeof renderAttendanceModule === 'function') renderAttendanceModule();
+      if (typeof renderReadingModule === 'function') renderReadingModule();
+      if (typeof renderSuratModule === 'function') renderSuratModule();
+      closeBackupModal();
+      alert('Semua rekod backup berjaya dipulihkan ke dalam Portal Prasekolah Bestari!');
+    } catch (err) {
+      alert('Gagal membaca fail backup: ' + err.message);
+    } finally {
+      evt.target.value = '';
+    }
+  };
+  reader.readAsText(file);
+}
+
 function saveAllSkpkToLocal(silent = false) {
   try {
     SKPK_SESSIONS[activeSkpkYear] = SKPK_DATA;
@@ -5622,7 +5822,37 @@ function loadFromLocal() {
     }
     if (parsed.skpkSessions) {
       ['2026', '2027', '2028'].forEach(yr => {
-        if (parsed.skpkSessions[yr]) SKPK_SESSIONS[yr] = parsed.skpkSessions[yr];
+        if (parsed.skpkSessions[yr]) {
+          SKPK_SESSIONS[yr] = parsed.skpkSessions[yr];
+          // Pastikan Petunjuk Objektif No. 7 (i - ix) wujud pada semua sesi
+          const objList = SKPK_SESSIONS[yr].dk3?.objective || [];
+          if (!objList.some(o => o.isHeader)) {
+            const is2026 = yr === '2026';
+            objList.push(
+              { item: '7. Peratus murid memperoleh Tahap Penguasaan 2 dan Tahap Penguasaan 3 dalam bidang pembelajaran:', val: '', isHeader: true },
+              { item: '   i. Bidang Pembelajaran Sosioemosi', val: is2026 ? 100 : 0, wajaran: is2026 ? 1 : 0, isPercent: true },
+              { item: '   ii. Bidang Pembelajaran Fizikal dan Kesejahteraan Diri', val: is2026 ? 100 : 0, wajaran: is2026 ? 1 : 0, isPercent: true },
+              { item: '   iii. Bidang Pembelajaran Kerohanian, Nilai dan Kewarganegaraan : Pendidikan Islam/Pendidikan Moral.*', val: is2026 ? 56 : 0, wajaran: is2026 ? 0.56 : 0, isPercent: true },
+              { item: '   iv. Bidang Pembelajaran Kerohanian, Nilai dan Kewarganegaraan : Pendidikan Kewarganegaraan.*', val: is2026 ? 100 : 0, wajaran: is2026 ? 1 : 0, isPercent: true },
+              { item: '   v. Bidang Pembelajaran Bahasa dan Literasi : Bahasa Melayu.*', val: is2026 ? 75 : 0, wajaran: is2026 ? 1.5 : 0, isPercent: true },
+              { item: '   vi. Bidang Pembelajaran Bahasa dan Literasi : Bahasa Inggeris.', val: is2026 ? 56 : 0, wajaran: is2026 ? 0.56 : 0, isPercent: true },
+              { item: '   vii. Bidang Pembelajaran Bahasa dan Literasi : Bahasa Cina/Bahasa Tamil.', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true },
+              { item: '   viii. Bidang Pembelajaran Kognitif.', val: is2026 ? 81 : 0, wajaran: is2026 ? 1.62 : 0, isPercent: true },
+              { item: '   ix. Bidang Pembelajaran Kreativiti dan Estetika.', val: is2026 ? 100 : 0, wajaran: is2026 ? 1 : 0, isPercent: true },
+              { item: '   x. Peratus Murid Berkeperluan Pendidikan Khas (MBPK) yang menguasai Bidang Pembelajaran Pengurusan Diri.', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true },
+              { item: '   xi. Peratus Murid Berkeperluan Pendidikan Khas (MBPK) yang menguasai Bidang Pembelajaran Kemahiran Asas Ketidakupayaan : Bahasa Isyarat.', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true },
+              { item: '   xii. Peratus Murid Berkeperluan Pendidikan Khas (MBPK) yang menguasai Bidang Pembelajaran Kemahiran Asas Ketidakupayaan : Braille.', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true },
+              { item: '   xiii. Peratus Murid Berkeperluan Pendidikan Khas (MBPK) yang menguasai Bidang Pembelajaran Kemahiran Asas Ketidakupayaan : Orientasi dan Mobiliti (O&M).', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true }
+            );
+          } else if (!objList.some(o => o.item.trim().startsWith('x.'))) {
+            objList.push(
+              { item: '   x. Peratus Murid Berkeperluan Pendidikan Khas (MBPK) yang menguasai Bidang Pembelajaran Pengurusan Diri.', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true },
+              { item: '   xi. Peratus Murid Berkeperluan Pendidikan Khas (MBPK) yang menguasai Bidang Pembelajaran Kemahiran Asas Ketidakupayaan : Bahasa Isyarat.', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true },
+              { item: '   xii. Peratus Murid Berkeperluan Pendidikan Khas (MBPK) yang menguasai Bidang Pembelajaran Kemahiran Asas Ketidakupayaan : Braille.', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true },
+              { item: '   xiii. Peratus Murid Berkeperluan Pendidikan Khas (MBPK) yang menguasai Bidang Pembelajaran Kemahiran Asas Ketidakupayaan : Orientasi dan Mobiliti (O&M).', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true }
+            );
+          }
+        }
       });
     }
     if (parsed.activeSkpkYear && SKPK_SESSIONS[parsed.activeSkpkYear]) {
@@ -6600,7 +6830,7 @@ function buildStudentQrPayloadUrl(st) {
   // Jika URL web/Google Drive/GitHub Pages diberikan, bina pautan terus dengan parameter murid (?murid=PRS-2601)
   if (customHost && (customHost.startsWith('http://') || customHost.startsWith('https://'))) {
     const sep = customHost.includes('?') ? '&' : '?';
-    return `${customHost}${sep}murid=${encodeURIComponent(st.id)}`;
+    return `${customHost}${sep}murid=${encodeURIComponent(st.id)}&parent=1`;
   }
 
   const fmtS = (v) => (v !== null && v !== undefined && v !== '') ? `${v}%` : '-';
@@ -6646,13 +6876,20 @@ function renderStudentQrGrid() {
   }).join('');
 }
 
-function openParentPortalById(stId) {
+let isParentStrictLocked = false;
+
+function openParentPortalById(stId, strictLock = false) {
   const st = STUDENTS_DATA.find(s => s.id === stId);
   if (!st) return;
+  if (strictLock) {
+    isParentStrictLocked = true;
+    document.body.classList.add('parent-strict-lock');
+  }
   const fExam = document.getElementById('fExam')?.value || 'IPPK2';
   const ev = evaluateStudent(st, fExam, 'ALL');
   const rec = READING_DATA[st.id] || { bookNo: '-', page: '-', date: '-', status: '-', history: [] };
   const attObj = getAttendanceSummaryList().find(a => a.id === st.id) || { pct: 0, totalPresent: 0, totalSchoolDays: 0, attRank: '-' };
+  const pf = typeof getStudentPortfolio === 'function' ? getStudentPortfolio(st.id) : { works: [], specialNote: '' };
 
   const subjBars = SUBJECTS.map(s => {
     const rawSc = ev.phaseScores[s.code];
@@ -6672,12 +6909,20 @@ function openParentPortalById(stId) {
   }).join('');
 
   document.getElementById('parentPortalContent').innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:2px solid #e2e8f0; padding-bottom:12px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; border-bottom:2px solid #e2e8f0; padding-bottom:12px;">
       <div>
-        <div style="font-size:0.72rem; font-weight:800; color:var(--emerald-dark); letter-spacing:0.05em;">PORTAL PELAPORAN PRESTASI MURID • SESI 2027</div>
-        <h3 style="font-size:1.15rem; font-weight:800; color:var(--slate-900);">PRASEKOLAH BESTARI (SK PASIR KUBU)</h3>
+        <div style="font-size:0.72rem; font-weight:800; color:var(--emerald-dark); letter-spacing:0.05em;">PORTAL PELAPORAN PRESTASI INDIVIDU MURID</div>
+        <h3 style="font-size:1.12rem; font-weight:800; color:var(--slate-900);">PORTAL PRASEKOLAH BESTARI • SK PASIR KUBU</h3>
       </div>
-      <button class="btn btn-rose no-print" onclick="closeParentPortal()">Tutup Paparan</button>
+      <div style="display:flex; gap:6px; align-items:center;" class="no-print">
+        <button type="button" class="btn btn-primary" style="padding:6px 11px; font-size:0.76rem;" onclick="window.print()">Cetak / PDF</button>
+        <button type="button" class="btn btn-rose parent-close-teacher-btn" onclick="closeParentPortal()">Tutup Paparan</button>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; padding:8px 12px; border-radius:10px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.28); font-size:0.74rem; color:#065f46; font-weight:700; margin-bottom:12px;">
+      <span>🔒 Akses Privasi Ibu Bapa: Paparan dikunci khusus untuk rekod anak anda sahaja.</span>
+      <span class="badge badge-emerald">ID: ${st.id}</span>
     </div>
 
     <div style="background:linear-gradient(135deg, rgba(16,185,129,0.1), rgba(37,99,235,0.1)); border-radius:14px; padding:14px 16px; margin-bottom:16px;">
@@ -6709,9 +6954,30 @@ function openParentPortalById(stId) {
       ${subjBars}
     </div>
 
-    <div style="padding:12px 14px; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0; font-size:0.81rem;">
+    <div style="padding:12px 14px; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0; font-size:0.81rem; margin-bottom:14px;">
       <strong>Ulasan &amp; Cadangan Bimbingan di Rumah:</strong><br>
       <span style="color:var(--slate-700);">${getInterventionRecommendation(ev)}</span>
+    </div>
+
+    ${(pf.works && pf.works.length > 0) ? `
+      <div style="margin-bottom:14px;">
+        <h4 style="font-size:0.88rem; font-weight:800; margin-bottom:8px; color:var(--slate-900);">Hasil Kerja &amp; Evidens Portfolio Anak (${pf.works.length} Rekod)</h4>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:10px;">
+          ${pf.works.map(w => `
+            <div style="border:1px solid #e2e8f0; border-radius:12px; padding:8px; background:#fff;">
+              ${w.img ? `<img src="${w.img}" alt="${w.title}" style="width:100%; height:115px; object-fit:cover; border-radius:8px; margin-bottom:6px;">` : ''}
+              <div style="font-size:0.76rem; font-weight:800; color:var(--slate-900);">${w.title}</div>
+              <div style="font-size:0.69rem; color:var(--blue); font-weight:700;">${w.domain} • ${w.tp}</div>
+              <div style="font-size:0.71rem; color:var(--slate-600); margin-top:2px;">${w.note}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    ` : ''}
+
+    <div style="text-align:center; padding-top:10px; border-top:1px dashed #cbd5e1; font-size:0.71rem; color:var(--slate-500);">
+      Dokumen Pelaporan Rasmi Unit Prasekolah • SK Pasir Kubu (ABA 8239), 36800 Kampung Gajah, Perak.<br>
+      Maklumat ini adalah sulit dan hanya untuk rujukan ibu bapa / penjaga murid berkenaan sahaja.
     </div>
   `;
 
@@ -6719,6 +6985,7 @@ function openParentPortalById(stId) {
 }
 
 function closeParentPortal() {
+  if (isParentStrictLocked) return;
   document.getElementById('parentPortalOverlay').classList.remove('open');
 }
 
@@ -8423,7 +8690,7 @@ function applyFilters() {
 }
 
 function resetFilters() {
-  document.getElementById('fYear').value = '2027';
+  document.getElementById('fYear').value = 'ALL';
   document.getElementById('fCohort').value = 'ALL';
   document.getElementById('fClass').value = 'Prasekolah Bestari';
   document.getElementById('fSubject').value = 'ALL';
@@ -8486,7 +8753,7 @@ function exportFilteredCSV() {
 // 10. NAVIGASI SIDEBAR & RESPONSIVE
 // ============================================================================
 const VIEW_META = {
-  utama: { title: 'Dashboard Utama — Prasekolah Bestari', desc: 'Sesi 2027 • 16 Murid • Kurikulum Prasekolah 2026, Tapak SKPK 2.0 & OPR' },
+  utama: { title: 'PORTAL PRASEKOLAH BESTARI', desc: '16 Murid • Kurikulum Prasekolah 2026, Tapak SKPK 2.0 & OPR' },
   keseluruhan: { title: 'Prestasi Keseluruhan & Kohort Umur', desc: 'Analisis keseimbangan kompetensi dan kesediaan transisi murid umur 4+ dan 5+ tahun' },
   subjek: { title: 'Analisis Bidang Pembelajaran (KP2026)', desc: 'Perbandingan kekuatan bidang pembelajaran selaras peruntukan 1,200 minit seminggu' },
   kelas: { title: 'Analisis Kelas Prasekolah Bestari', desc: 'Pemetaan prestasi mengikut bidang pembelajaran dan pemantauan kapasiti murid KPM' },
@@ -8707,7 +8974,7 @@ function initDashboardApp() {
       openFailMonitorPortal(qFail.toUpperCase());
     } else if (qMurid) {
       enterPentadbirMode();
-      openParentPortalById(qMurid);
+      openParentPortalById(qMurid, true);
     } else if (qMode === 'pentadbir' || qMode === 'admin' || qMode === 'readonly') {
       enterPentadbirMode();
     } else if (savedRole === 'editor') {
