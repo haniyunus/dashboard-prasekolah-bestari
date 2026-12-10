@@ -3968,7 +3968,7 @@ function createBlankOrSessionSkpk(templateData, yearStr) {
     ['dk2', 'dk3', 'dk4', 'dk5'].forEach(dk => {
       clone[dk].objective.forEach(o => {
         if (o.isHeader) o.val = '';
-        else if (o.isNA) { o.val = 'TIDAK BERKENAAN'; o.wajaran = '-'; }
+        else if (o.isNA) { o.val = 'NO DATA / TIDAK BERKENAAN'; o.wajaran = '-'; }
         else { o.val = 0; if (o.wajaran !== undefined) o.wajaran = 0; }
       });
       clone[dk].subjective.forEach(s => { s.score = 0; s.note = ''; });
@@ -5013,28 +5013,79 @@ function setSkpkSubjectiveScore(dkKey, idx, val) {
   renderSkpkModule();
 }
 
+function toggleDkObj7Mode(dkKey, idx, modeVal) {
+  const obj = SKPK_DATA[dkKey]?.objective?.[idx];
+  if (!obj) return;
+  if (modeVal === 'nodata') {
+    obj.isNA = true;
+    obj.isPercent = false;
+    obj.val = 'NO DATA / TIDAK BERKENAAN';
+    obj.wajaran = '-';
+  } else {
+    obj.isNA = false;
+    obj.isPercent = true;
+    if (typeof obj.val !== 'number' || isNaN(obj.val)) obj.val = 0;
+    if (typeof obj.wajaran !== 'number' || isNaN(obj.wajaran)) obj.wajaran = 0;
+  }
+  saveAllSkpkToLocal(true);
+  renderSkpkTabContent();
+}
+
+function updateDkObj7Value(dkKey, idx, rawVal) {
+  const obj = SKPK_DATA[dkKey]?.objective?.[idx];
+  if (!obj) return;
+  let num = Number(rawVal);
+  if (isNaN(num)) num = 0;
+  if (num < 0) num = 0;
+  if (num > 100) num = 100;
+  obj.val = num;
+  saveAllSkpkToLocal(true);
+}
+
 function renderSkpkDimensionChecklist(dkKey) {
   const dim = SKPK_DATA[dkKey];
   const hasWajaran = dim.objective.some(o => o.isPercent || o.isNA || o.isHeader);
+  const obj7HeaderIdx = dim.objective.findIndex(o => o.isHeader);
+
   const objRows = dim.objective.map((o, idx) => {
     if (o.isHeader) {
       return `<tr style="background:#f1f5f9;">
         <td colspan="${hasWajaran ? 3 : 2}" style="font-size:0.8rem; font-weight:800; color:var(--blue);">${o.item}</td>
       </tr>`;
     }
-    if (o.isNA) {
+
+    const isObj7SubItem = (obj7HeaderIdx !== -1 && idx > obj7HeaderIdx) || o.isPercent || o.isNA;
+    if (isObj7SubItem) {
+      const isNoData = !!o.isNA || o.val === 'TIDAK BERKENAAN' || o.val === 'NO DATA' || o.val === 'NO DATA / TIDAK BERKENAAN';
+      const numVal = (!isNoData && !isNaN(Number(o.val))) ? Number(o.val) : 0;
+      const wajVal = (!isNoData && o.wajaran !== undefined && o.wajaran !== '-' && !isNaN(Number(o.wajaran))) ? Number(o.wajaran) : 0;
+
       return `<tr>
-        <td style="font-size:0.78rem; padding-left:18px;">${o.item}</td>
-        <td colspan="${hasWajaran ? 2 : 1}" style="text-align:center;"><span class="badge badge-amber" style="font-size:0.7rem;">TIDAK BERKENAAN</span></td>
+        <td style="font-size:0.78rem; padding-left:16px;">
+          <div>${o.item}</div>
+          <div class="no-print edit-only" style="margin-top:5px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span style="font-size:0.69rem; font-weight:700; color:var(--slate-500);">Pilihan Status:</span>
+            <select class="filter-select" style="width:auto; padding:3px 8px; font-size:0.73rem; font-weight:700; color:${isNoData ? '#b45309' : 'var(--emerald-dark)'}; border-color:${isNoData ? '#f59e0b' : '#10b981'};" onchange="toggleDkObj7Mode('${dkKey}', ${idx}, this.value)">
+              <option value="active" ${!isNoData ? 'selected' : ''}>Isi Bil / % (1–100)</option>
+              <option value="nodata" ${isNoData ? 'selected' : ''}>No Data / Tidak Berkenaan</option>
+            </select>
+          </div>
+        </td>
+        ${isNoData ? `
+          <td colspan="2" style="text-align:center; vertical-align:middle;">
+            <span class="badge badge-amber" style="font-size:0.71rem; padding:4px 9px;">NO DATA / TIDAK BERKENAAN</span>
+          </td>
+        ` : `
+          <td style="width:94px; vertical-align:middle;">
+            <input type="number" min="0" max="100" step="any" class="filter-input" style="padding:4px 6px; width:82px; font-weight:700; text-align:center;" value="${numVal}" title="Masukkan nilai Bil / % (0 hingga 100)" onchange="updateDkObj7Value('${dkKey}', ${idx}, this.value); this.value=SKPK_DATA['${dkKey}'].objective[${idx}].val;">
+          </td>
+          <td style="width:88px; vertical-align:middle;">
+            <input type="number" step="0.01" class="filter-input" style="padding:4px 6px; width:76px; font-weight:700; color:var(--violet); text-align:center;" value="${wajVal}" title="Skor Wajaran" onchange="SKPK_DATA['${dkKey}'].objective[${idx}].wajaran=Number(this.value)||0; saveAllSkpkToLocal(true);">
+          </td>
+        `}
       </tr>`;
     }
-    if (o.isPercent) {
-      return `<tr>
-        <td style="font-size:0.78rem; padding-left:18px;">${o.item}</td>
-        <td style="width:92px;"><input type="number" step="any" class="filter-input" style="padding:4px 6px; width:78px; font-weight:700;" value="${o.val}" onchange="SKPK_DATA['${dkKey}'].objective[${idx}].val=Number(this.value)||0; saveAllSkpkToLocal(true);"></td>
-        <td style="width:88px;"><input type="number" step="0.01" class="filter-input" style="padding:4px 6px; width:74px; font-weight:700; color:var(--violet);" value="${o.wajaran ?? 0}" onchange="SKPK_DATA['${dkKey}'].objective[${idx}].wajaran=Number(this.value)||0; saveAllSkpkToLocal(true);"></td>
-      </tr>`;
-    }
+
     return `<tr>
       <td style="font-size:0.79rem;">${o.item}</td>
       <td style="width:92px;"><input type="number" class="filter-input" style="padding:4px 7px; width:78px;" value="${o.val}" onchange="SKPK_DATA['${dkKey}'].objective[${idx}].val=Number(this.value)||0; saveAllSkpkToLocal(true);"></td>
@@ -5075,6 +5126,45 @@ function toggleDk3TpMatrix(showVal) {
   try {
     localStorage.setItem('SKPK_SHOW_DK3_TP_MATRIX', window.showDk3TpMatrix ? 'true' : 'false');
   } catch (e) {}
+  renderSkpkTabContent();
+}
+
+function updateDk3TpMatrixCell(rowIdx, field, rawVal) {
+  if (!SKPK_DATA.dk3.tpMatrix || !SKPK_DATA.dk3.tpMatrix[rowIdx]) return;
+  SKPK_DATA.dk3.tpMatrix[rowIdx][field] = Math.max(0, parseInt(rawVal, 10) || 0);
+  saveAllSkpkToLocal(true);
+  renderSkpkTabContent();
+}
+
+function syncDk3TpMatrixFromStudents() {
+  const fExam = document.getElementById('fExam')?.value || 'IPPK2';
+  const m3 = STUDENTS_DATA.filter(s => s.cohort === '3+');
+  const m4 = STUDENTS_DATA.filter(s => s.cohort === '4+');
+  const m5 = STUDENTS_DATA.filter(s => s.cohort === '5+');
+  const countTP = (arr, subjCode, tpCode) => arr.filter(s => {
+    const val = s.scores?.[fExam]?.[subjCode];
+    if (val === null || val === undefined || val === '') return false;
+    return getGradeInfo(val).grade.startsWith(tpCode);
+  }).length;
+
+  const domains8 = [
+    { code: 'SE', subj: 'SE', name: 'Bidang Pembelajaran Sosioemosi' },
+    { code: 'FK', subj: 'FK', name: 'Bidang Pembelajaran Fizikal dan Kesejahteraan Diri' },
+    { code: 'KNK_PI', subj: 'KNK', name: 'Bidang Pembelajaran Kerohanian, Nilai dan Kewarganegaraan : Pendidikan Islam/Pendidikan Moral.*' },
+    { code: 'KNK_KW', subj: 'KNK', name: 'Bidang Pembelajaran Kerohanian, Nilai dan Kewarganegaraan : Pendidikan Kewarganegaraan.*' },
+    { code: 'BL_BM', subj: 'BL', name: 'Bidang Pembelajaran Bahasa dan Literasi : Bahasa Melayu.*' },
+    { code: 'BL_BI', subj: 'BL', name: 'Bidang Pembelajaran Bahasa dan Literasi : Bahasa Inggeris.' },
+    { code: 'KG', subj: 'KG', name: 'Bidang Pembelajaran Kognitif.' },
+    { code: 'KE', subj: 'KE', name: 'Bidang Pembelajaran Kreativiti dan Estetika.' }
+  ];
+  SKPK_DATA.dk3.tpMatrix = domains8.map(d => ({
+    code: d.code,
+    name: d.name,
+    u3_tp1: countTP(m3, d.subj, 'TP1'), u3_tp2: countTP(m3, d.subj, 'TP2'), u3_tp3: countTP(m3, d.subj, 'TP3'),
+    u4_tp1: countTP(m4, d.subj, 'TP1'), u4_tp2: countTP(m4, d.subj, 'TP2'), u4_tp3: countTP(m4, d.subj, 'TP3'),
+    u5_tp1: countTP(m5, d.subj, 'TP1'), u5_tp2: countTP(m5, d.subj, 'TP2'), u5_tp3: countTP(m5, d.subj, 'TP3')
+  }));
+  saveAllSkpkToLocal(true);
   renderSkpkTabContent();
 }
 
@@ -5434,23 +5524,53 @@ function renderSkpkTabContent() {
     return;
   }
 
-  // TAB 5: DK3 KURIKULUM + MATRIKS TP1-TP3 MENGIKUT UMUR (3+, 4+, 5+)
+  // TAB 5: DK3 KURIKULUM + MATRIKS TP1-TP3 MENGIKUT UMUR (3+, 4+, 5+) — BOLEH DIISI & DISIMPAN
   if (activeSkpkTab === 'dk3') {
     const fExam = document.getElementById('fExam').value;
-    const tpRows = SUBJECTS.map(subj => {
-      const m4 = STUDENTS_DATA.filter(s => s.cohort === '4+');
-      const m5 = STUDENTS_DATA.filter(s => s.cohort === '5+');
-      const countTP = (arr, tpCode) => arr.filter(s => getGradeInfo(s.scores[fExam][subj.code]).grade.startsWith(tpCode)).length;
-      const tp1_4 = countTP(m4, 'TP1'), tp2_4 = countTP(m4, 'TP2'), tp3_4 = countTP(m4, 'TP3');
-      const tp1_5 = countTP(m5, 'TP1'), tp2_5 = countTP(m5, 'TP2'), tp3_5 = countTP(m5, 'TP3');
-      const totalPass = tp2_4 + tp3_4 + tp2_5 + tp3_5;
-      const pctPass = STUDENTS_DATA.length ? (totalPass / STUDENTS_DATA.length) * 100 : 0;
+    const DK3_TP_DOMAINS = [
+      { code: 'SE', name: 'Bidang Pembelajaran Sosioemosi' },
+      { code: 'FK', name: 'Bidang Pembelajaran Fizikal dan Kesejahteraan Diri' },
+      { code: 'KNK_PI', name: 'Bidang Pembelajaran Kerohanian, Nilai dan Kewarganegaraan : Pendidikan Islam/Pendidikan Moral.*' },
+      { code: 'KNK_KW', name: 'Bidang Pembelajaran Kerohanian, Nilai dan Kewarganegaraan : Pendidikan Kewarganegaraan.*' },
+      { code: 'BL_BM', name: 'Bidang Pembelajaran Bahasa dan Literasi : Bahasa Melayu.*' },
+      { code: 'BL_BI', name: 'Bidang Pembelajaran Bahasa dan Literasi : Bahasa Inggeris.' },
+      { code: 'KG', name: 'Bidang Pembelajaran Kognitif.' },
+      { code: 'KE', name: 'Bidang Pembelajaran Kreativiti dan Estetika.' }
+    ];
+    if (!SKPK_DATA.dk3.tpMatrix || !Array.isArray(SKPK_DATA.dk3.tpMatrix) || SKPK_DATA.dk3.tpMatrix.length !== 8) {
+      const oldMap = {};
+      if (Array.isArray(SKPK_DATA.dk3.tpMatrix)) {
+        SKPK_DATA.dk3.tpMatrix.forEach(r => { oldMap[r.code] = r; oldMap[r.name] = r; });
+      }
+      SKPK_DATA.dk3.tpMatrix = DK3_TP_DOMAINS.map(d => {
+        const baseKey = d.code.split('_')[0];
+        const prev = oldMap[d.code] || oldMap[d.name] || oldMap[baseKey] || {};
+        return {
+          code: d.code,
+          name: d.name,
+          u3_tp1: Number(prev.u3_tp1)||0, u3_tp2: Number(prev.u3_tp2)||0, u3_tp3: Number(prev.u3_tp3)||0,
+          u4_tp1: Number(prev.u4_tp1)||0, u4_tp2: Number(prev.u4_tp2)||0, u4_tp3: Number(prev.u4_tp3)||0,
+          u5_tp1: Number(prev.u5_tp1)||0, u5_tp2: Number(prev.u5_tp2)||0, u5_tp3: Number(prev.u5_tp3)||0
+        };
+      });
+    }
+
+    const numInp = (idx, field, val) =>
+      `<input type="number" min="0" max="50" class="filter-input" style="width:46px; padding:3px 4px; text-align:center; font-weight:700; font-size:0.77rem;" value="${Number(val)||0}" onchange="updateDk3TpMatrixCell(${idx}, '${field}', this.value)">`;
+
+    const tpRows = SKPK_DATA.dk3.tpMatrix.map((row, idx) => {
+      const u3_1 = Number(row.u3_tp1)||0, u3_2 = Number(row.u3_tp2)||0, u3_3 = Number(row.u3_tp3)||0;
+      const u4_1 = Number(row.u4_tp1)||0, u4_2 = Number(row.u4_tp2)||0, u4_3 = Number(row.u4_tp3)||0;
+      const u5_1 = Number(row.u5_tp1)||0, u5_2 = Number(row.u5_tp2)||0, u5_3 = Number(row.u5_tp3)||0;
+      const totalMurid = u3_1 + u3_2 + u3_3 + u4_1 + u4_2 + u4_3 + u5_1 + u5_2 + u5_3;
+      const totalPass = u3_2 + u3_3 + u4_2 + u4_3 + u5_2 + u5_3;
+      const pctPass = totalMurid > 0 ? (totalPass / totalMurid) * 100 : 0;
       return `<tr>
-        <td><strong>${subj.name}</strong></td>
-        <td>0 / 0 / 0</td>
-        <td>${tp1_4} / ${tp2_4} / ${tp3_4}</td>
-        <td>${tp1_5} / ${tp2_5} / ${tp3_5}</td>
-        <td><span class="badge ${pctPass >= 80 ? 'badge-emerald' : 'badge-amber'}">${pctPass.toFixed(1)}%</span></td>
+        <td><strong>${row.name}</strong></td>
+        <td style="white-space:nowrap;">${numInp(idx,'u3_tp1',u3_1)} / ${numInp(idx,'u3_tp2',u3_2)} / ${numInp(idx,'u3_tp3',u3_3)}</td>
+        <td style="white-space:nowrap;">${numInp(idx,'u4_tp1',u4_1)} / ${numInp(idx,'u4_tp2',u4_2)} / ${numInp(idx,'u4_tp3',u4_3)}</td>
+        <td style="white-space:nowrap;">${numInp(idx,'u5_tp1',u5_1)} / ${numInp(idx,'u5_tp2',u5_2)} / ${numInp(idx,'u5_tp3',u5_3)}</td>
+        <td><span class="badge ${pctPass >= 80 ? 'badge-emerald' : 'badge-amber'}">${pctPass.toFixed(1)}%</span> <span style="font-size:0.7rem; color:var(--slate-500);">(${totalPass}/${totalMurid})</span></td>
       </tr>`;
     }).join('');
 
@@ -5464,21 +5584,24 @@ function renderSkpkTabContent() {
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; ${isShown ? 'margin-bottom:10px;' : ''}">
           <div>
             <h4 style="font-size:0.92rem; font-weight:800; margin-bottom:2px;">Matriks Tahap Penguasaan Murid (TP1 / TP2 / TP3) Mengikut Kohort Umur</h4>
-            <p style="font-size:0.75rem; color:var(--slate-500);">Tapak Fail SKPK Sesi ${activeSkpkYear} • Data pentaksiran 16 murid Prasekolah Bestari (Fasa: ${fExam})</p>
+            <p style="font-size:0.75rem; color:var(--slate-500);">Tapak Fail SKPK Sesi ${activeSkpkYear} • Klik pada kotak nombor untuk isi bilangan murid (TP1 / TP2 / TP3) secara terus</p>
           </div>
-          <div class="no-print" style="display:inline-flex; align-items:center; gap:5px; background:#f1f5f9; border:1px solid var(--slate-300); padding:3px; border-radius:99px;">
-            <button type="button" class="btn ${isShown ? 'btn-primary' : 'btn-glass'}" style="padding:4px 12px; font-size:0.75rem; border-radius:99px;" onclick="toggleDk3TpMatrix(true)">
-              Papar Matriks
-            </button>
-            <button type="button" class="btn ${!isShown ? 'btn-rose' : 'btn-glass'}" style="padding:4px 12px; font-size:0.75rem; border-radius:99px;" onclick="toggleDk3TpMatrix(false)">
-              Tidak Papar (Sembunyi)
-            </button>
+          <div class="no-print" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            ${isShown ? `<button type="button" class="btn btn-glass edit-only" style="padding:4px 10px; font-size:0.74rem;" onclick="syncDk3TpMatrixFromStudents()" title="Kira automatik daripada rekod markah murid">Auto-Kira Dari Rekod IPPK (${fExam})</button>` : ''}
+            <div style="display:inline-flex; align-items:center; gap:5px; background:#f1f5f9; border:1px solid var(--slate-300); padding:3px; border-radius:99px;">
+              <button type="button" class="btn ${isShown ? 'btn-primary' : 'btn-glass'}" style="padding:4px 12px; font-size:0.75rem; border-radius:99px;" onclick="toggleDk3TpMatrix(true)">
+                Papar Matriks
+              </button>
+              <button type="button" class="btn ${!isShown ? 'btn-rose' : 'btn-glass'}" style="padding:4px 12px; font-size:0.75rem; border-radius:99px;" onclick="toggleDk3TpMatrix(false)">
+                Tidak Papar (Sembunyi)
+              </button>
+            </div>
           </div>
         </div>
         ${isShown ? `
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Bidang Pembelajaran (KP2026)</th><th>Umur 3+ (TP1/TP2/TP3)</th><th>Umur 4+ (TP1/TP2/TP3)</th><th>Umur 5+ (TP1/TP2/TP3)</th><th>Peratus TP2 &amp; TP3</th></tr></thead>
+            <thead><tr><th>Bidang Pembelajaran (KP2026)</th><th>Umur 3+ (TP1 / TP2 / TP3)</th><th>Umur 4+ (TP1 / TP2 / TP3)</th><th>Umur 5+ (TP1 / TP2 / TP3)</th><th>Peratus TP2 &amp; TP3</th></tr></thead>
             <tbody>${tpRows}</tbody>
           </table>
         </div>` : `
