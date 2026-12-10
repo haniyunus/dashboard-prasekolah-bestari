@@ -978,6 +978,10 @@
   body.role-pentadbir button[onclick*="replaceWorkImg"],
   body.role-pentadbir button[onclick*=".push("],
   body.role-pentadbir button[onclick*=".splice("],
+  body.role-pentadbir button[onclick*="addSkpk"],
+  body.role-pentadbir button[onclick*="deleteSkpk"],
+  body.role-pentadbir button[onclick*="addKpmRefDocSlot"],
+  body.role-pentadbir button[onclick*="deleteKpmRefDocSlot"],
   body.role-pentadbir #suratFormCard,
   body.role-pentadbir .ocr-dropzone,
   body.role-pentadbir input[type="file"] {
@@ -3482,9 +3486,13 @@ Peralatan pakai buang mesra alam & apron murid | 16 unit | 40.00</textarea>
 <!-- Modal Kemaskini Markah & Umur Murid -->
 <div class="modal-backdrop" id="scoreModal">
   <div class="modal-box">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
       <h3 style="font-size:1.05rem; font-weight:700; color:var(--slate-900);">Kemaskini Rekod &amp; Markah — Prasekolah Bestari (16 Murid)</h3>
-      <button class="btn btn-glass" style="padding:4px 10px;" onclick="closeScoreModal()">Tutup</button>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <input type="file" id="scoreCsvImportInput" accept=".csv" style="display:none;" onchange="importStudentScoresCSV(event)">
+        <button type="button" class="btn btn-violet edit-only" style="padding:4px 10px; font-size:0.76rem;" onclick="document.getElementById('scoreCsvImportInput').click()">Muat Naik CSV Markah</button>
+        <button class="btn btn-glass" style="padding:4px 10px;" onclick="closeScoreModal()">Tutup</button>
+      </div>
     </div>
     <div class="table-wrap" style="max-height:54vh;">
       <table>
@@ -3845,7 +3853,21 @@ let SKPK_DATA = {
     'Penyediaan Makanan BMP, Jadual Bertugas & Adab Makan (DK5 PS3–PS4)': null,
     'Pelan Laluan Kecemasan, Alat Pemadam Api & Latihan Kebakaran (DK5 PS6)': null,
     'Pagar/Geriji Berkunci, Peti Kunci & Pengasingan Ruang Dapur/PdP (DK5 PS7–PS8)': null
-  }
+  },
+  kpmRefDocs: [
+    { code: 'KPM-01', title: 'Dokumen Kurikulum Prasekolah 2026 (Arus Perdana & Pendidikan Khas)', qrImg: null },
+    { code: 'KPM-02', title: 'Buku Panduan Guru Pelaksanaan Kurikulum Prasekolah 2026', qrImg: null },
+    { code: 'KPM-03', title: 'Garis Panduan Pengurusan Prasekolah KPM Edisi 2025', qrImg: null },
+    { code: 'KPM-04', title: 'Instrumen Standard Kualiti Prasekolah Kebangsaan (SKPK) 2.0', qrImg: null },
+    { code: 'KPM-05', title: 'Program Pengesanan Perkembangan & Intervensi Murid (ProsPIM)', qrImg: null },
+    { code: 'KPM-06', title: 'Modul PEERS, Modul Integriti (MIPS), Modul 3R & Modul PKJR', qrImg: null },
+    { code: 'KPM-07', title: 'Surat Pekeliling Kewangan Bil. 1 Tahun 2021 (PCG, BMP, BKKP)', qrImg: null },
+    { code: 'KPM-08', title: 'Akta Pendidikan 1996 (Akta 550) & Pelan Strategik KPM 2024–2030', qrImg: null },
+    { code: 'KPM-09', title: 'Rujukan Dokumen Dasar / Surat Siaran KPM #9', qrImg: null },
+    { code: 'KPM-10', title: 'Rujukan Dokumen Dasar / Surat Siaran KPM #10', qrImg: null },
+    { code: 'KPM-11', title: 'Rujukan Dokumen Dasar / Surat Siaran KPM #11', qrImg: null },
+    { code: 'KPM-12', title: 'Rujukan Dokumen Dasar / Surat Siaran KPM #12', qrImg: null }
+  ]
 };
 
 let activeSkpkTab = 'dk1';
@@ -3875,6 +3897,7 @@ function createBlankOrSessionSkpk(templateData, yearStr) {
     });
     clone.dk4.parentMatrix.forEach(p => { p.m = [0,0,0,0,0,0,0,0,0,0,0,0]; });
     Object.keys(clone.evidencePhotos).forEach(k => { clone.evidencePhotos[k] = null; });
+    if (Array.isArray(clone.kpmRefDocs)) clone.kpmRefDocs.forEach(d => { d.qrImg = null; });
   }
   return clone;
 }
@@ -5196,25 +5219,27 @@ function renderSkpkTabContent() {
 
   // TAB 4: INVENTORI ASET (4 RUANG) & REKOD JUDUL BACAAN & PERALATAN
   if (activeSkpkTab === 'aset') {
+    const escAttr = (val) => String(val ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
     const renderAssetBox = (title, key) => `
       <div style="background:#fff; border:1px solid var(--slate-200); border-radius:14px; padding:14px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <h4 style="font-size:0.86rem; font-weight:800;">${title}</h4>
-          <button class="btn btn-glass" style="padding:3px 8px; font-size:0.72rem;" onclick="SKPK_DATA.assets['${key}'].push({name:'Aset Baharu', code:'KPM/PRA/00', status:'Baik'}); renderSkpkTabContent();">+ Tambah</button>
+          <button type="button" class="btn btn-glass edit-only" style="padding:3px 8px; font-size:0.72rem;" onclick="SKPK_DATA.assets['${key}'].push({name:'Aset Baharu', code:'KPM/PRA/00', status:'Baik'}); saveAllSkpkToLocal(true); renderSkpkTabContent();">+ Tambah</button>
         </div>
-        <table><thead><tr><th>Bil</th><th>Nama Aset</th><th>Kod Aset</th><th>Status</th></tr></thead><tbody>
+        <table><thead><tr><th>Bil</th><th>Nama Aset</th><th>Kod Aset</th><th>Status</th><th class="no-print edit-only" style="width:44px; text-align:center;">Padam</th></tr></thead><tbody>
           ${SKPK_DATA.assets[key].map((a, i) => `<tr>
             <td>${i+1}</td>
-            <td><input class="filter-input" style="padding:3px 6px;" value="${a.name}" onchange="SKPK_DATA.assets['${key}'][${i}].name=this.value;"></td>
-            <td><input class="filter-input" style="padding:3px 6px; width:115px;" value="${a.code}" onchange="SKPK_DATA.assets['${key}'][${i}].code=this.value;"></td>
-            <td><input class="filter-input" style="padding:3px 6px; width:110px;" value="${a.status}" onchange="SKPK_DATA.assets['${key}'][${i}].status=this.value;"></td>
+            <td><input class="filter-input" style="padding:3px 6px;" value="${escAttr(a.name)}" onchange="SKPK_DATA.assets['${key}'][${i}].name=this.value; saveAllSkpkToLocal(true);"></td>
+            <td><input class="filter-input" style="padding:3px 6px; width:115px;" value="${escAttr(a.code)}" onchange="SKPK_DATA.assets['${key}'][${i}].code=this.value; saveAllSkpkToLocal(true);"></td>
+            <td><input class="filter-input" style="padding:3px 6px; width:110px;" value="${escAttr(a.status)}" onchange="SKPK_DATA.assets['${key}'][${i}].status=this.value; saveAllSkpkToLocal(true);"></td>
+            <td class="no-print edit-only" style="text-align:center;"><button type="button" class="btn btn-rose" style="padding:2px 7px; font-size:0.72rem;" title="Padam Aset" onclick="if(confirm('Padam aset ini?')){SKPK_DATA.assets['${key}'].splice(${i},1); saveAllSkpkToLocal(true); renderSkpkTabContent();}">×</button></td>
           </tr>`).join('')}
         </tbody></table>
       </div>`;
 
-    const totBm = SKPK_DATA.books.bm.reduce((s, b) => s + Number(b.qty), 0);
-    const totBi = SKPK_DATA.books.bi.reduce((s, b) => s + Number(b.qty), 0);
-    const totPi = SKPK_DATA.books.pi.reduce((s, b) => s + Number(b.qty), 0);
+    const totBm = SKPK_DATA.books.bm.reduce((s, b) => s + Number(b.qty || 0), 0);
+    const totBi = SKPK_DATA.books.bi.reduce((s, b) => s + Number(b.qty || 0), 0);
+    const totPi = SKPK_DATA.books.pi.reduce((s, b) => s + Number(b.qty || 0), 0);
 
     box.innerHTML = `
       <div class="grid-2" style="margin-bottom:16px;">
@@ -5225,18 +5250,49 @@ function renderSkpkTabContent() {
       </div>
       <div class="grid-2">
         <div style="background:#fff; border:1px solid var(--slate-200); border-radius:14px; padding:16px;">
-          <h4 style="font-size:0.9rem; font-weight:800; margin-bottom:8px;">Rumusan &amp; Senarai Judul Bahan Bacaan</h4>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+            <h4 style="font-size:0.9rem; font-weight:800;">Rumusan &amp; Senarai Judul Bahan Bacaan</h4>
+            <div class="no-print edit-only" style="display:flex; gap:5px; align-items:center;">
+              <select id="newBookCatSelect" class="filter-select" style="padding:3px 6px; font-size:0.73rem; width:auto;">
+                <option value="bm">Kategori: BM</option>
+                <option value="bi">Kategori: BI</option>
+                <option value="pi">Kategori: PI / Moral</option>
+              </select>
+              <button type="button" class="btn btn-primary" style="padding:3px 9px; font-size:0.73rem;" onclick="addSkpkBookItem()">+ Tambah Buku</button>
+            </div>
+          </div>
           <div style="padding:8px 12px; border-radius:10px; background:#f1f5f9; font-size:0.79rem; margin-bottom:10px;">
             BM: <strong>${totBm} naskhah</strong> | BI: <strong>${totBi} naskhah</strong> | Pend. Islam &amp; Moral: <strong>${totPi} naskhah</strong> (Jumlah: <strong>${totBm + totBi + totPi}</strong>)
           </div>
-          <table><thead><tr><th>Kategori</th><th>Nama Judul Buku</th><th>Kuantiti</th></tr></thead><tbody>
-            ${['bm','bi','pi'].map(cat => SKPK_DATA.books[cat].map((b, i) => `<tr><td><span class="badge badge-blue">${cat.toUpperCase()}</span></td><td><input class="filter-input" style="padding:3px 6px;" value="${b.title}" onchange="SKPK_DATA.books['${cat}'][${i}].title=this.value;"></td><td><input type="number" class="filter-input" style="width:60px; padding:3px;" value="${b.qty}" onchange="SKPK_DATA.books['${cat}'][${i}].qty=Number(this.value)||0; renderSkpkTabContent();"></td></tr>`).join('')).join('')}
+          <table><thead><tr><th>Kategori</th><th>Nama Judul Buku</th><th>Kuantiti</th><th class="no-print edit-only" style="width:44px; text-align:center;">Padam</th></tr></thead><tbody>
+            ${['bm','bi','pi'].map(cat => SKPK_DATA.books[cat].map((b, i) => `<tr>
+              <td><span class="badge badge-blue">${cat.toUpperCase()}</span></td>
+              <td><input class="filter-input" style="padding:3px 6px;" value="${escAttr(b.title)}" onchange="SKPK_DATA.books['${cat}'][${i}].title=this.value; saveAllSkpkToLocal(true);"></td>
+              <td><input type="number" class="filter-input" style="width:65px; padding:3px;" value="${b.qty}" onchange="SKPK_DATA.books['${cat}'][${i}].qty=Number(this.value)||0; saveAllSkpkToLocal(true); renderSkpkTabContent();"></td>
+              <td class="no-print edit-only" style="text-align:center;"><button type="button" class="btn btn-rose" style="padding:2px 7px; font-size:0.72rem;" title="Padam Bahan Bacaan" onclick="deleteSkpkBookItem('${cat}', ${i})">×</button></td>
+            </tr>`).join('')).join('')}
           </tbody></table>
         </div>
         <div style="background:#fff; border:1px solid var(--slate-200); border-radius:14px; padding:16px;">
-          <h4 style="font-size:0.9rem; font-weight:800; margin-bottom:8px;">Inventori Peralatan TMK, Permainan Luar &amp; Alat Muzik</h4>
-          <table><thead><tr><th>Kategori</th><th>Nama Peralatan</th><th>Berfungsi</th><th>Tidak Berfungsi</th></tr></thead><tbody>
-            ${[{k:'tmk',l:'TMK'},{k:'outdoor',l:'Luar'},{k:'music',l:'Muzik'}].map(grp => SKPK_DATA.equipment[grp.k].map((eq, i) => `<tr><td><span class="badge badge-violet">${grp.l}</span></td><td><input class="filter-input" style="padding:3px 6px;" value="${eq.name}" onchange="SKPK_DATA.equipment['${grp.k}'][${i}].name=this.value;"></td><td><input type="number" class="filter-input" style="width:56px; padding:3px;" value="${eq.ok}" onchange="SKPK_DATA.equipment['${grp.k}'][${i}].ok=Number(this.value)||0;"></td><td><input type="number" class="filter-input" style="width:56px; padding:3px;" value="${eq.bad}" onchange="SKPK_DATA.equipment['${grp.k}'][${i}].bad=Number(this.value)||0;"></td></tr>`).join('')).join('')}
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+            <h4 style="font-size:0.9rem; font-weight:800;">Inventori Peralatan TMK, Permainan Luar &amp; Alat Muzik</h4>
+            <div class="no-print edit-only" style="display:flex; gap:5px; align-items:center;">
+              <select id="newEquipCatSelect" class="filter-select" style="padding:3px 6px; font-size:0.73rem; width:auto;">
+                <option value="tmk">Kategori: TMK</option>
+                <option value="outdoor">Kategori: Permainan Luar</option>
+                <option value="music">Kategori: Alat Muzik</option>
+              </select>
+              <button type="button" class="btn btn-violet" style="padding:3px 9px; font-size:0.73rem;" onclick="addSkpkEquipItem()">+ Tambah Alat</button>
+            </div>
+          </div>
+          <table><thead><tr><th>Kategori</th><th>Nama Peralatan</th><th>Berfungsi</th><th>Tidak Berfungsi</th><th class="no-print edit-only" style="width:44px; text-align:center;">Padam</th></tr></thead><tbody>
+            ${[{k:'tmk',l:'TMK'},{k:'outdoor',l:'Luar'},{k:'music',l:'Muzik'}].map(grp => SKPK_DATA.equipment[grp.k].map((eq, i) => `<tr>
+              <td><span class="badge badge-violet">${grp.l}</span></td>
+              <td><input class="filter-input" style="padding:3px 6px;" value="${escAttr(eq.name)}" onchange="SKPK_DATA.equipment['${grp.k}'][${i}].name=this.value; saveAllSkpkToLocal(true);"></td>
+              <td><input type="number" class="filter-input" style="width:56px; padding:3px;" value="${eq.ok}" onchange="SKPK_DATA.equipment['${grp.k}'][${i}].ok=Number(this.value)||0; saveAllSkpkToLocal(true);"></td>
+              <td><input type="number" class="filter-input" style="width:56px; padding:3px;" value="${eq.bad}" onchange="SKPK_DATA.equipment['${grp.k}'][${i}].bad=Number(this.value)||0; saveAllSkpkToLocal(true);"></td>
+              <td class="no-print edit-only" style="text-align:center;"><button type="button" class="btn btn-rose" style="padding:2px 7px; font-size:0.72rem;" title="Padam Peralatan" onclick="deleteSkpkEquipItem('${grp.k}', ${i})">×</button></td>
+            </tr>`).join('')).join('')}
           </tbody></table>
         </div>
       </div>`;
@@ -5313,34 +5369,67 @@ function renderSkpkTabContent() {
 
   // TAB 8: GALERI EVIDENS BERGAMBAR & PAUTAN DOKUMEN KPM
   if (activeSkpkTab === 'evidens') {
+    const escAttr = (val) => String(val ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
     const keys = Object.keys(SKPK_DATA.evidencePhotos);
     const cards = keys.map((k, idx) => {
       const imgData = SKPK_DATA.evidencePhotos[k];
       return `
         <div class="ev-photo-card">
-          <div class="ev-photo-preview" onclick="document.getElementById('evFile_${idx}').click()">
-            ${imgData ? `<img src="${imgData}" alt="${k}">` : `<span>Klik untuk Muat Naik Foto Evidens</span>`}
+          <div class="ev-photo-preview" onclick="document.getElementById('evFile_${idx}').click()" title="Klik untuk muat naik / tukar gambar evidens">
+            ${imgData ? `<img src="${imgData}" alt="${escAttr(k)}">` : `<span>Klik untuk Muat Naik Foto Evidens</span>`}
           </div>
-          <input type="file" id="evFile_${idx}" accept="image/*" style="display:none;" onchange="handleSkpkPhotoUpload(event, '${k.replace(/'/g, "'")}')">
-          <div class="ev-photo-label">${k}</div>
+          <input type="file" id="evFile_${idx}" accept="image/*" style="display:none;" onchange="handleSkpkPhotoUploadByIdx(event, ${idx})">
+          <div style="display:flex; gap:4px; align-items:center;">
+            <input type="text" class="filter-input" style="padding:4px 7px; font-size:0.73rem; font-weight:700; text-align:center;" value="${escAttr(k)}" title="Edit tajuk gambar evidens" onchange="renameSkpkEvidenceTitle(${idx}, this.value)">
+            <button type="button" class="btn btn-rose no-print edit-only" style="padding:3px 7px; font-size:0.72rem;" title="Padam slot evidens" onclick="deleteSkpkEvidenceSlot(${idx})">×</button>
+          </div>
         </div>`;
     }).join('');
 
-    const kpmDocs = [
-      'Dokumen Kurikulum Prasekolah 2026 (Arus Perdana & Pendidikan Khas)',
-      'Buku Panduan Guru Pelaksanaan Kurikulum Prasekolah 2026',
-      'Garis Panduan Pengurusan Prasekolah KPM Edisi 2025',
-      'Instrumen Standard Kualiti Prasekolah Kebangsaan (SKPK) 2.0',
-      'Program Pengesanan Perkembangan & Intervensi Murid (ProsPIM)',
-      'Modul PEERS, Modul Integriti (MIPS), Modul 3R & Modul PKJR',
-      'Surat Pekeliling Kewangan Bil. 1 Tahun 2021 (PCG, BMP, BKKP)',
-      'Akta Pendidikan 1996 (Akta 550) & Pelan Strategik KPM 2024–2030'
-    ];
+    if (!Array.isArray(SKPK_DATA.kpmRefDocs)) {
+      SKPK_DATA.kpmRefDocs = [
+        { code: 'KPM-01', title: 'Dokumen Kurikulum Prasekolah 2026 (Arus Perdana & Pendidikan Khas)', qrImg: null },
+        { code: 'KPM-02', title: 'Buku Panduan Guru Pelaksanaan Kurikulum Prasekolah 2026', qrImg: null },
+        { code: 'KPM-03', title: 'Garis Panduan Pengurusan Prasekolah KPM Edisi 2025', qrImg: null },
+        { code: 'KPM-04', title: 'Instrumen Standard Kualiti Prasekolah Kebangsaan (SKPK) 2.0', qrImg: null },
+        { code: 'KPM-05', title: 'Program Pengesanan Perkembangan & Intervensi Murid (ProsPIM)', qrImg: null },
+        { code: 'KPM-06', title: 'Modul PEERS, Modul Integriti (MIPS), Modul 3R & Modul PKJR', qrImg: null },
+        { code: 'KPM-07', title: 'Surat Pekeliling Kewangan Bil. 1 Tahun 2021 (PCG, BMP, BKKP)', qrImg: null },
+        { code: 'KPM-08', title: 'Akta Pendidikan 1996 (Akta 550) & Pelan Strategik KPM 2024–2030', qrImg: null },
+        { code: 'KPM-09', title: 'Rujukan Dokumen Dasar / Surat Siaran KPM #9', qrImg: null },
+        { code: 'KPM-10', title: 'Rujukan Dokumen Dasar / Surat Siaran KPM #10', qrImg: null },
+        { code: 'KPM-11', title: 'Rujukan Dokumen Dasar / Surat Siaran KPM #11', qrImg: null },
+        { code: 'KPM-12', title: 'Rujukan Dokumen Dasar / Surat Siaran KPM #12', qrImg: null }
+      ];
+    }
+
+    const refDocCards = SKPK_DATA.kpmRefDocs.map((doc, dIdx) => `
+      <div class="ev-photo-card" style="text-align:left; border-style:solid; border-color:var(--slate-200); padding:10px; gap:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <span class="badge badge-blue">Ruang #${dIdx + 1}</span>
+          <input type="text" class="filter-input" style="padding:3px 7px; font-size:0.73rem; font-weight:800; width:115px; text-align:center; color:var(--violet);" value="${escAttr(doc.code)}" placeholder="Kod Dokumen" title="Edit Kod Dokumen" onchange="updateKpmRefDocField(${dIdx}, 'code', this.value)">
+          <button type="button" class="btn btn-rose no-print edit-only" style="padding:2px 7px; font-size:0.72rem;" title="Padam Ruangan Ini" onclick="deleteKpmRefDocSlot(${dIdx})">×</button>
+        </div>
+        <div class="ev-photo-preview" style="height:135px; background:#ffffff; border:1.5px dashed #94a3b8;" onclick="document.getElementById('kpmQrFile_${dIdx}').click()" title="Klik untuk muat naik gambar QR Kod dokumen">
+          ${doc.qrImg
+            ? `<img src="${doc.qrImg}" alt="${escAttr(doc.code)}" style="object-fit:contain; padding:6px;">`
+            : `<span style="padding:8px; text-align:center;">Klik Muat Naik<br><strong>Gambar QR Kod</strong></span>`}
+        </div>
+        <input type="file" id="kpmQrFile_${dIdx}" accept="image/*" style="display:none;" onchange="handleKpmRefQrUpload(event, ${dIdx})">
+        <div>
+          <label style="font-size:0.68rem; font-weight:700; color:var(--slate-500); display:block; margin-bottom:2px;">Tajuk Dokumen Rujukan:</label>
+          <input type="text" class="filter-input" style="padding:4px 7px; font-size:0.74rem; font-weight:700;" value="${escAttr(doc.title)}" placeholder="Masukkan tajuk dokumen..." title="Edit Tajuk Dokumen" onchange="updateKpmRefDocField(${dIdx}, 'title', this.value)">
+        </div>
+      </div>
+    `).join('');
 
     box.innerHTML = `
       <div style="background:#fff; border:1px solid var(--slate-200); border-radius:16px; padding:18px; margin-bottom:16px;">
-        <h4 style="font-size:0.94rem; font-weight:800; margin-bottom:4px;">Slot Muat Naik Gambar Evidens SKPK 2.0</h4>
-        <p style="font-size:0.76rem; color:var(--slate-500); margin-bottom:10px;">Klik pada mana-mana kotak di bawah untuk memuat naik gambar evidens kelas, 3K, dapur, keselamatan atau temu murni ibu bapa</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:4px;">
+          <h4 style="font-size:0.94rem; font-weight:800;">Slot Muat Naik Gambar Evidens SKPK 2.0</h4>
+          <button type="button" class="btn btn-primary no-print edit-only" style="padding:4px 10px; font-size:0.74rem;" onclick="addSkpkEvidenceSlot()">+ Tambah Slot Gambar Evidens</button>
+        </div>
+        <p style="font-size:0.76rem; color:var(--slate-500); margin-bottom:10px;">Klik pada kotak gambar untuk memuat naik foto, dan klik terus pada <strong>tajuk gambar</strong> di bawah setiap foto untuk menyunting tajuknya.</p>
         <div class="ev-photo-grid">${cards}</div>
       </div>
       <div style="background:linear-gradient(135deg, rgba(37,99,235,0.08), rgba(16,185,129,0.08)); border:1.5px solid rgba(37,99,235,0.25); border-radius:16px; padding:16px 18px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
@@ -5351,10 +5440,12 @@ function renderSkpkTabContent() {
         <button type="button" class="btn btn-primary" onclick="switchView('surat', document.querySelector('.nav-btn[data-view=surat]'))">Buka Tapak Fail Pengurusan &amp; Log Surat</button>
       </div>
       <div style="background:#fff; border:1px solid var(--slate-200); border-radius:16px; padding:18px;">
-        <h4 style="font-size:0.92rem; font-weight:800; margin-bottom:8px;">Senarai Rujukan Dokumen Dasar KPM</h4>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:8px;">
-          ${kpmDocs.map((d, i) => `<div style="padding:8px 12px; border-radius:10px; background:#f8fafc; border:1px solid var(--slate-200); font-size:0.79rem; font-weight:600;">${i+1}. ${d}</div>`).join('')}
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:4px;">
+          <h4 style="font-size:0.94rem; font-weight:800;">Senarai Rujukan Dokumen Dasar KPM (Upload QR Kod, Tajuk &amp; Kod Dokumen)</h4>
+          <button type="button" class="btn btn-violet no-print edit-only" style="padding:4px 10px; font-size:0.74rem;" onclick="addKpmRefDocSlot()">+ Tambah Ruangan Dokumen</button>
         </div>
+        <p style="font-size:0.76rem; color:var(--slate-500); margin-bottom:10px;">Klik pada kotak QR untuk memuat naik imej Kod QR dokumen, serta kemaskini <strong>Kod</strong> dan <strong>Tajuk Dokumen</strong> pada mana-mana ruangan.</p>
+        <div class="ev-photo-grid" style="grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));">${refDocCards}</div>
       </div>`;
   }
 }
@@ -5365,9 +5456,127 @@ function handleSkpkPhotoUpload(evt, key) {
   const reader = new FileReader();
   reader.onload = e => {
     SKPK_DATA.evidencePhotos[key] = e.target.result;
+    saveAllSkpkToLocal(true);
     renderSkpkTabContent();
   };
   reader.readAsDataURL(file);
+}
+
+function handleSkpkPhotoUploadByIdx(evt, idx) {
+  const keys = Object.keys(SKPK_DATA.evidencePhotos);
+  const key = keys[idx];
+  if (!key) return;
+  handleSkpkPhotoUpload(evt, key);
+}
+
+function renameSkpkEvidenceTitle(idx, newTitle) {
+  const trimmed = (newTitle || '').trim();
+  const keys = Object.keys(SKPK_DATA.evidencePhotos);
+  const oldKey = keys[idx];
+  if (!oldKey || !trimmed || trimmed === oldKey) {
+    renderSkpkTabContent();
+    return;
+  }
+  const updated = {};
+  keys.forEach((k, i) => {
+    if (i === idx) {
+      updated[trimmed] = SKPK_DATA.evidencePhotos[oldKey];
+    } else {
+      updated[k] = SKPK_DATA.evidencePhotos[k];
+    }
+  });
+  SKPK_DATA.evidencePhotos = updated;
+  saveAllSkpkToLocal(true);
+  renderSkpkTabContent();
+}
+
+function addSkpkEvidenceSlot() {
+  const count = Object.keys(SKPK_DATA.evidencePhotos).length + 1;
+  let title = `Evidens Bergambar SKPK #${count}`;
+  while (Object.prototype.hasOwnProperty.call(SKPK_DATA.evidencePhotos, title)) {
+    title += ' (Baharu)';
+  }
+  SKPK_DATA.evidencePhotos[title] = null;
+  saveAllSkpkToLocal(true);
+  renderSkpkTabContent();
+}
+
+function deleteSkpkEvidenceSlot(idx) {
+  const keys = Object.keys(SKPK_DATA.evidencePhotos);
+  const key = keys[idx];
+  if (!key) return;
+  if (!confirm(`Padam slot gambar evidens "${key}"?`)) return;
+  delete SKPK_DATA.evidencePhotos[key];
+  saveAllSkpkToLocal(true);
+  renderSkpkTabContent();
+}
+
+function addSkpkBookItem() {
+  const cat = document.getElementById('newBookCatSelect')?.value || 'bm';
+  if (!SKPK_DATA.books[cat]) SKPK_DATA.books[cat] = [];
+  SKPK_DATA.books[cat].push({ title: 'Judul Bahan Bacaan Baharu', qty: 1 });
+  saveAllSkpkToLocal(true);
+  renderSkpkTabContent();
+}
+
+function deleteSkpkBookItem(cat, idx) {
+  if (!SKPK_DATA.books[cat]) return;
+  if (!confirm('Padam judul bahan bacaan ini?')) return;
+  SKPK_DATA.books[cat].splice(idx, 1);
+  saveAllSkpkToLocal(true);
+  renderSkpkTabContent();
+}
+
+function addSkpkEquipItem() {
+  const cat = document.getElementById('newEquipCatSelect')?.value || 'tmk';
+  if (!SKPK_DATA.equipment[cat]) SKPK_DATA.equipment[cat] = [];
+  SKPK_DATA.equipment[cat].push({ name: 'Peralatan Baharu', ok: 1, bad: 0 });
+  saveAllSkpkToLocal(true);
+  renderSkpkTabContent();
+}
+
+function deleteSkpkEquipItem(cat, idx) {
+  if (!SKPK_DATA.equipment[cat]) return;
+  if (!confirm('Padam peralatan ini daripada inventori?')) return;
+  SKPK_DATA.equipment[cat].splice(idx, 1);
+  saveAllSkpkToLocal(true);
+  renderSkpkTabContent();
+}
+
+async function handleKpmRefQrUpload(evt, idx) {
+  const file = evt.target.files[0];
+  if (!file || !SKPK_DATA.kpmRefDocs[idx]) return;
+  const dataUrl = await compressImageFileToDataUrl(file, 420, 0.85);
+  SKPK_DATA.kpmRefDocs[idx].qrImg = dataUrl;
+  saveAllSkpkToLocal(true);
+  renderSkpkTabContent();
+}
+
+function updateKpmRefDocField(idx, field, val) {
+  if (!SKPK_DATA.kpmRefDocs[idx]) return;
+  SKPK_DATA.kpmRefDocs[idx][field] = (val || '').trim();
+  saveAllSkpkToLocal(true);
+}
+
+function addKpmRefDocSlot() {
+  if (!Array.isArray(SKPK_DATA.kpmRefDocs)) SKPK_DATA.kpmRefDocs = [];
+  const nextNum = SKPK_DATA.kpmRefDocs.length + 1;
+  const codeStr = 'KPM-' + String(nextNum).padStart(2, '0');
+  SKPK_DATA.kpmRefDocs.push({
+    code: codeStr,
+    title: `Rujukan Dokumen Dasar / Surat Siaran KPM #${nextNum}`,
+    qrImg: null
+  });
+  saveAllSkpkToLocal(true);
+  renderSkpkTabContent();
+}
+
+function deleteKpmRefDocSlot(idx) {
+  if (!Array.isArray(SKPK_DATA.kpmRefDocs) || !SKPK_DATA.kpmRefDocs[idx]) return;
+  if (!confirm(`Padam ruangan "${SKPK_DATA.kpmRefDocs[idx].code} - ${SKPK_DATA.kpmRefDocs[idx].title}"?`)) return;
+  SKPK_DATA.kpmRefDocs.splice(idx, 1);
+  saveAllSkpkToLocal(true);
+  renderSkpkTabContent();
 }
 
 function saveAllSkpkToLocal(silent = false) {
