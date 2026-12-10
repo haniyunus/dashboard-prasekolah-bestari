@@ -5070,6 +5070,14 @@ function renderSkpkDimensionChecklist(dkKey) {
     </div>`;
 }
 
+function toggleDk3TpMatrix(showVal) {
+  window.showDk3TpMatrix = !!showVal;
+  try {
+    localStorage.setItem('SKPK_SHOW_DK3_TP_MATRIX', window.showDk3TpMatrix ? 'true' : 'false');
+  } catch (e) {}
+  renderSkpkTabContent();
+}
+
 function renderSkpkTabContent() {
   const box = document.getElementById('skpkTabContent');
 
@@ -5446,16 +5454,37 @@ function renderSkpkTabContent() {
       </tr>`;
     }).join('');
 
+    if (typeof window.showDk3TpMatrix === 'undefined') {
+      window.showDk3TpMatrix = (localStorage.getItem('SKPK_SHOW_DK3_TP_MATRIX') !== 'false');
+    }
+    const isShown = window.showDk3TpMatrix;
+
     box.innerHTML = renderSkpkDimensionChecklist('dk3') + `
-      <div style="background:#fff; border:1px solid var(--slate-200); border-radius:16px; padding:18px; margin-top:16px;">
-        <h4 style="font-size:0.92rem; font-weight:800; margin-bottom:4px;">Matriks Tahap Penguasaan Murid (TP1 / TP2 / TP3) Mengikut Kohort Umur</h4>
-        <p style="font-size:0.75rem; color:var(--slate-500); margin-bottom:10px;">Tapak Fail SKPK Sesi ${activeSkpkYear} • Data pentaksiran 16 murid Prasekolah Bestari (Fasa: ${fExam})</p>
+      <div class="${isShown ? '' : 'no-print'}" style="background:#fff; border:1px solid var(--slate-200); border-radius:16px; padding:16px 18px; margin-top:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; ${isShown ? 'margin-bottom:10px;' : ''}">
+          <div>
+            <h4 style="font-size:0.92rem; font-weight:800; margin-bottom:2px;">Matriks Tahap Penguasaan Murid (TP1 / TP2 / TP3) Mengikut Kohort Umur</h4>
+            <p style="font-size:0.75rem; color:var(--slate-500);">Tapak Fail SKPK Sesi ${activeSkpkYear} • Data pentaksiran 16 murid Prasekolah Bestari (Fasa: ${fExam})</p>
+          </div>
+          <div class="no-print" style="display:inline-flex; align-items:center; gap:5px; background:#f1f5f9; border:1px solid var(--slate-300); padding:3px; border-radius:99px;">
+            <button type="button" class="btn ${isShown ? 'btn-primary' : 'btn-glass'}" style="padding:4px 12px; font-size:0.75rem; border-radius:99px;" onclick="toggleDk3TpMatrix(true)">
+              Papar Matriks
+            </button>
+            <button type="button" class="btn ${!isShown ? 'btn-rose' : 'btn-glass'}" style="padding:4px 12px; font-size:0.75rem; border-radius:99px;" onclick="toggleDk3TpMatrix(false)">
+              Tidak Papar (Sembunyi)
+            </button>
+          </div>
+        </div>
+        ${isShown ? `
         <div class="table-wrap">
           <table>
             <thead><tr><th>Bidang Pembelajaran (KP2026)</th><th>Umur 3+ (TP1/TP2/TP3)</th><th>Umur 4+ (TP1/TP2/TP3)</th><th>Umur 5+ (TP1/TP2/TP3)</th><th>Peratus TP2 &amp; TP3</th></tr></thead>
             <tbody>${tpRows}</tbody>
           </table>
-        </div>
+        </div>` : `
+        <div style="margin-top:8px; padding:8px 12px; border-radius:10px; background:#f8fafc; border:1px dashed #cbd5e1; font-size:0.76rem; color:var(--slate-500);">
+          Jadual Matriks Tahap Penguasaan Murid (TP1 / TP2 / TP3) disembunyikan dan tidak akan dipaparkan dalam cetakan/PDF. Klik <strong>Papar Matriks</strong> untuk memaparkannya semula.
+        </div>`}
       </div>`;
     return;
   }
