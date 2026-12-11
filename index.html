@@ -9470,12 +9470,14 @@ function downloadStandaloneEmbeddedHtml() {
       theme: localStorage.getItem('PRASEKOLAH_THEME') || 'theme-ceria'
     };
 
-    // Selamatkan aksara </script> di dalam JSON agar tidak memecahkan tag skrip HTML
-    const safeJson = JSON.stringify(bundle).replace(/<\/script>/gi, '<\\/script>');
-    const replacementScript = `<script id="embeddedPortalDataScript">\nwindow.__EMBEDDED_PORTAL_BUNDLE__ = ${safeJson};\n<\/script>`;
+    // Selamatkan aksara penutup skrip di dalam JSON agar tidak memecahkan tag HTML
+    const closeTag = '</' + 'script>';
+    const openTag = '<' + 'script id="embeddedPortalDataScript">';
+    const safeJson = JSON.stringify(bundle).replace(new RegExp('<\\/script>', 'gi'), '<\\/script>');
+    const replacementScript = openTag + '\nwindow.__EMBEDDED_PORTAL_BUNDLE__ = ' + safeJson + ';\n' + closeTag;
 
     let docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    const markerRegex = /<script id="embeddedPortalDataScript">[\s\S]*?<\/script>/i;
+    const markerRegex = new RegExp('<' + 'script id="embeddedPortalDataScript">[\\s\\S]*?<\\/script>', 'i');
     if (markerRegex.test(docHtml)) {
       docHtml = docHtml.replace(markerRegex, () => replacementScript);
     } else {
