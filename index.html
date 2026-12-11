@@ -4097,8 +4097,156 @@ let activeSkpkYear = '2027';
 
 function createBlankOrSessionSkpk(templateData, yearStr) {
   const clone = JSON.parse(JSON.stringify(templateData));
-  // Untuk Sesi 2026 (arkib) dan 2028 (perancangan akan datang), sediakan tapak bersih dengan profil asas guru/PPM/sekolah yang sama
-  if (yearStr === '2026' || yearStr === '2028') {
+  if (yearStr === '2026') {
+    clone.officialReport2026 = {
+      overallPct: 89.02,
+      dk1Score: 17.73,
+      dk2Score: 22.25,
+      dk3Score: 20.79,
+      dk4Score: 13.50,
+      dk5Score: 14.75,
+      submittedBy: 'NORAZMI BIN MOHAMED LAZIM',
+      submittedMykad: '760204085897',
+      submittedRole: 'GURU BESAR',
+      submittedDate: '23 / 11 / 2026'
+    };
+
+    // DK1: Profil & Jam Latihan Guru dan PPM (Laporan SKPK 2.0 2026)
+    clone.dk1.scorePct = 88.65;
+    clone.dk1.teacher.expCurrent = '21 Tahun 7 Bulan';
+    clone.dk1.teacher.academic = '2.00 / 1 (Ijazah Sarjana Muda)';
+    clone.dk1.teacher.professional = 'Ada (PAKK / Prasekolah)';
+    clone.dk1.teacher.cpd = [
+      { item: 'Bilangan jam menyampaikan ceramah/kursus/bengkel/taklimat/seminar berkaitan PAKK/Prasekolah/Pendidikan Khas', hours: 3 },
+      { item: 'Bilangan jam menghadiri ceramah/kursus/bengkel/taklimat/seminar berkaitan pedagogi Prasekolah/Pendidikan Khas', hours: 20 },
+      { item: 'Bilangan jam menghadiri lain-lain ceramah/kursus/bengkel/taklimat/seminar berkaitan pedagogi', hours: 30 },
+      { item: 'Bilangan jam menghadiri kursus/bengkel berkaitan pengurusan & pelaksanaan Program Prasekolah (kesihatan, pemakanan & keselamatan)', hours: 17 }
+    ];
+    clone.dk1.ppm.expTotal = '12 Tahun 7 Bulan';
+    clone.dk1.ppm.expCurrent = '12 Tahun 7 Bulan';
+    clone.dk1.ppm.academic = '1 / 1 (SPM / Kelayakan PPM)';
+    clone.dk1.ppm.cpd = [
+      { item: 'Bilangan jam menghadiri kursus/bengkel berkaitan pengurusan & pelaksanaan Program Prasekolah (kesihatan, pemakanan & keselamatan)', hours: 23 }
+    ];
+
+    // DK2: Tadbir Urus (Petunjuk Objektif & Subjektif PS 1-11)
+    clone.dk2.objective = [
+      { item: '1. Nisbah kanak-kanak : Guru (16 : 1)', val: 16 },
+      { item: '2. Nisbah kanak-kanak : PG/PPM (16 : 1)', val: 16 },
+      { item: '3. Bilangan pemantauan/penyeliaan dalaman ke atas pengurusan prasekolah', val: 3 },
+      { item: '4. Bilangan pemantauan/penyeliaan dalaman ke atas perancangan & pelaksanaan KPK', val: 2 },
+      { item: '5. Bilangan pemantauan/penyeliaan luaran ke atas pengurusan prasekolah', val: 4 },
+      { item: '6. Bilangan pemantauan/penyeliaan luaran ke atas perancangan & pelaksanaan KPK', val: 3 },
+      { item: '7. Bilangan pengauditan kewangan dalaman dilaksanakan', val: 2 },
+      { item: '8. Bilangan pengauditan kewangan luaran dilaksanakan', val: 1 },
+      { item: '9. Bilangan penganugerahan/pengiktirafan berkaitan prasekolah diterima', val: 5 }
+    ];
+    const dk2Scores = [4, 4, 4, 4, 3, 3, 4, 4, 3, 3, 2];
+    clone.dk2.subjective.forEach((s, i) => {
+      s.score = dk2Scores[i] !== undefined ? dk2Scores[i] : 4;
+      s.note = 'Rekod Rasmi SKPK 2.0 (Hantar: 23/11/2026)';
+    });
+    const ps9 = clone.dk2.subjective.find(s => s.no === 'PS 9');
+    if (ps9) {
+      ps9.note = 'Skor SKPK 2026: 3 (0.75) • Permohonan ePrasekolah Sesi 2027 (SMPK): 17/17 permohonan (16 Online, 1 Manual) berjaya ke Prasekolah Bestari (Kemaskini: 04/11/2026).';
+    }
+    clone.dk2.selectionMeetingDate = '04/11/2026 (Semakan SMPK: 06/12/2026)';
+    clone.dk2.smpkApplication2027 = {
+      printedDate: 'Ahad, 6 Disember 2026',
+      regUpdatedDate: '04/11/2026',
+      totalApplied: 17,
+      onlineCount: 16,
+      manualCount: 1,
+      incompleteCount: 0,
+      successCount: 17,
+      unsuccessfulCount: 0,
+      appealCount: 0,
+      applicants: [
+        { bil: 1, mykid: '210325080244', name: 'NUR AISYA SYAFIA BINTI MOHAMAD FAIZ', type: 'Online', date: '04/03/2026', income: 900.00, dep: 3, perCapita: 300.00, weight: 100, status: 'Berjaya - Prasekolah Bestari' },
+        { bil: 2, mykid: '210529080192', name: 'NUR SYAFFIA RAISHA BINTI SYAFAWI', type: 'Online', date: '05/03/2026', income: 1100.00, dep: 3, perCapita: 366.67, weight: 100, status: 'Berjaya - Prasekolah Bestari' },
+        { bil: 3, mykid: '210312100605', name: 'MUHAMMAD HAZIQ HAUFAN BIN MOHD HASZLAN', type: 'Online', date: '04/03/2026', income: 2500.00, dep: 4, perCapita: 625.00, weight: 95, status: 'Berjaya - Prasekolah Bestari' },
+        { bil: 4, mykid: '210316080445', name: 'MOHAMAD AISY RAYYAN BIN MOHAMAD AZRUL FIRDAUS', type: 'Online', date: '06/03/2026', income: 1700.00, dep: 3, perCapita: 566.67, weight: 95, status: 'Berjaya - Prasekolah Bestari' },
+        { bil: 5, mykid: '210503060650', name: 'NUR AISHA ALEESHA BINTI MOHD FADZRIL FAIZ', type: 'Online', date: '05/03/2026', income: 1500.00, dep: 2, perCapita: 750.00, weight: 95, status: 'Berjaya - Prasekolah Bestari' },
+        { bil: 6, mykid: '210619080362', name: 'PUTERI NUR ALEESHA ZAHARA BINTI MEGAT KAMARUZAMAN', type: 'Online', date: '05/03/2026', income: 2850.00, dep: 4, perCapita: 712.50, weight: 95, status: 'Berjaya - Prasekolah Bestari' },
+        { bil: 7, mykid: '211103080892', name: 'NUR AINUL MARDHIAH BINTI MOHAMAD KHAIRUL ANUAR', type: 'Online', date: '04/03/2026', income: 1700.00, dep: 3, perCapita: 566.67, weight: 95, status: 'Berjaya - Prasekolah Bestari' },
+        { bil: 8, mykid: '210609080510', name: 'NUR RAZIA MAHSURI BINTI AHMAD ZUREJ', type: 'Online', date: '05/03/2026', income: 1500.00, dep: 2, perCapita: 750.00, weight: 93, status: 'Berjaya - Prasekolah Bestari' },
+        { bil: 9, mykid: '210625080158', name: 'NUR ALYA ZAHIRAH BINTI RAZIF AZRUL', type: 'Online', date: '03/03/2026', income: 3500.00, dep: 4, perCapita: 875.00, weight: 90, status: 'Berjaya - Prasekolah Bestari' },
+        { bil: 10, mykid: '211022080612', name: 'NUR ALYSSA AMARA BINTI AZMIL', type: 'Online', date: '04/03/2026', income: 3500.00, dep: 3, perCapita: 1166.67, weight: 81, status: 'Berjaya - Prasekolah Bestari' },
+        { bil: 11, mykid: '211126080959', name: 'MEOR AHMAD YUSUF AL FAYYADH BIN MEOR AHMAD AMINUDDIN', type: 'Online', date: '04/03/2026', income: 2756.64, dep: 2, perCapita: 1378.32, weight: 80, status: 'Berjaya - Prasekolah Bestari' },
+        { bil: 12, mykid: '220510080683', name: 'MUHAMMAD IZZUL AIMAN BIN ZULNOHISHAM', type: 'Manual', date: '29/06/2026', income: 1500.00, dep: 3, perCapita: 500.00, weight: 80, status: 'Berjaya - Prasekolah Bestari' },
+        { bil: 13, mykid: '220126080486', name: 'WULAN ZUHAIRA BINTI TUMIJAN', type: 'Online', date: '05/03/2026', income: 1000.00, dep: 3, perCapita: 333.33, weight: 75, status: 'Berjaya - Prasekolah Bestari' },
+        { bil: 14, mykid: '220521030673', name: 'MUHAMMAD ARIQ MIKAIL BIN MUHAMMAD NUR AMIN', type: 'Online', date: '04/03/2026', income: 900.00, dep: 3, perCapita: 300.00, weight: 74, status: 'Berjaya - Prasekolah Bestari' },
+        { bil: 15, mykid: '210625102775', name: 'MUHAMMAD RIDZWAN NABIL BIN NYI NYI MIN', type: 'Online', date: '05/03/2026', income: 1700.00, dep: 1, perCapita: 1700.00, weight: 70, status: 'Berjaya - Prasekolah Bestari' },
+        { bil: 16, mykid: '221217101283', name: 'MUHAMMAD YUSUF MIKHAIL BIN MUHAMMAD FATHIN NURULLAH', type: 'Online', date: '04/03/2026', income: 1800.00, dep: 2, perCapita: 900.00, weight: 70, status: 'Berjaya - Prasekolah Bestari' },
+        { bil: 17, mykid: '210415080301', name: 'MUHAMMAD FATEH BIN MOHAMMAD SANI', type: 'Online', date: '04/03/2026', income: 14551.62, dep: 1, perCapita: 14551.62, weight: 69, status: 'Berjaya - Prasekolah Bestari' }
+      ]
+    };
+
+    // DK3: Kualiti Kurikulum (Petunjuk Objektif 1-7 & Subjektif PS 1-7)
+    clone.dk3.objective = [
+      { item: '1. Bilangan judul bahan bacaan di kelas prasekolah', val: 33 },
+      { item: '2. Bilangan jenis peralatan Teknologi Maklumat dan Komunikasi (TMK) berfungsi', val: 1 },
+      { item: '3. Bilangan jenis alat permainan luar yang berfungsi dan selamat digunakan', val: 4 },
+      { item: '4. Bilangan jenis peralatan sokongan berfungsi bagi MBK (TIDAK BERKENAAN)', val: 0 },
+      { item: '5. Bilangan jenis alat muzik yang berfungsi di kelas prasekolah', val: 4 },
+      { item: '6. Bilangan perjumpaan formal dengan ibu bapa/penjaga melaporkan perkembangan murid', val: 2 },
+      { item: '7. Peratus murid memperoleh Tahap Penguasaan 2 dan Tahap Penguasaan 3 dalam bidang pembelajaran:', val: '', isHeader: true },
+      { item: '   i. Bidang Pembelajaran Sosioemosi', val: 100, wajaran: 1, isPercent: true },
+      { item: '   ii. Bidang Pembelajaran Fizikal dan Kesejahteraan Diri', val: 100, wajaran: 1, isPercent: true },
+      { item: '   iii. Bidang Pembelajaran Kerohanian, Nilai dan Kewarganegaraan : Pendidikan Islam/Pendidikan Moral.*', val: 56, wajaran: 0.56, isPercent: true },
+      { item: '   iv. Bidang Pembelajaran Kerohanian, Nilai dan Kewarganegaraan : Pendidikan Kewarganegaraan.*', val: 100, wajaran: 1, isPercent: true },
+      { item: '   v. Bidang Pembelajaran Bahasa dan Literasi : Bahasa Melayu.*', val: 75, wajaran: 1.5, isPercent: true },
+      { item: '   vi. Bidang Pembelajaran Bahasa dan Literasi : Bahasa Inggeris.', val: 56, wajaran: 0.56, isPercent: true },
+      { item: '   vii. Bidang Pembelajaran Bahasa dan Literasi : Bahasa Cina/Bahasa Tamil.', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true },
+      { item: '   viii. Bidang Pembelajaran Kognitif.', val: 81, wajaran: 1.62, isPercent: true },
+      { item: '   ix. Bidang Pembelajaran Kreativiti dan Estetika.', val: 100, wajaran: 1, isPercent: true },
+      { item: '   x. Peratus Murid Berkeperluan Pendidikan Khas (MBPK) yang menguasai Bidang Pembelajaran Pengurusan Diri.', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true },
+      { item: '   xi. Peratus Murid Berkeperluan Pendidikan Khas (MBPK) yang menguasai Bidang Pembelajaran Kemahiran Asas Ketidakupayaan : Bahasa Isyarat.', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true },
+      { item: '   xii. Peratus Murid Berkeperluan Pendidikan Khas (MBPK) yang menguasai Bidang Pembelajaran Kemahiran Asas Ketidakupayaan : Braille.', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true },
+      { item: '   xiii. Peratus Murid Berkeperluan Pendidikan Khas (MBPK) yang menguasai Bidang Pembelajaran Kemahiran Asas Ketidakupayaan : Orientasi dan Mobiliti (O&M).', val: 'TIDAK BERKENAAN', wajaran: '-', isNA: true }
+    ];
+    const dk3Scores = [3, 4, 3, 3, 4, 4, 3];
+    clone.dk3.subjective.forEach((s, i) => {
+      s.score = dk3Scores[i] !== undefined ? dk3Scores[i] : 3;
+      s.note = 'Rekod Rasmi SKPK 2.0 2026';
+    });
+
+    // DK4: Pelibatan Ibu Bapa/Penjaga dan Komuniti
+    clone.dk4.objective = [
+      { item: '1. Bilangan aktiviti formal yang dilaksanakan bersama-sama ibu bapa/penjaga/komuniti', val: 2 },
+      { item: '2. Bilangan komunikasi formal untuk menyebarkan maklumat kepada ibu bapa/komuniti', val: 2 },
+      { item: '3. Bilangan maklum balas formal daripada ibu bapa/penjaga', val: 2 },
+      { item: '4. Bilangan perjumpaan formal/mesyuarat dengan ibu bapa/penjaga', val: 2 }
+    ];
+    const dk4Scores = [3, 4, 4, 3, 4];
+    clone.dk4.subjective.forEach((s, i) => {
+      s.score = dk4Scores[i] !== undefined ? dk4Scores[i] : 3;
+      s.note = 'Rekod Rasmi SKPK 2.0 2026';
+    });
+
+    // DK5: Kesihatan, Pemakanan dan Keselamatan
+    clone.dk5.objective = [
+      { item: '1. Bilangan pemeriksaan kesihatan murid oleh KKM/institusi diiktiraf', val: 2 },
+      { item: '2. Bilangan ruang bertenang (sickbay) yang disediakan untuk murid', val: 1 },
+      { item: '3. Bilangan tandas murid yang berfungsi di prasekolah', val: 3 },
+      { item: '4. Bilangan tandas murid yang menepati spesifikasi di prasekolah', val: 2 },
+      { item: '5. Bilangan sinki murid yang berfungsi di prasekolah', val: 3 },
+      { item: '6. Bilangan sinki murid yang menepati spesifikasi di prasekolah', val: 3 },
+      { item: '7. Bilangan murid dilindungi insurans (TPSM) oleh pihak prasekolah', val: 16 }
+    ];
+    const dk5Scores = [4, 4, 4, 4, 4, 3, 4, 4];
+    clone.dk5.subjective.forEach((s, i) => {
+      s.score = dk5Scores[i] !== undefined ? dk5Scores[i] : 4;
+      s.note = s.no === 'PS 3' ? 'Skor: 4 (1.00) • 3a. Makanan dibawa dari luar: TIDAK BERKENAAN' : 'Rekod Rasmi SKPK 2.0 2026';
+    });
+
+    clone.finance.monthlyAudit.forEach((m, idx) => {
+      const mm = String(idx + 1).padStart(2, '0');
+      m.date = `28/${mm}/2026`;
+      m.by = 'NORAZMI BIN MOHAMED LAZIM';
+      m.note = 'Semakan Fail SKPK 2026 (Dihantar: 23/11/2026).';
+    });
+  } else if (yearStr === '2028') {
     clone.dk1.scorePct = 0;
     ['dk2', 'dk3', 'dk4', 'dk5'].forEach(dk => {
       clone[dk].objective.forEach(o => {
@@ -4108,23 +4256,8 @@ function createBlankOrSessionSkpk(templateData, yearStr) {
       });
       clone[dk].subjective.forEach(s => { s.score = 0; s.note = ''; });
     });
-    if (yearStr === '2026') {
-      const setObj2026 = (prefix, pctVal, wajVal) => {
-        const found = clone.dk3.objective.find(x => x.item.trim().startsWith(prefix));
-        if (found) { found.val = pctVal; found.wajaran = wajVal; }
-      };
-      setObj2026('i.', 100, 1);
-      setObj2026('ii.', 100, 1);
-      setObj2026('iii.', 56, 0.56);
-      setObj2026('iv.', 100, 1);
-      setObj2026('v.', 75, 1.5);
-      setObj2026('vi.', 56, 0.56);
-      setObj2026('vii.', 'TIDAK BERKENAAN', '-');
-      setObj2026('viii.', 81, 1.62);
-      setObj2026('ix.', 100, 1);
-    }
     clone.dk2.awards = [];
-    clone.dk2.selectionMeetingDate = yearStr === '2026' ? '10 Julai 2025' : '10 Julai 2027';
+    clone.dk2.selectionMeetingDate = '10 Julai 2027';
     clone.takwim.forEach(t => { t.m = [0,0,0,0,0,0,0,0,0,0,0,0]; });
     clone.finance.pcgBakiLalu = 0;
     clone.finance.bmpBakiLalu = 0;
@@ -4134,7 +4267,7 @@ function createBlankOrSessionSkpk(templateData, yearStr) {
     clone.finance.monthlyAudit.forEach((m, idx) => {
       const mm = String(idx + 1).padStart(2, '0');
       m.date = `28/${mm}/${yearStr}`;
-      m.note = yearStr === '2026' ? 'Rekod semakan Fail SKPK 2026.' : 'Perancangan semakan Fail SKPK 2028.';
+      m.note = 'Perancangan semakan Fail SKPK 2028.';
     });
     clone.dk4.parentMatrix.forEach(p => { p.m = [0,0,0,0,0,0,0,0,0,0,0,0]; });
     Object.keys(clone.evidencePhotos).forEach(k => { clone.evidencePhotos[k] = null; });
@@ -5116,7 +5249,13 @@ function renderSkpkModule() {
   let tier = 'Cemerlang (Menepati Standard Kualiti Tinggi)';
   if (scores.overall < 60) tier = 'Perlu Penambahbaikan Segera';
   else if (scores.overall < 80) tier = 'Baik (Memenuhi Standard Minimum)';
-  document.getElementById('skpkOverallBadge').textContent = `Skor Keseluruhan PK-SKPK 2.0: ${scores.overall.toFixed(1)}% • Tahap: ${tier}`;
+  const off2026 = (activeSkpkYear === '2026' && SKPK_DATA.officialReport2026) ? SKPK_DATA.officialReport2026 : null;
+  if (off2026) {
+    document.getElementById('kpiSkpkScore').textContent = off2026.overallPct.toFixed(2) + '%';
+    document.getElementById('skpkOverallBadge').innerHTML = `Skor Rasmi SKPK 2.0 (2026): <strong>${off2026.overallPct.toFixed(2)}%</strong> • DK1: ${off2026.dk1Score} | DK2: ${off2026.dk2Score} | DK3: ${off2026.dk3Score} | DK4: ${off2026.dk4Score} | DK5: ${off2026.dk5Score}<br><span style="font-size:0.71rem; color:var(--slate-700);">Dihantar oleh: <strong>${off2026.submittedBy}</strong> (${off2026.submittedRole} • MyKad: ${off2026.submittedMykad}) • Tarikh Hantar: <strong>${off2026.submittedDate}</strong></span>`;
+  } else {
+    document.getElementById('skpkOverallBadge').textContent = `Skor Keseluruhan PK-SKPK 2.0: ${scores.overall.toFixed(1)}% • Tahap: ${tier}`;
+  }
 
   const dims = [
     { label: 'DK1: Kualiti Guru & PPM', val: scores.dk1, grad: 'linear-gradient(90deg, #10b981, #06b6d4)' },
@@ -5373,10 +5512,58 @@ function renderSkpkTabContent() {
         </div>
         <div style="background:#fff; border:1px solid var(--slate-200); border-radius:14px; padding:16px;">
           <h4 style="font-size:0.88rem; font-weight:800; margin-bottom:8px;">Rekod Mesyuarat Pemilihan Murid Prasekolah</h4>
-          <div style="margin-bottom:8px;"><label style="font-size:0.74rem; font-weight:600;">Tarikh Dilaksanakan (Sebelum 15 Julai)</label><input class="filter-input" value="${SKPK_DATA.dk2.selectionMeetingDate}" onchange="SKPK_DATA.dk2.selectionMeetingDate=this.value; saveAllSkpkToLocal(true);"></div>
+          <div style="margin-bottom:8px;"><label style="font-size:0.74rem; font-weight:600;">Tarikh Dilaksanakan / Pengesahan SMPK</label><input class="filter-input" value="${SKPK_DATA.dk2.selectionMeetingDate}" onchange="SKPK_DATA.dk2.selectionMeetingDate=this.value; saveAllSkpkToLocal(true);"></div>
           <div style="font-size:0.76rem; color:var(--slate-700);"><strong>Jawatankuasa Hadir:</strong> ${SKPK_DATA.dk2.selectionAttendees.join(', ')}</div>
         </div>
-      </div>`;
+      </div>
+      ${SKPK_DATA.dk2.smpkApplication2027 ? `
+      <div style="background:#fff; border:1.5px solid rgba(16,185,129,0.35); border-radius:16px; padding:18px; margin-top:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <h4 style="font-size:0.94rem; font-weight:800; color:var(--emerald-dark);">Evidens Pemilihan &amp; Pengambilan Murid SMPK (e-Prasekolah Sesi 2027)</h4>
+            <p style="font-size:0.75rem; color:var(--slate-600);">Sumber: Sistem Maklumat Prasekolah Kebangsaan (SMPK) • Maklumat Pendaftaran: <strong>${SKPK_DATA.dk2.smpkApplication2027.regUpdatedDate}</strong> • Tarikh Cetakan: <strong>${SKPK_DATA.dk2.smpkApplication2027.printedDate}</strong></p>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="badge badge-blue">Jumlah Permohonan: ${SKPK_DATA.dk2.smpkApplication2027.totalApplied}</span>
+            <span class="badge badge-cyan">Online: ${SKPK_DATA.dk2.smpkApplication2027.onlineCount} | Manual: ${SKPK_DATA.dk2.smpkApplication2027.manualCount}</span>
+            <span class="badge badge-emerald">Berjaya: ${SKPK_DATA.dk2.smpkApplication2027.successCount} / ${SKPK_DATA.dk2.smpkApplication2027.totalApplied}</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bil</th>
+                <th>No. MyKid</th>
+                <th>Nama Calon Murid</th>
+                <th>Mod</th>
+                <th>Tarikh Mohon</th>
+                <th>Pendapatan (RM)</th>
+                <th>Tanggungan</th>
+                <th>Perkapita (RM)</th>
+                <th>Markah Wajaran</th>
+                <th>Status Tawaran</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${SKPK_DATA.dk2.smpkApplication2027.applicants.map(ap => `
+                <tr>
+                  <td>${ap.bil}</td>
+                  <td style="font-family:monospace; font-size:0.76rem;">${ap.mykid}</td>
+                  <td><strong>${ap.name}</strong></td>
+                  <td><span class="badge ${ap.type === 'Manual' ? 'badge-amber' : 'badge-cyan'}">${ap.type}</span></td>
+                  <td>${ap.date}</td>
+                  <td>${Number(ap.income).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                  <td style="text-align:center;">${ap.dep}</td>
+                  <td>${Number(ap.perCapita).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                  <td style="text-align:center;"><strong>${ap.weight}</strong></td>
+                  <td><span class="badge badge-emerald">${ap.status}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>` : ''}`;
     return;
   }
 
@@ -6113,6 +6300,9 @@ function loadFromLocal() {
       ['2026', '2027', '2028'].forEach(yr => {
         if (parsed.skpkSessions[yr]) {
           SKPK_SESSIONS[yr] = parsed.skpkSessions[yr];
+          if (yr === '2026' && !SKPK_SESSIONS['2026'].officialReport2026) {
+            SKPK_SESSIONS['2026'] = createBlankOrSessionSkpk(SKPK_DATA, '2026');
+          }
           // Pastikan Petunjuk Objektif No. 7 (i - ix) wujud pada semua sesi
           const objList = SKPK_SESSIONS[yr].dk3?.objective || [];
           if (!objList.some(o => o.isHeader)) {
