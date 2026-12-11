@@ -3145,12 +3145,21 @@ MOHAMAD AISY RAYYAN BIN MOHAMAD AZRUL FIRDAUS   19/20   95%"></textarea>
             <input type="text" id="inSuratRujukan" class="filter-input" placeholder="cth: JPNPk.SP.PRA.600-3/2/1 (14)">
           </div>
           <div class="filter-group">
+            <label for="inSuratTahun">Tahun Rekod Surat</label>
+            <select id="inSuratTahun" class="filter-select" onchange="const dEl=document.getElementById('inSuratTarikhTerima'); if(dEl && dEl.value){ dEl.value = this.value + dEl.value.slice(4); }">
+              <option value="2026" selected>Tahun 2026</option>
+              <option value="2027">Tahun 2027</option>
+              <option value="2028">Tahun 2028</option>
+            </select>
+          </div>
+          <div class="filter-group">
             <label for="inSuratJenis">Jenis Surat Yang Diterima</label>
             <select id="inSuratJenis" class="filter-select">
               <option value="Panggilan Bengkel">Panggilan Bengkel</option>
               <option value="Panggilan Taklimat">Panggilan Taklimat</option>
-              <option value="Surat Arahan / Tindakan">Surat Arahan / Tindakan</option>
               <option value="Surat Makluman / Edaran">Surat Makluman / Edaran</option>
+              <option value="Surat Siaran / Pekeliling">Surat Siaran / Pekeliling</option>
+              <option value="Surat Arahan / Tindakan">Surat Arahan / Tindakan</option>
               <option value="Panggilan Mesyuarat">Panggilan Mesyuarat</option>
               <option value="Surat Pekeliling Ikhtisas (SPI)">Surat Pekeliling Ikhtisas (SPI)</option>
               <option value="Jemputan Program / KKM">Jemputan Program / KKM</option>
@@ -3162,7 +3171,7 @@ MOHAMAD AISY RAYYAN BIN MOHAMAD AZRUL FIRDAUS   19/20   95%"></textarea>
           </div>
           <div class="filter-group">
             <label for="inSuratTarikhTerima">Tarikh Surat Terima</label>
-            <input type="date" id="inSuratTarikhTerima" class="filter-input" value="2027-02-10">
+            <input type="date" id="inSuratTarikhTerima" class="filter-input" value="2026-02-10">
           </div>
           <div class="filter-group">
             <label for="inSuratTarikhLaksana">Tarikh Pelaksanaan Bengkel / Taklimat</label>
@@ -3185,16 +3194,23 @@ MOHAMAD AISY RAYYAN BIN MOHAMAD AZRUL FIRDAUS   19/20   95%"></textarea>
       <div class="glass-card" style="background:#ffffff;" id="suratAnnualReportSheet">
         <div class="card-header no-print" style="margin-bottom:12px;">
           <div>
-            <div class="card-title">Summary Laporan Tahunan Surat Diterima, Bengkel &amp; Taklimat (Sesi 2027)</div>
+            <div class="card-title" id="suratReportCardTitle">Summary Laporan Tahunan Surat Masuk, Bengkel &amp; Makluman (Semua Tahun)</div>
             <div class="card-subtitle">Format rasmi siap cetak (A4) untuk Fail Pengurusan Prasekolah &amp; semakan SKPK 2.0 (DK1 &amp; DK2)</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <select id="filterSuratJenis" class="filter-select" style="width:205px;" onchange="renderSuratModule()">
+            <select id="filterSuratTahun" class="filter-select" style="width:165px; font-weight:700; color:var(--blue);" onchange="renderSuratModule()">
+              <option value="ALL" selected>Semua Tahun (2026–2028)</option>
+              <option value="2026">Tahun 2026</option>
+              <option value="2027">Tahun 2027</option>
+              <option value="2028">Tahun 2028</option>
+            </select>
+            <select id="filterSuratJenis" class="filter-select" style="width:215px;" onchange="renderSuratModule()">
               <option value="ALL">Semua Jenis Surat</option>
               <option value="Panggilan Bengkel">Panggilan Bengkel</option>
               <option value="Panggilan Taklimat">Panggilan Taklimat</option>
-              <option value="Surat Arahan / Tindakan">Surat Arahan / Tindakan</option>
               <option value="Surat Makluman / Edaran">Surat Makluman / Edaran</option>
+              <option value="Surat Siaran / Pekeliling">Surat Siaran / Pekeliling</option>
+              <option value="Surat Arahan / Tindakan">Surat Arahan / Tindakan</option>
               <option value="Panggilan Mesyuarat">Panggilan Mesyuarat</option>
               <option value="Surat Pekeliling Ikhtisas (SPI)">Surat Pekeliling Ikhtisas (SPI)</option>
               <option value="Jemputan Program / KKM">Jemputan Program / KKM</option>
@@ -3213,7 +3229,7 @@ MOHAMAD AISY RAYYAN BIN MOHAMAD AZRUL FIRDAUS   19/20   95%"></textarea>
           <div style="text-align:center; flex:1;">
             <div style="font-size:0.73rem; font-weight:700; color:#059669; letter-spacing:0.05em;">KEMENTERIAN PENDIDIKAN MALAYSIA • UNIT PRASEKOLAH</div>
             <h3 style="font-size:1.05rem; font-weight:800; color:#0f172a; margin-top:2px;">SEKOLAH KEBANGSAAN PASIR KUBU, 36800 KAMPUNG GAJAH, PERAK</h3>
-            <div style="font-size:0.84rem; font-weight:800; color:#1e293b;">RUMUSAN TAHUNAN DAFTAR SURAT DITERIMA, BENGKEL &amp; TAKLIMAT (SESI 2027)</div>
+            <div style="font-size:0.84rem; font-weight:800; color:#1e293b;" id="suratPrintMainHeading">RUMUSAN TAHUNAN DAFTAR SURAT MASUK, BENGKEL &amp; MAKLUMAN (2026 – 2028)</div>
             <div style="font-size:0.73rem; color:#475569; margin-top:2px;"><strong>Kelas:</strong> Prasekolah Bestari (Kod: ABA 8239) &nbsp;•&nbsp; <strong>Fail:</strong> Fail Pengurusan Prasekolah &amp; Evidens SKPK 2.0</div>
           </div>
           <div style="width:56px; height:56px; flex-shrink:0; display:flex; align-items:center; justify-content:center;" id="suratHeaderSchool"></div>
@@ -6025,7 +6041,15 @@ function loadFromLocal() {
     if (parsed.students) STUDENTS_DATA = parsed.students;
     if (parsed.attendance) ATTENDANCE_DATA = parsed.attendance;
     if (parsed.reading) READING_DATA = parsed.reading;
-    if (parsed.surat) SURAT_DATA = parsed.surat;
+    if (parsed.surat) {
+      const saved2026 = parsed.surat.some(s => (s.tahun === '2026') || (s.tarikhTerima && s.tarikhTerima.startsWith('2026')));
+      if (!saved2026) {
+        const default2026Items = SURAT_DATA.filter(s => s.tahun === '2026');
+        SURAT_DATA = [...default2026Items, ...parsed.surat];
+      } else {
+        SURAT_DATA = parsed.surat;
+      }
+    }
     if (parsed.failPengurusan) {
       FAIL_PENGURUSAN_DATA = parsed.failPengurusan
         .filter(f => f.code !== 'FAIL-H')
@@ -7299,7 +7323,85 @@ Sila pulangkan jawapan dalam format JSON sah sahaja tanpa markdown:
 // ============================================================================
 let SURAT_DATA = [
   {
+    id: 'SRT-2601',
+    tahun: '2026',
+    nama: 'Surat Siaran KPM Bil. 4 Tahun 2025: Pelaksanaan Kurikulum Prasekolah 2026 di Sekolah KPM dan Institusi Pendidikan Swasta',
+    rujukan: 'KPM.100-1/3/2 Jld.11 (92)',
+    jenis: 'Surat Siaran / Pekeliling',
+    agensi: 'Kementerian Pendidikan Malaysia (BPSH)',
+    tarikhTerima: '2026-01-05',
+    tarikhLaksana: 'Mulai Sesi Persekolahan 2026',
+    catatan: 'Cikgu Nurul Hayati • Difailkan dalam Fail A & Fail E (Kurikulum)'
+  },
+  {
+    id: 'SRT-2602',
+    tahun: '2026',
+    nama: 'Panggilan Bengkel Penataran & Pemugaran Kurikulum Prasekolah 2026 Peringkat Daerah Perak Tengah',
+    rujukan: 'PPDPT.PRA.600-3/2/1 (04)',
+    jenis: 'Panggilan Bengkel',
+    agensi: 'PPD Perak Tengah',
+    tarikhTerima: '2026-01-20',
+    tarikhLaksana: '26 – 27 Januari 2026',
+    catatan: 'Cikgu Nurul Hayati • Selesai Hadir & Bahan Bengkel Difailkan (Fail C)'
+  },
+  {
+    id: 'SRT-2603',
+    tahun: '2026',
+    nama: 'Surat Makluman Pelaksanaan Saringan Awal ProsPIM & Instrumen Pentaksiran Prasekolah Kebangsaan (IPPK) Tahun 2026',
+    rujukan: 'JPNPk.SP.PRA.600-4/1/2 (11)',
+    jenis: 'Surat Makluman / Edaran',
+    agensi: 'Jabatan Pendidikan Negeri Perak',
+    tarikhTerima: '2026-02-11',
+    tarikhLaksana: 'Februari – November 2026',
+    catatan: 'Cikgu Nurul Hayati • Rekod IPPK1 & IPPK2 2026 Lengkap (Fail E)'
+  },
+  {
+    id: 'SRT-2604',
+    tahun: '2026',
+    nama: 'Bengkel Pengurusan Kewangan PCG, Bantuan Makanan Prasekolah (BMP) & BKKP Tahun 2026',
+    rujukan: 'PPDPT.PRA.400-2/1/5 (09)',
+    jenis: 'Panggilan Bengkel',
+    agensi: 'PPD Perak Tengah',
+    tarikhTerima: '2026-03-04',
+    tarikhLaksana: '11 Mac 2026',
+    catatan: 'Cikgu Nurul Hayati & PPM Azhani • ABM & Rekod Kewangan 2026 Dikemaskini (Fail D)'
+  },
+  {
+    id: 'SRT-2605',
+    tahun: '2026',
+    nama: 'Surat Makluman Pemeriksaan Kesihatan Pergigian, Fizikal & Suntikan Murid Prasekolah Tahun 2026',
+    rujukan: 'PKDPT.KKM.700-4/1 (16)',
+    jenis: 'Surat Makluman / Edaran',
+    agensi: 'Pejabat Kesihatan Daerah Perak Tengah',
+    tarikhTerima: '2026-04-08',
+    tarikhLaksana: '15 April 2026 & 19 Ogos 2026',
+    catatan: 'Cikgu Nurul Hayati & PPM Azhani • Rekod Kesihatan & BMI Lengkap (Fail I)'
+  },
+  {
+    id: 'SRT-2606',
+    tahun: '2026',
+    nama: 'Panggilan Bengkel Pengisian Instrumen Standard Kualiti Prasekolah Kebangsaan (PK-SKPK 2.0) Tahun 2026',
+    rujukan: 'JPNPk.SP.PRA.600-3/5/2 (28)',
+    jenis: 'Panggilan Bengkel',
+    agensi: 'Jabatan Pendidikan Negeri Perak',
+    tarikhTerima: '2026-09-14',
+    tarikhLaksana: '22 September 2026',
+    catatan: 'Cikgu Nurul Hayati • Penilaian Kendiri SKPK 2.0 Tahun 2026 Selesai'
+  },
+  {
+    id: 'SRT-2607',
+    tahun: '2026',
+    nama: 'Surat Makluman Penyelarasan Permohonan Kemasukan Murid Prasekolah KPM Sesi Persekolahan 2027',
+    rujukan: 'KPM.600-3/2/10 (53)',
+    jenis: 'Surat Makluman / Edaran',
+    agensi: 'Kementerian Pendidikan Malaysia / JPN Perak',
+    tarikhTerima: '2026-06-15',
+    tarikhLaksana: 'Jun – Julai 2026',
+    catatan: 'Jawatankuasa Pemilihan Murid • 16 Murid Sesi 2027 Diluluskan (Fail B)'
+  },
+  {
     id: 'SRT-01',
+    tahun: '2027',
     nama: 'Surat Siaran Pelaksanaan Kurikulum Prasekolah 2026 & Pentaksiran IPPK Sesi 2027',
     rujukan: 'KPM.100-1/3/2 Jld.5 (42)',
     jenis: 'Surat Pekeliling Ikhtisas (SPI)',
@@ -7401,7 +7503,14 @@ function renderHeroBannerLogos() {
   if (sEl && oprLogosData?.school) sEl.innerHTML = `<img src="${oprLogosData.school}" alt="Logo SK Pasir Kubu">`;
 }
 
+function getSuratItemYear(s) {
+  if (s.tahun) return String(s.tahun);
+  if (s.tarikhTerima && s.tarikhTerima.length >= 4) return s.tarikhTerima.slice(0, 4);
+  return '2027';
+}
+
 function renderSuratModule() {
+  const filterTahun = document.getElementById('filterSuratTahun')?.value || 'ALL';
   const filterJenis = document.getElementById('filterSuratJenis')?.value || 'ALL';
   const q = (document.getElementById('searchSuratInput')?.value || '').toLowerCase().trim();
 
@@ -7411,18 +7520,25 @@ function renderSuratModule() {
   if (jBox && oprLogosData?.jata) jBox.innerHTML = `<img src="${oprLogosData.jata}" alt="Jata Negara" style="width:100%; height:100%; object-fit:contain;">`;
   if (sBox && oprLogosData?.school) sBox.innerHTML = `<img src="${oprLogosData.school}" alt="Logo Sekolah" style="width:100%; height:100%; object-fit:contain;">`;
 
-  const totalAll = SURAT_DATA.length;
-  const bengkelCnt = SURAT_DATA.filter(s => /Bengkel|Taklimat|Mesyuarat/i.test(s.jenis)).length;
-  const arahanCnt = SURAT_DATA.filter(s => /Arahan|Makluman|Pekeliling/i.test(s.jenis)).length;
+  const yearScopedList = SURAT_DATA.filter(item => filterTahun === 'ALL' || getSuratItemYear(item) === filterTahun);
+  const totalAll = yearScopedList.length;
+  const bengkelCnt = yearScopedList.filter(s => /Bengkel|Taklimat|Mesyuarat/i.test(s.jenis)).length;
+  const arahanCnt = yearScopedList.filter(s => /Arahan|Makluman|Pekeliling|Siaran/i.test(s.jenis)).length;
 
   document.getElementById('suratKpiTotal').textContent = totalAll + ' Surat';
   document.getElementById('suratKpiBengkel').textContent = bengkelCnt + ' Sesi';
   document.getElementById('suratKpiArahan').textContent = arahanCnt + ' Dokumen';
 
-  const filtered = SURAT_DATA.filter(item => {
+  const yearLabel = filterTahun === 'ALL' ? 'SEMUA TAHUN (2026 – 2028)' : `TAHUN ${filterTahun}`;
+  const cardTitleEl = document.getElementById('suratReportCardTitle');
+  if (cardTitleEl) cardTitleEl.textContent = `Summary Laporan Tahunan Surat Masuk, Bengkel & Makluman (${yearLabel})`;
+  const printHeadEl = document.getElementById('suratPrintMainHeading');
+  if (printHeadEl) printHeadEl.textContent = `RUMUSAN TAHUNAN DAFTAR SURAT MASUK, BENGKEL & MAKLUMAN (${yearLabel})`;
+
+  const filtered = yearScopedList.filter(item => {
     if (filterJenis !== 'ALL' && item.jenis !== filterJenis) return false;
     if (q) {
-      const hay = `${item.nama} ${item.rujukan} ${item.jenis} ${item.agensi} ${item.catatan}`.toLowerCase();
+      const hay = `${item.nama} ${item.rujukan} ${item.jenis} ${item.agensi} ${item.catatan} ${getSuratItemYear(item)}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -7431,15 +7547,16 @@ function renderSuratModule() {
   // Ringkasan Eksekutif 1 Tahun untuk cetakan
   const summaryBanner = document.getElementById('suratSummaryStatsBanner');
   if (summaryBanner) {
-    summaryBanner.innerHTML = `<strong>RINGKASAN LAPORAN 1 TAHUN (SESI 2027):</strong> Sebanyak <strong>${totalAll} surat/dokumen rasmi</strong> telah diterima dan direkodkan dalam Fail Pengurusan Prasekolah Bestari, merangkumi <strong>${bengkelCnt} panggilan bengkel/taklimat/mesyuarat</strong> serta <strong>${arahanCnt} surat arahan/makluman/pekeliling KPM, JPN &amp; PPD</strong>. Semua surat telah diambil tindakan dan difailkan mengikut prosedur pengurusan fail prasekolah.`;
+    summaryBanner.innerHTML = `<strong>RINGKASAN LAPORAN (${yearLabel}):</strong> Sebanyak <strong>${totalAll} surat/dokumen rasmi</strong> telah diterima dan direkodkan dalam Fail Pengurusan Prasekolah Bestari, merangkumi <strong>${bengkelCnt} panggilan bengkel/taklimat/mesyuarat</strong> serta <strong>${arahanCnt} surat makluman/siaran/arahan/pekeliling KPM, JPN &amp; PPD</strong>. Semua surat telah diambil tindakan dan difailkan mengikut prosedur pengurusan fail prasekolah.`;
   }
 
   let html = `<table>
     <thead>
       <tr>
         <th style="width:42px;">Bil</th>
+        <th style="width:68px;">Tahun</th>
         <th>Nama / Tajuk Surat Diterima &amp; No. Rujukan</th>
-        <th style="width:155px;">Jenis Surat</th>
+        <th style="width:160px;">Jenis Surat</th>
         <th style="width:110px;">Tarikh Terima</th>
         <th style="width:145px;">Tarikh Bengkel / Taklimat</th>
         <th>Pegawai Terlibat &amp; Tindakan</th>
@@ -7449,18 +7566,20 @@ function renderSuratModule() {
     <tbody>`;
 
   if (!filtered.length) {
-    html += `<tr><td colspan="7" style="text-align:center; padding:22px; color:var(--slate-500);">Tiada rekod surat sepadan dengan carian semasa.</td></tr>`;
+    html += `<tr><td colspan="8" style="text-align:center; padding:22px; color:var(--slate-500);">Tiada rekod surat sepadan dengan tapisan tahun/jenis semasa.</td></tr>`;
   } else {
     filtered.forEach((s, idx) => {
       const realIdx = SURAT_DATA.findIndex(x => x.id === s.id);
+      const yr = getSuratItemYear(s);
       let badgeCls = 'badge-blue';
       if (/Bengkel/i.test(s.jenis)) badgeCls = 'badge-violet';
       else if (/Taklimat|Mesyuarat/i.test(s.jenis)) badgeCls = 'badge-cyan';
-      else if (/Arahan|Pekeliling/i.test(s.jenis)) badgeCls = 'badge-emerald';
+      else if (/Makluman|Siaran|Arahan|Pekeliling/i.test(s.jenis)) badgeCls = 'badge-emerald';
       else if (/KKM/i.test(s.jenis)) badgeCls = 'badge-amber';
 
       html += `<tr>
         <td><strong>${idx + 1}</strong></td>
+        <td><span class="badge ${yr === '2026' ? 'badge-violet' : 'badge-blue'}">${yr}</span></td>
         <td>
           <div style="font-weight:700; color:var(--slate-900);">${s.nama}</div>
           <div style="font-size:0.72rem; color:var(--slate-500); margin-top:2px;"><strong>Ruj:</strong> ${s.rujukan || '-'} &nbsp;•&nbsp; <strong>Daripada:</strong> ${s.agensi || '-'}</div>
@@ -7482,10 +7601,11 @@ function renderSuratModule() {
 function addSuratRecord() {
   const nama = document.getElementById('inSuratNama').value.trim();
   const rujukan = document.getElementById('inSuratRujukan').value.trim();
+  const tahun = document.getElementById('inSuratTahun')?.value || '2026';
   const jenis = document.getElementById('inSuratJenis').value;
   const agensi = document.getElementById('inSuratAgensi').value.trim();
   const tarikhTerima = document.getElementById('inSuratTarikhTerima').value;
-  const tarikhLaksana = document.getElementById('inSuratTarikhLaksana').value.trim() || 'Makluman / Tiada';
+  const tarikhLaksana = document.getElementById('inSuratTarikhLaksana').value.trim() || 'Makluman / Edaran Rasmi';
   const catatan = document.getElementById('inSuratCatatan').value.trim() || 'Cikgu Nurul Hayati • Difailkan dalam Fail Pengurusan';
 
   if (!nama) {
@@ -7495,11 +7615,12 @@ function addSuratRecord() {
 
   SURAT_DATA.unshift({
     id: 'SRT-' + Date.now().toString().slice(-4),
+    tahun,
     nama,
     rujukan: rujukan || '-',
     jenis,
     agensi: agensi || 'PPD / JPN / KPM',
-    tarikhTerima: tarikhTerima || '2027-03-15',
+    tarikhTerima: tarikhTerima || `${tahun}-03-15`,
     tarikhLaksana,
     catatan
   });
