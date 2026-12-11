@@ -1733,11 +1733,15 @@ const MiniQR = (function() {
     </button>
   </nav>
 
-  <div class="sidebar-footer">
+  <div class="sidebar-footer" style="display:flex; flex-direction:column; gap:6px;">
     <div class="compliance-pill">
       <span class="pulse-dot"></span>
       <span>Auto-Simpan Pelayar Aktif</span>
     </div>
+    <button type="button" onclick="openCloudSyncModal()" style="background:rgba(37,99,235,0.12); border:1px solid rgba(56,189,248,0.35); border-radius:8px; padding:5px 8px; display:flex; align-items:center; gap:6px; cursor:pointer; text-align:left; width:100%;">
+      <span id="sidebarCloudDot" style="width:8px; height:8px; border-radius:50%; background:#94a3b8; flex-shrink:0;"></span>
+      <span id="sidebarCloudStatusText" style="font-size:0.71rem; font-weight:700; color:#38bdf8;">Live Sync: Belum Disambung</span>
+    </button>
   </div>
 </aside>
 
@@ -1769,15 +1773,22 @@ const MiniQR = (function() {
         Markah Murid
       </button>
 
+      <button type="button" class="btn btn-glass" id="topbarCloudSyncBtn" onclick="openCloudSyncModal()" title="Tetapan & Status Live Sync Google Sheets">
+        <span id="topbarCloudDot" style="width:8px; height:8px; border-radius:50%; background:#94a3b8; display:inline-block;"></span>
+        <span id="topbarCloudBtnLabel">Live Sync</span>
+      </button>
+
       <div style="position:relative; display:inline-block;" id="topbarToolsDropdownWrap">
         <button type="button" class="btn btn-glass" onclick="toggleTopbarToolsMenu(event)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           Tetapan &amp; Data ▾
         </button>
-        <div id="topbarToolsMenu" style="display:none; position:absolute; right:0; top:calc(100% + 6px); min-width:215px; background:#ffffff; border:1px solid var(--slate-200); border-radius:14px; box-shadow:0 14px 34px rgba(15,23,42,0.16); padding:6px; z-index:90;">
-          <button type="button" class="nav-btn edit-only" style="padding:8px 10px; font-size:0.79rem; color:var(--slate-800);" onclick="closeTopbarToolsMenu(); openGradeModal();">Skala Gred &amp; Ambang Lulus</button>
+        <div id="topbarToolsMenu" style="display:none; position:absolute; right:0; top:calc(100% + 6px); min-width:235px; background:#ffffff; border:1px solid var(--slate-200); border-radius:14px; box-shadow:0 14px 34px rgba(15,23,42,0.16); padding:6px; z-index:90;">
+          <button type="button" class="nav-btn" style="padding:8px 10px; font-size:0.79rem; color:var(--blue); font-weight:800;" onclick="closeTopbarToolsMenu(); openCloudSyncModal();">Tetapan Live Sync (Google Sheets)</button>
+          <button type="button" class="nav-btn" style="padding:8px 10px; font-size:0.79rem; color:var(--violet); font-weight:700;" onclick="closeTopbarToolsMenu(); downloadStandaloneEmbeddedHtml();">Muat Turun index.html (Data Tertanam)</button>
           <button type="button" class="nav-btn" style="padding:8px 10px; font-size:0.79rem; color:var(--emerald-dark); font-weight:700;" onclick="closeTopbarToolsMenu(); openBackupModal();">Backup &amp; Restore Fail (.JSON)</button>
-          <button type="button" class="nav-btn" style="padding:8px 10px; font-size:0.79rem; color:var(--blue); font-weight:700;" onclick="closeTopbarToolsMenu(); exportFilteredCSV();">Eksport Data Pentaksiran (CSV)</button>
+          <button type="button" class="nav-btn edit-only" style="padding:8px 10px; font-size:0.79rem; color:var(--slate-800);" onclick="closeTopbarToolsMenu(); openGradeModal();">Skala Gred &amp; Ambang Lulus</button>
+          <button type="button" class="nav-btn" style="padding:8px 10px; font-size:0.79rem; color:var(--slate-700);" onclick="closeTopbarToolsMenu(); exportFilteredCSV();">Eksport Data Pentaksiran (CSV)</button>
           <button type="button" class="nav-btn edit-only" style="padding:8px 10px; font-size:0.79rem; color:var(--slate-700);" onclick="closeTopbarToolsMenu(); openPinModal();">Tukar PIN Guru &amp; PPM</button>
         </div>
       </div>
@@ -3535,6 +3546,88 @@ Peralatan pakai buang mesra alam & apron murid | 16 unit | 40.00</textarea>
 </div>
 
 
+<!-- Modal Tetapan Live Sync Google Sheets (Auto-Sync Komputer & Telefon Bimbit) -->
+<div class="modal-backdrop" id="cloudSyncModal">
+  <div class="modal-box" style="max-width:650px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <div>
+        <h3 style="font-size:1.06rem; font-weight:800; color:var(--slate-900);">Tetapan Live Sync (Google Sheets) — Auto-Kemaskini Merentas Peranti</h3>
+        <p style="font-size:0.76rem; color:var(--slate-500);">Setiap perubahan SKPK 2.0, markah, kehadiran, bacaan &amp; surat akan dikemas kini secara automatik antara komputer dan telefon bimbit.</p>
+      </div>
+      <button type="button" class="btn btn-glass" style="padding:4px 10px;" onclick="closeCloudSyncModal()">Tutup</button>
+    </div>
+
+    <div id="cloudSyncStatusBanner" style="padding:10px 13px; border-radius:12px; background:#f8fafc; border:1px solid var(--slate-200); font-size:0.79rem; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+      <div><strong>Status Semasa:</strong> <span id="cloudSyncModalStatusText" style="color:var(--slate-600);">Belum disambungkan ke Google Sheets</span></div>
+      <span id="cloudSyncLastTime" style="font-size:0.73rem; color:var(--slate-500);"></span>
+    </div>
+
+    <!-- Langkah 1: Salin Kod Apps Script -->
+    <div style="padding:13px 15px; border-radius:14px; background:rgba(124,58,237,0.06); border:1.5px solid rgba(124,58,237,0.24); margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+        <span style="font-size:0.84rem; font-weight:800; color:var(--violet);">Langkah 1: Salin Kod Google Apps Script (Sekali Klik)</span>
+        <button type="button" class="btn btn-violet" style="padding:5px 12px; font-size:0.76rem;" onclick="copyGoogleAppsScriptCode()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Salin Kod Apps Script
+        </button>
+      </div>
+      <p style="font-size:0.75rem; color:var(--slate-600); margin-bottom:8px;">
+        Buka <strong>Google Sheets</strong> baharu &rarr; klik menu <strong>Extensions &gt; Apps Script</strong> &rarr; padam teks asal (<code>Ctrl+A</code> &rarr; <code>Backspace</code>) &rarr; tampal (<code>Ctrl+V</code>) kod di bawah &rarr; klik <strong>Deploy &gt; New deployment &gt; Web app</strong> (<em>Execute as: Me</em>, <em>Who has access: Anyone</em>).
+      </p>
+      <textarea id="googleAppsScriptTemplateBox" class="filter-textarea" rows="5" readonly style="font-family:monospace; font-size:0.72rem; background:#0f172a; color:#e2e8f0; border-color:#334155;">const SHEET_NAME = 'PortalData';
+
+function getOrCreateSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.getRange('A1:B1').setValues([['UpdatedAt', 'PayloadJSON']]);
+  }
+  return sheet;
+}
+
+function doGet(e) {
+  const sheet = getOrCreateSheet();
+  const val = sheet.getRange('B2').getValue();
+  const output = val ? val : JSON.stringify({ empty: true });
+  return ContentService.createTextOutput(output).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const sheet = getOrCreateSheet();
+  const raw = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
+  sheet.getRange('A2').setValue(new Date().toISOString());
+  sheet.getRange('B2').setValue(raw);
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', savedAt: new Date().toISOString() })).setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+    </div>
+
+    <!-- Langkah 2: Tampal Web App URL & Sambungkan -->
+    <div style="padding:13px 15px; border-radius:14px; background:rgba(16,185,129,0.07); border:1.5px solid rgba(16,185,129,0.28); margin-bottom:12px;">
+      <div style="font-size:0.84rem; font-weight:800; color:var(--emerald-dark); margin-bottom:6px;">Langkah 2: Tampal Web App URL Google Apps Script Di Sini</div>
+      <div class="filter-group" style="margin-bottom:10px;">
+        <label for="cloudSyncUrlInput">Pautan Web App URL (bermula dengan <code>https://script.google.com/macros/s/.../exec</code>)</label>
+        <input type="url" id="cloudSyncUrlInput" class="filter-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-emerald" onclick="saveCloudSyncUrlAndPush()">
+          Simpan URL &amp; Hantar Data Sekarang
+        </button>
+        <button type="button" class="btn btn-primary" onclick="pullFromCloudSync(false)">
+          Tarik Data Terkini Dari Google Sheets
+        </button>
+        <button type="button" class="btn btn-rose" style="margin-left:auto;" onclick="disconnectCloudSync()">
+          Putuskan Sambungan
+        </button>
+      </div>
+    </div>
+
+    <div style="font-size:0.74rem; color:var(--slate-600); background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:9px 12px;">
+      <strong>Tip Penting Untuk Telefon Bimbit &amp; GitHub Pages:</strong> Selepas menampal URL di komputer, klik <strong>Muat Turun index.html (Data Tertanam)</strong> di menu <em>Tetapan &amp; Data ▾</em> dan muat naik ke GitHub Pages sekali sahaja — selepas itu URL Google Sheets akan tertanam kekal di semua peranti!
+    </div>
+  </div>
+</div>
+
 <!-- Modal Backup & Restore Data Sistem (2026 - 2028) -->
 <div class="modal-backdrop" id="backupModal">
   <div class="modal-box" style="max-width:560px;">
@@ -3547,9 +3640,18 @@ Peralatan pakai buang mesra alam & apron murid | 16 unit | 40.00</textarea>
     </p>
 
     <div style="display:grid; grid-template-columns:1fr; gap:12px;">
+      <div style="padding:14px; border-radius:14px; background:linear-gradient(135deg, rgba(124,58,237,0.09), rgba(37,99,235,0.09)); border:1.5px solid rgba(124,58,237,0.35);">
+        <div style="font-size:0.86rem; font-weight:800; color:var(--violet); margin-bottom:4px;">1. Muat Turun Fail <code>index.html</code> Baharu (Tertanam Semua Data Terkini)</div>
+        <p style="font-size:0.76rem; color:var(--slate-600); margin-bottom:10px;">Menjana fail <strong>index.html</strong> lengkap yang sudah ditanam semua rekod SKPK 2.0 (2026–2028), markah murid, kehadiran idMe, rekod bacaan, portfolio, log surat, fail pengurusan, OPR &amp; logo. Terus muat naik fail ini ke GitHub Pages atau buka di telefon bimbit tanpa perlu restore manual!</p>
+        <button type="button" class="btn btn-violet" style="width:100%; justify-content:center;" onclick="downloadStandaloneEmbeddedHtml()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Muat Turun index.html Baharu (Semua Data Tertanam)
+        </button>
+      </div>
+
       <div style="padding:14px; border-radius:14px; background:rgba(16,185,129,0.08); border:1.5px solid rgba(16,185,129,0.28);">
-        <div style="font-size:0.86rem; font-weight:800; color:var(--emerald-dark); margin-bottom:4px;">1. Muat Turun Fail Backup Penuh (.JSON)</div>
-        <p style="font-size:0.76rem; color:var(--slate-600); margin-bottom:10px;">Simpan semua perubahan terkini ke dalam satu fail backup bertarikh hari ini.</p>
+        <div style="font-size:0.86rem; font-weight:800; color:var(--emerald-dark); margin-bottom:4px;">2. Muat Turun Fail Backup Penuh (.JSON)</div>
+        <p style="font-size:0.76rem; color:var(--slate-600); margin-bottom:10px;">Simpan salinan sandaran data ringan (.json) bertarikh hari ini untuk dipulihkan kemudian.</p>
         <button type="button" class="btn btn-emerald" style="width:100%; justify-content:center;" onclick="downloadFullSystemBackup()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Muat Turun Backup Sekarang (.JSON)
@@ -3557,7 +3659,7 @@ Peralatan pakai buang mesra alam & apron murid | 16 unit | 40.00</textarea>
       </div>
 
       <div style="padding:14px; border-radius:14px; background:rgba(37,99,235,0.07); border:1.5px solid rgba(37,99,235,0.25);">
-        <div style="font-size:0.86rem; font-weight:800; color:var(--blue); margin-bottom:4px;">2. Pulihkan (Restore) Daripada Fail Backup</div>
+        <div style="font-size:0.86rem; font-weight:800; color:var(--blue); margin-bottom:4px;">3. Pulihkan (Restore) Daripada Fail Backup (.JSON)</div>
         <p style="font-size:0.76rem; color:var(--slate-600); margin-bottom:10px;">Pilih fail backup <code>.json</code> yang pernah disimpan sebelum ini untuk memulihkan semua rekod ke dalam portal ini.</p>
         <input type="file" id="restoreBackupFileInput" accept=".json,application/json" style="display:none;" onchange="restoreFullSystemBackup(event)">
         <button type="button" class="btn btn-primary" style="width:100%; justify-content:center;" onclick="document.getElementById('restoreBackupFileInput').click()">
@@ -5950,6 +6052,7 @@ function saveAllSkpkToLocal(silent = false) {
   try {
     SKPK_SESSIONS[activeSkpkYear] = SKPK_DATA;
     const payload = {
+      _savedAt: Date.now(),
       skpk: SKPK_DATA,
       skpkSessions: SKPK_SESSIONS,
       activeSkpkYear: activeSkpkYear,
@@ -5972,7 +6075,8 @@ function saveAllSkpkToLocal(silent = false) {
       }
     };
     localStorage.setItem('PRASEKOLAH_BESTARI_2027_DATA_V2', JSON.stringify(payload));
-    if (!silent) alert('Semua maklumat SKPK 2.0, takwim, belanjawan dan markah murid telah disimpan dalam pelayar!');
+    scheduleCloudPush();
+    if (!silent) alert('Semua maklumat SKPK 2.0, takwim, belanjawan dan markah murid telah disimpan & diselaraskan!');
   } catch (e) {
     if (!silent) alert('Data dikemas kini dalam sesi semasa.');
   }
@@ -9294,7 +9398,313 @@ function resetDefaultPin() {
   alert('PIN telah ditetapkan semula kepada PIN lalai: 2027');
 }
 
+</script>
+<script id="embeddedPortalDataScript">
+window.__EMBEDDED_PORTAL_BUNDLE__ = null;
+</script>
+<script>
+function applyEmbeddedBundleIfNeeded() {
+  try {
+    const emb = window.__EMBEDDED_PORTAL_BUNDLE__;
+    if (!emb || !emb.data) return;
+    const localRaw = localStorage.getItem('PRASEKOLAH_BESTARI_2027_DATA_V2');
+    let useEmbedded = false;
+    if (!localRaw) {
+      useEmbedded = true;
+    } else {
+      try {
+        const localParsed = JSON.parse(localRaw);
+        const localTs = Number(localParsed._savedAt || 0);
+        const embTs = Number(emb.exportedAtMs || 0);
+        if (embTs > localTs) useEmbedded = true;
+      } catch (e) {
+        useEmbedded = true;
+      }
+    }
+    if (useEmbedded) {
+      emb.data._savedAt = Number(emb.exportedAtMs || Date.now());
+      localStorage.setItem('PRASEKOLAH_BESTARI_2027_DATA_V2', JSON.stringify(emb.data));
+      if (emb.logos) {
+        localStorage.setItem('PRASEKOLAH_BESTARI_OPR_LOGOS_V28', JSON.stringify(emb.logos));
+      }
+      if (emb.oprDrafts) {
+        localStorage.setItem('PRASEKOLAH_BESTARI_OPR_DRAFTS_V2', JSON.stringify(emb.oprDrafts));
+      }
+      if (emb.kkDrafts) {
+        localStorage.setItem('PRASEKOLAH_BESTARI_KK_DRAFTS_V1', JSON.stringify(emb.kkDrafts));
+      }
+      if (emb.cloudSyncUrl && !localStorage.getItem('PRASEKOLAH_CLOUD_SYNC_URL')) {
+        localStorage.setItem('PRASEKOLAH_CLOUD_SYNC_URL', emb.cloudSyncUrl);
+      }
+      if (emb.pin) {
+        localStorage.setItem('PRASEKOLAH_BESTARI_PIN', emb.pin);
+      }
+      if (emb.theme) {
+        localStorage.setItem('PRASEKOLAH_THEME', emb.theme);
+      }
+    }
+  } catch (err) {
+    console.warn('applyEmbeddedBundleIfNeeded:', err);
+  }
+}
+
+function downloadStandaloneEmbeddedHtml() {
+  try {
+    saveAllSkpkToLocal(true);
+    const nowMs = Date.now();
+    const rawStr = localStorage.getItem('PRASEKOLAH_BESTARI_2027_DATA_V2') || '{}';
+    const dataObj = JSON.parse(rawStr);
+    dataObj._savedAt = nowMs;
+    localStorage.setItem('PRASEKOLAH_BESTARI_2027_DATA_V2', JSON.stringify(dataObj));
+
+    const bundle = {
+      portal: 'PORTAL PRASEKOLAH BESTARI',
+      exportedAt: new Date(nowMs).toISOString(),
+      exportedAtMs: nowMs,
+      data: dataObj,
+      logos: JSON.parse(localStorage.getItem('PRASEKOLAH_BESTARI_OPR_LOGOS_V28') || '{}'),
+      oprDrafts: JSON.parse(localStorage.getItem('PRASEKOLAH_BESTARI_OPR_DRAFTS_V2') || '[]'),
+      kkDrafts: JSON.parse(localStorage.getItem('PRASEKOLAH_BESTARI_KK_DRAFTS_V1') || '[]'),
+      cloudSyncUrl: localStorage.getItem('PRASEKOLAH_CLOUD_SYNC_URL') || '',
+      pin: localStorage.getItem('PRASEKOLAH_BESTARI_PIN') || '',
+      theme: localStorage.getItem('PRASEKOLAH_THEME') || 'theme-ceria'
+    };
+
+    // Selamatkan aksara </script> di dalam JSON agar tidak memecahkan tag skrip HTML
+    const safeJson = JSON.stringify(bundle).replace(/<\/script>/gi, '<\\/script>');
+    const replacementScript = `<script id="embeddedPortalDataScript">\nwindow.__EMBEDDED_PORTAL_BUNDLE__ = ${safeJson};\n<\/script>`;
+
+    let docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const markerRegex = /<script id="embeddedPortalDataScript">[\s\S]*?<\/script>/i;
+    if (markerRegex.test(docHtml)) {
+      docHtml = docHtml.replace(markerRegex, () => replacementScript);
+    } else {
+      docHtml = docHtml.replace('</body>', () => replacementScript + '\n</body>');
+    }
+
+    const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    alert('Fail index.html baharu yang sudah tertanam semua data terkini (SKPK 2026–2028, markah, kehadiran, bacaan, fail surat & OPR) berjaya dimuat turun!\n\nAnda boleh terus memuat naik fail index.html ini ke GitHub Pages atau menghantarnya ke telefon bimbit.');
+  } catch (err) {
+    alert('Ralat semasa menjana fail index.html tertanam data: ' + err.message);
+  }
+}
+
+
+// ============================================================================
+// ENJIN LIVE SYNC GOOGLE SHEETS (AUTO-SYNC KOMPUTER, TELEFON & PENTADBIR)
+// ============================================================================
+let cloudPushTimer = null;
+
+function getCloudSyncUrl() {
+  return (localStorage.getItem('PRASEKOLAH_CLOUD_SYNC_URL') || '').trim();
+}
+
+function updateCloudSyncIndicators(state, customMsg) {
+  const url = getCloudSyncUrl();
+  const topDot = document.getElementById('topbarCloudDot');
+  const topLbl = document.getElementById('topbarCloudBtnLabel');
+  const sideDot = document.getElementById('sidebarCloudDot');
+  const sideTxt = document.getElementById('sidebarCloudStatusText');
+  const modTxt = document.getElementById('cloudSyncModalStatusText');
+  const modTime = document.getElementById('cloudSyncLastTime');
+
+  let color = '#94a3b8';
+  let topText = 'Live Sync';
+  let sideText = 'Live Sync: Belum Disambung';
+  let modalText = 'Belum disambungkan ke Google Sheets';
+
+  if (url) {
+    if (state === 'syncing') {
+      color = '#f59e0b';
+      topText = 'Menyegerak...';
+      sideText = 'Live Sync: Menyegerak...';
+      modalText = 'Sedang menyegerakkan data dengan Google Sheets...';
+    } else if (state === 'error') {
+      color = '#e11d48';
+      topText = 'Ralat Sync';
+      sideText = 'Live Sync: Ralat Sambungan';
+      modalText = customMsg || 'Gagal berhubung dengan Google Sheets. Semak URL Web App.';
+    } else {
+      color = '#10b981';
+      topText = 'Live Sync Aktif';
+      sideText = 'Live Sync: Tersambung (Auto)';
+      modalText = customMsg || 'Tersambung & Auto-Kemaskini Aktif';
+    }
+  }
+
+  if (topDot) topDot.style.background = color;
+  if (topLbl) topLbl.textContent = topText;
+  if (sideDot) sideDot.style.background = color;
+  if (sideTxt) {
+    sideTxt.textContent = sideText;
+    sideTxt.style.color = url ? (state === 'error' ? '#fda4af' : '#34d399') : '#38bdf8';
+  }
+  if (modTxt) {
+    modTxt.textContent = modalText;
+    modTxt.style.color = url ? (state === 'error' ? 'var(--rose)' : 'var(--emerald-dark)') : 'var(--slate-600)';
+  }
+  const lastSyncStr = localStorage.getItem('PRASEKOLAH_CLOUD_LAST_SYNC');
+  if (modTime) {
+    modTime.textContent = lastSyncStr ? ('Kemas kini terakhir: ' + lastSyncStr) : '';
+  }
+}
+
+function openCloudSyncModal() {
+  const inp = document.getElementById('cloudSyncUrlInput');
+  if (inp) inp.value = getCloudSyncUrl();
+  updateCloudSyncIndicators('connected');
+  document.getElementById('cloudSyncModal').classList.add('open');
+}
+
+function closeCloudSyncModal() {
+  document.getElementById('cloudSyncModal').classList.remove('open');
+}
+
+function copyGoogleAppsScriptCode() {
+  const box = document.getElementById('googleAppsScriptTemplateBox');
+  if (!box) return;
+  box.select();
+  box.setSelectionRange(0, 99999);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(box.value).then(() => {
+      alert('Kod Google Apps Script berjaya disalin!\n\nSeterusnya: Buka Google Sheets > Extensions > Apps Script, padam kod asal, dan tampal (Ctrl+V).');
+    }).catch(() => {
+      document.execCommand('copy');
+      alert('Kod Google Apps Script berjaya disalin!');
+    });
+  } else {
+    document.execCommand('copy');
+    alert('Kod Google Apps Script berjaya disalin!');
+  }
+}
+
+function scheduleCloudPush() {
+  const url = getCloudSyncUrl();
+  if (!url) return;
+  if (cloudPushTimer) clearTimeout(cloudPushTimer);
+  cloudPushTimer = setTimeout(() => {
+    pushToCloudSync(true);
+  }, 1500);
+}
+
+async function pushToCloudSync(silent = true) {
+  const url = getCloudSyncUrl();
+  if (!url) return;
+  try {
+    updateCloudSyncIndicators('syncing');
+    const rawData = localStorage.getItem('PRASEKOLAH_BESTARI_2027_DATA_V2') || '{}';
+    const dataObj = JSON.parse(rawData);
+    if (!dataObj._savedAt) dataObj._savedAt = Date.now();
+
+    const cloudPacket = {
+      _savedAt: dataObj._savedAt,
+      data: dataObj,
+      oprDrafts: JSON.parse(localStorage.getItem('PRASEKOLAH_BESTARI_OPR_DRAFTS_V2') || '[]'),
+      kkDrafts: JSON.parse(localStorage.getItem('PRASEKOLAH_BESTARI_KK_DRAFTS_V1') || '[]'),
+      theme: localStorage.getItem('PRASEKOLAH_THEME') || 'theme-ceria'
+    };
+
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(cloudPacket)
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const nowTime = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    localStorage.setItem('PRASEKOLAH_CLOUD_LAST_SYNC', nowTime);
+    updateCloudSyncIndicators('connected', 'Data berjaya dihantar ke Google Sheets!');
+    if (!silent) alert('Semua data terkini berjaya dihantar ke Google Sheets!');
+  } catch (err) {
+    console.warn('pushToCloudSync:', err);
+    updateCloudSyncIndicators('error', 'Ralat hantar data: ' + err.message);
+    if (!silent) alert('Gagal menghantar data ke Google Sheets: ' + err.message + '\n\nPastikan Web App di-deploy dengan akses "Anyone".');
+  }
+}
+
+async function pullFromCloudSync(silent = true) {
+  const url = getCloudSyncUrl();
+  if (!url) return false;
+  try {
+    updateCloudSyncIndicators('syncing');
+    const res = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const packet = await res.json();
+    if (!packet || packet.empty || !packet.data) {
+      updateCloudSyncIndicators('connected', 'Google Sheets sedia (belum ada rekod awan).');
+      if (!silent) alert('Sambungan berjaya! Google Sheets masih kosong — sila klik "Simpan URL & Hantar Data Sekarang" dari peranti utama anda.');
+      return false;
+    }
+
+    const localRaw = localStorage.getItem('PRASEKOLAH_BESTARI_2027_DATA_V2');
+    let localTs = 0;
+    if (localRaw) {
+      try { localTs = Number(JSON.parse(localRaw)._savedAt || 0); } catch (e) {}
+    }
+    const cloudTs = Number(packet._savedAt || packet.data._savedAt || 0);
+
+    // Jika tarikan manual (!silent) ATAU data di Google Sheets lebih baharu daripada pelayar semasa
+    if (!silent || cloudTs > localTs) {
+      packet.data._savedAt = cloudTs || Date.now();
+      localStorage.setItem('PRASEKOLAH_BESTARI_2027_DATA_V2', JSON.stringify(packet.data));
+      if (packet.oprDrafts) localStorage.setItem('PRASEKOLAH_BESTARI_OPR_DRAFTS_V2', JSON.stringify(packet.oprDrafts));
+      if (packet.kkDrafts) localStorage.setItem('PRASEKOLAH_BESTARI_KK_DRAFTS_V1', JSON.stringify(packet.kkDrafts));
+
+      loadFromLocal();
+      updateAll();
+      if (typeof renderSavedOprTable === 'function') renderSavedOprTable();
+      if (typeof renderSavedKertasKerjaTable === 'function') renderSavedKertasKerjaTable();
+      if (typeof renderAttendanceModule === 'function') renderAttendanceModule();
+      if (typeof renderReadingAndQrModule === 'function') renderReadingAndQrModule();
+      if (typeof renderFailManagementGrid === 'function') renderFailManagementGrid();
+      if (typeof renderTulangFailGrid === 'function') renderTulangFailGrid();
+      if (typeof renderSuratModule === 'function') renderSuratModule();
+    }
+
+    const nowTime = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    localStorage.setItem('PRASEKOLAH_CLOUD_LAST_SYNC', nowTime);
+    updateCloudSyncIndicators('connected', 'Data terkini daripada Google Sheets telah dimuatkan.');
+    if (!silent) alert('Semua data terkini daripada Google Sheets berjaya dimuat turun & dikemas kini!');
+    return true;
+  } catch (err) {
+    console.warn('pullFromCloudSync:', err);
+    updateCloudSyncIndicators('error', 'Gagal tarik data: ' + err.message);
+    if (!silent) alert('Gagal membaca data dari Google Sheets: ' + err.message);
+    return false;
+  }
+}
+
+async function saveCloudSyncUrlAndPush() {
+  const inp = document.getElementById('cloudSyncUrlInput');
+  const val = (inp?.value || '').trim();
+  if (!val || !val.startsWith('https://script.google.com/')) {
+    alert('Sila masukkan pautan Web App URL Google Apps Script yang sah (bermula dengan https://script.google.com/...).');
+    return;
+  }
+  localStorage.setItem('PRASEKOLAH_CLOUD_SYNC_URL', val);
+  saveAllSkpkToLocal(true);
+  await pushToCloudSync(false);
+}
+
+function disconnectCloudSync() {
+  if (!confirm('Putuskan sambungan Live Sync Google Sheets pada pelayar ini?')) return;
+  localStorage.removeItem('PRASEKOLAH_CLOUD_SYNC_URL');
+  localStorage.removeItem('PRASEKOLAH_CLOUD_LAST_SYNC');
+  const inp = document.getElementById('cloudSyncUrlInput');
+  if (inp) inp.value = '';
+  updateCloudSyncIndicators('disconnected');
+  alert('Sambungan Live Sync telah diputuskan.');
+}
+
 function initDashboardApp() {
+  try { applyEmbeddedBundleIfNeeded(); } catch (e) { console.warn('applyEmbeddedBundle:', e); }
   try { loadFromLocal(); } catch (e) { console.warn('loadFromLocal:', e); }
   try { loadOprLogosFromLocal(); } catch (e) { console.warn('loadOprLogos:', e); }
   try { populateGateLogos(); } catch (e) {}
@@ -9346,6 +9756,18 @@ function initDashboardApp() {
       enterPentadbirMode();
     } else {
       enterEditorMode();
+    }
+  } catch (e) {}
+
+  try {
+    updateCloudSyncIndicators('connected');
+    if (getCloudSyncUrl()) {
+      pullFromCloudSync(true);
+      setInterval(() => {
+        if (document.visibilityState === 'visible' && getCloudSyncUrl()) {
+          pullFromCloudSync(true);
+        }
+      }, 30000);
     }
   } catch (e) {}
 }
