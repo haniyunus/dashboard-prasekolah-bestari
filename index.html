@@ -633,8 +633,18 @@
     body.print-kehadiran-only .section-view:not(#view-kehadiran) { display: none !important; }
     body.print-kehadiran-only #view-kehadiran { display: flex !important; }
     body.print-surat-only .section-view:not(#view-surat) { display: none !important; }
-    body.print-surat-only #view-surat { display: flex !important; }
-    body.print-surat-only #suratFormCard { display: none !important; }
+    body.print-surat-only #view-surat { display: flex !important; width: 100% !important; }
+    body.print-surat-only #suratFormCard,
+    body.print-surat-only #failManagementMasterCard,
+    body.print-surat-only #tulangFailMasterCard,
+    body.print-surat-only #view-surat .kpi-grid,
+    body.print-surat-only .school-hero-banner { display: none !important; }
+    body.print-surat-only #suratAnnualReportSheet {
+      border: none !important;
+      box-shadow: none !important;
+      padding: 4px 6px !important;
+      width: 100% !important;
+    }
   }
 
 
@@ -3216,9 +3226,18 @@ MOHAMAD AISY RAYYAN BIN MOHAMAD AZRUL FIRDAUS   19/20   95%"></textarea>
               <option value="Jemputan Program / KKM">Jemputan Program / KKM</option>
             </select>
             <input type="text" id="searchSuratInput" class="filter-input" style="width:210px;" placeholder="Cari nama surat / rujukan..." oninput="renderSuratModule()">
-            <button type="button" class="btn btn-violet" onclick="printSuratAnnualPDF()">
+            <button type="button" class="btn btn-primary" onclick="printSuratAnnualPDF()" title="Cetak rekod surat mengikut pilihan tahun yang ditapis">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-              Cetak / Save PDF Laporan 1 Tahun
+              Cetak Pilihan Tahun Semasa
+            </button>
+            <button type="button" class="btn btn-violet" style="padding:6px 10px; font-size:0.75rem;" onclick="printSuratBySpecificYear('2026')">
+              Cetak Surat 2026
+            </button>
+            <button type="button" class="btn btn-emerald" style="padding:6px 10px; font-size:0.75rem;" onclick="printSuratBySpecificYear('2027')">
+              Cetak Surat 2027
+            </button>
+            <button type="button" class="btn btn-glass" style="padding:6px 10px; font-size:0.75rem;" onclick="printSuratBySpecificYear('2028')">
+              Cetak Surat 2028
             </button>
           </div>
         </div>
@@ -7649,10 +7668,28 @@ function deleteSuratRecord(idx) {
   if (savedTheme) { changeDashboardTheme(savedTheme); const ts = document.getElementById('themeSwitcherSelect'); if (ts) ts.value = savedTheme; }
 }
 
+function getFilteredSuratList() {
+  const filterTahun = document.getElementById('filterSuratTahun')?.value || 'ALL';
+  const filterJenis = document.getElementById('filterSuratJenis')?.value || 'ALL';
+  const q = (document.getElementById('searchSuratInput')?.value || '').toLowerCase().trim();
+  return SURAT_DATA.filter(item => {
+    if (filterTahun !== 'ALL' && getSuratItemYear(item) !== filterTahun) return false;
+    if (filterJenis !== 'ALL' && item.jenis !== filterJenis) return false;
+    if (q) {
+      const hay = `${item.nama} ${item.rujukan} ${item.jenis} ${item.agensi} ${item.catatan} ${getSuratItemYear(item)}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
 function exportSuratCSV() {
-  const headers = ['Bil', 'Nama_Surat', 'No_Rujukan', 'Jenis_Surat', 'Agensi', 'Tarikh_Surat_Terima', 'Tarikh_Pelaksanaan_Bengkel_Taklimat', 'Pegawai_Tindakan'];
-  const rows = SURAT_DATA.map((s, idx) => [
+  const filterTahun = document.getElementById('filterSuratTahun')?.value || 'ALL';
+  const list = getFilteredSuratList();
+  const headers = ['Bil', 'Tahun', 'Nama_Surat', 'No_Rujukan', 'Jenis_Surat', 'Agensi', 'Tarikh_Surat_Terima', 'Tarikh_Pelaksanaan_Bengkel_Taklimat', 'Pegawai_Tindakan'];
+  const rows = list.map((s, idx) => [
     idx + 1,
+    getSuratItemYear(s),
     `"${s.nama.replace(/"/g, '""')}"`,
     `"${(s.rujukan || '').replace(/"/g, '""')}"`,
     `"${s.jenis}"`,
@@ -7666,15 +7703,24 @@ function exportSuratCSV() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'Summary_Laporan_Tahunan_Surat_Bengkel_Prasekolah_Bestari_2027.csv';
+  const yrSuffix = filterTahun === 'ALL' ? '2026_2028' : filterTahun;
+  a.download = `Summary_Laporan_Tahunan_Surat_Bengkel_Prasekolah_Bestari_${yrSuffix}.csv`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
 
+function printSuratBySpecificYear(yearVal) {
+  const yrSelect = document.getElementById('filterSuratTahun');
+  if (yrSelect) yrSelect.value = yearVal;
+  renderSuratModule();
+  printSuratAnnualPDF();
+}
+
 function printSuratAnnualPDF() {
-  document.body.classList.remove('print-fail-only');
+  renderSuratModule();
+  document.body.classList.remove('print-fail-only', 'print-tulang-only', 'print-kk-only');
   document.body.classList.remove('print-profile-only', 'print-opr-only', 'print-skpk-only', 'print-skpk-full', 'print-kehadiran-only', 'print-bacaan-only', 'print-qr-only');
   document.body.classList.add('print-surat-only');
   window.print();
