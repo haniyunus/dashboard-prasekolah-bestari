@@ -5923,42 +5923,56 @@ function renderSkpkTabContent() {
       </div>
       ${SKPK_DATA.booksEvidens2026 ? (() => {
         const catDefs = [
-          { key: 'bm', title: 'BAHASA MELAYU (16 Koleksi Utama)', badge: 'badge-blue' },
-          { key: 'bi', title: 'ENGLISH (14 Koleksi Utama)', badge: 'badge-violet' },
-          { key: 'dwibahasa', title: 'DWIBAHASA (2 Koleksi Utama)', badge: 'badge-emerald' },
-          { key: 'pelbagai', title: 'DWIBAHASA / PELBAGAI BAHASA (1 Koleksi Utama)', badge: 'badge-cyan' }
+          { key: 'bm', title: 'BAHASA MELAYU (16 Koleksi • 91 Tajuk Buku)', badge: 'badge-blue' },
+          { key: 'bi', title: 'ENGLISH (14 Koleksi • 93 Tajuk Buku)', badge: 'badge-violet' },
+          { key: 'dwibahasa', title: 'DWIBAHASA (2 Koleksi • 8 Tajuk Buku)', badge: 'badge-emerald' },
+          { key: 'pelbagai', title: 'DWIBAHASA / PELBAGAI BAHASA (1 Koleksi • 1 Tajuk Buku)', badge: 'badge-cyan' }
         ];
         return `
         <div style="background:#fff; border:1.5px solid rgba(37,99,235,0.28); border-radius:16px; padding:18px; margin-top:16px;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
             <div>
               <h4 style="font-size:0.95rem; font-weight:800; color:var(--blue);">Katalog Koleksi Utama &amp; Evidens Bergambar Bahan Bacaan Prasekolah Bestari (33 Koleksi)</h4>
-              <p style="font-size:0.76rem; color:var(--slate-600);">Senarai 33 koleksi utama buku Bahasa Melayu, English, Dwibahasa dan Pelbagai Bahasa (Bilangan = 1 bagi setiap koleksi)</p>
+              <p style="font-size:0.76rem; color:var(--slate-600);">Senarai lengkap koleksi utama beserta judul buku lampiran (Bilangan dikira mengikut jumlah tajuk buku dalam setiap koleksi: 193 tajuk)</p>
             </div>
-            <span class="badge badge-emerald">Jumlah: 33 Koleksi</span>
+            <span class="badge badge-emerald">33 Koleksi • 193 Tajuk Buku</span>
           </div>
           ${catDefs.map(cd => {
             const list = SKPK_DATA.booksEvidens2026[cd.key] || [];
             if (!list.length) return '';
+            const catTitleTotal = list.reduce((acc, item) => acc + ((item.titles && item.titles.length) || Number(item.qty) || 0), 0);
             return `
             <div style="margin-bottom:16px;">
-              <div style="margin-bottom:8px;"><span class="badge ${cd.badge}" style="font-size:0.76rem; padding:4px 10px;">${cd.title}</span></div>
+              <div style="margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+                <span class="badge ${cd.badge}" style="font-size:0.76rem; padding:4px 10px;">${cd.title}</span>
+                <span style="font-size:0.75rem; font-weight:700; color:var(--slate-600);">Jumlah Kategori: ${catTitleTotal} Tajuk Buku</span>
+              </div>
               <div class="table-wrap">
                 <table>
                   <thead>
                     <tr>
                       <th style="width:48px;">No.</th>
-                      <th>Tajuk Koleksi Utama</th>
-                      <th style="width:85px; text-align:center;">Bilangan</th>
+                      <th>Tajuk Koleksi Utama &amp; Senarai Nama Buku</th>
+                      <th style="width:95px; text-align:center;">Bilangan Tajuk</th>
                       <th style="width:175px; text-align:center;">Evidens Bergambar</th>
                     </tr>
                   </thead>
                   <tbody>
-                    ${list.map(bk => `
+                    ${list.map(bk => {
+                      const titleCount = (bk.titles && bk.titles.length) ? bk.titles.length : (Number(bk.qty) || 1);
+                      return `
                       <tr>
                         <td style="font-weight:800; text-align:center;">${bk.no}</td>
-                        <td style="font-weight:700; color:var(--slate-900); font-size:0.82rem;">${bk.collection}</td>
-                        <td style="font-weight:800; text-align:center; color:var(--blue);">1</td>
+                        <td>
+                          <div style="font-weight:800; color:var(--slate-900); font-size:0.82rem; margin-bottom:4px;">${bk.collection}</div>
+                          ${(bk.titles && bk.titles.length) ? `
+                            <ol style="margin:0; padding-left:20px; font-size:0.75rem; color:var(--slate-700); columns: ${bk.titles.length > 6 ? 2 : 1}; column-gap: 20px;">
+                              ${bk.titles.map(t => `<li style="margin-bottom:2px;">${t}</li>`; }).join('')}
+                            </ol>
+                          ` : ''}
+                        </td>
+                        <td style="font-weight:800; text-align:center; color:var(--blue); font-size:0.85rem;">${titleCount}</td>`;
+                    }).join('')}
                         <td style="text-align:center;">
                           ${bk.img ? `<img src="${bk.img}" alt="${escAttr(bk.collection)}" style="width:140px; height:140px; object-fit:cover; border-radius:10px; border:1px solid #cbd5e1; box-shadow:0 2px 6px rgba(15,23,42,0.08);">` : '-'}
                         </td>
@@ -6434,8 +6448,20 @@ function loadFromLocal() {
             } else {
               const curTotalBooks = ['bm','bi','pi'].reduce((s, k) => s + (SKPK_SESSIONS[yr].books?.[k] || []).reduce((a, b) => a + (Number(b.qty) || 0), 0), 0);
               const hasSubTitles = (SKPK_SESSIONS[yr].booksEvidens2026?.bm?.[0]?.titles?.length || 0) > 0;
-              if (!SKPK_SESSIONS[yr].booksEvidens2026 || curTotalBooks !== 33 || hasSubTitles) {
-                SKPK_SESSIONS[yr].booksEvidens2026 = JSON.parse(JSON.stringify(BOOKS_2026_EVIDENS_DEFAULT));
+              if (!SKPK_SESSIONS[yr].booksEvidens2026 || curTotalBooks !== 33 || !hasSubTitles) {
+                const prevImgs = {};
+                ['bm','bi','dwibahasa','pelbagai'].forEach(cat => {
+                  (SKPK_SESSIONS[yr].booksEvidens2026?.[cat] || []).forEach(it => {
+                    if (it.img) prevImgs[cat + '_' + it.collection] = it.img;
+                  });
+                });
+                const freshEv = JSON.parse(JSON.stringify(BOOKS_2026_EVIDENS_DEFAULT));
+                ['bm','bi','dwibahasa','pelbagai'].forEach(cat => {
+                  freshEv[cat].forEach(it => {
+                    if (prevImgs[cat + '_' + it.collection]) it.img = prevImgs[cat + '_' + it.collection];
+                  });
+                });
+                SKPK_SESSIONS[yr].booksEvidens2026 = freshEv;
                 SKPK_SESSIONS[yr].books = {
                   bm: BOOKS_2026_EVIDENS_DEFAULT.bm.map(c => ({ title: c.collection, qty: 1 })),
                   bi: BOOKS_2026_EVIDENS_DEFAULT.bi.map(c => ({ title: c.collection, qty: 1 })),
