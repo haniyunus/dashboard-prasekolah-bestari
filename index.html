@@ -3574,31 +3574,46 @@ Peralatan pakai buang mesra alam & apron murid | 16 unit | 40.00</textarea>
       <p style="font-size:0.75rem; color:var(--slate-600); margin-bottom:8px;">
         Buka <strong>Google Sheets</strong> baharu &rarr; klik menu <strong>Extensions &gt; Apps Script</strong> &rarr; padam teks asal (<code>Ctrl+A</code> &rarr; <code>Backspace</code>) &rarr; tampal (<code>Ctrl+V</code>) kod di bawah &rarr; klik <strong>Deploy &gt; New deployment &gt; Web app</strong> (<em>Execute as: Me</em>, <em>Who has access: Anyone</em>).
       </p>
-      <textarea id="googleAppsScriptTemplateBox" class="filter-textarea" rows="5" readonly style="font-family:monospace; font-size:0.72rem; background:#0f172a; color:#e2e8f0; border-color:#334155;">const SHEET_NAME = 'PortalData';
+      <textarea id="googleAppsScriptTemplateBox" class="filter-textarea" rows="6" readonly style="font-family:monospace; font-size:0.72rem; background:#0f172a; color:#e2e8f0; border-color:#334155;">const SHEET_NAME = 'PortalData';
+const CHUNK_SIZE = 45000;
 
 function getOrCreateSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_NAME);
-    sheet.getRange('A1:B1').setValues([['UpdatedAt', 'PayloadJSON']]);
+    sheet.getRange('A1:B1').setValues([['UpdatedAt', 'PayloadChunk']]);
   }
   return sheet;
 }
 
 function doGet(e) {
   const sheet = getOrCreateSheet();
-  const val = sheet.getRange('B2').getValue();
-  const output = val ? val : JSON.stringify({ empty: true });
+  const lastRow = sheet.getLastRow();
+  let combined = '';
+  if (lastRow >= 2) {
+    const vals = sheet.getRange(2, 2, lastRow - 1, 1).getValues();
+    for (let i = 0; i < vals.length; i++) {
+      combined += String(vals[i][0] || '');
+    }
+  }
+  const output = combined ? combined : JSON.stringify({ empty: true });
   return ContentService.createTextOutput(output).setMimeType(ContentService.MimeType.JSON);
 }
 
 function doPost(e) {
   const sheet = getOrCreateSheet();
   const raw = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
+  const chunks = [];
+  for (let i = 0; i < raw.length; i += CHUNK_SIZE) {
+    chunks.push([raw.substring(i, i + CHUNK_SIZE)]);
+  }
+  if (chunks.length === 0) chunks.push(['{}']);
+  sheet.clearContents();
+  sheet.getRange('A1:B1').setValues([['UpdatedAt', 'PayloadChunk']]);
   sheet.getRange('A2').setValue(new Date().toISOString());
-  sheet.getRange('B2').setValue(raw);
-  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', savedAt: new Date().toISOString() })).setMimeType(ContentService.MimeType.JSON);
+  sheet.getRange(2, 2, chunks.length, 1).setValues(chunks);
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', chunks: chunks.length, savedAt: new Date().toISOString() })).setMimeType(ContentService.MimeType.JSON);
 }</textarea>
     </div>
 
@@ -3615,6 +3630,9 @@ function doPost(e) {
         </button>
         <button type="button" class="btn btn-primary" onclick="pullFromCloudSync(false)">
           Tarik Data Terkini Dari Google Sheets
+        </button>
+        <button type="button" class="btn btn-glass" onclick="testCloudSyncConnection()">
+          Uji Sambungan
         </button>
         <button type="button" class="btn btn-rose" style="margin-left:auto;" onclick="disconnectCloudSync()">
           Putuskan Sambungan
@@ -9680,6 +9698,27 @@ async function pullFromCloudSync(silent = true) {
     updateCloudSyncIndicators('error', 'Gagal tarik data: ' + err.message);
     if (!silent) alert('Gagal membaca data dari Google Sheets: ' + err.message);
     return false;
+  }
+}
+
+async function testCloudSyncConnection() {
+  const inp = document.getElementById('cloudSyncUrlInput');
+  const val = (inp?.value || getCloudSyncUrl() || '').trim();
+  if (!val || !val.startsWith('https://script.google.com/')) {
+    alert('Sila masukkan pautan Web App URL Google Apps Script terlebih dahulu (bermula dengan https://script.google.com/macros/s/.../exec).');
+    return;
+  }
+  try {
+    updateCloudSyncIndicators('syncing');
+    const res = await fetch(val + (val.includes('?') ? '&' : '?') + 'ping=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    localStorage.setItem('PRASEKOLAH_CLOUD_SYNC_URL', val);
+    updateCloudSyncIndicators('connected', 'Sambungan Google Sheets BERJAYA!');
+    alert('Sambungan ke Google Sheets BERJAYA!\n\nStatus helaian: ' + (json.empty ? 'Sedia menerima data baharu.' : 'Mengandungi data tersimpan.'));
+  } catch (err) {
+    updateCloudSyncIndicators('error', 'Gagal sambung: ' + err.message);
+    alert('Gagal berhubung dengan Google Sheets: ' + err.message + '\n\nPastikan anda memilih:\n1. Deploy > New deployment > Web app\n2. Who has access: Anyone');
   }
 }
 
