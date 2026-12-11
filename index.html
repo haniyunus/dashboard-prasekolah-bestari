@@ -431,11 +431,15 @@
 
   @media print {
     body { background: #fff !important; }
-    .sidebar, .topbar, .filter-bar, .kpi-grid, .no-print, .mobile-menu-btn { display: none !important; }
+    .sidebar, .topbar, .filter-bar, .kpi-grid, .school-hero-banner, .no-print, .mobile-menu-btn { display: none !important; }
     .main-wrapper { margin-left: 0 !important; }
     .container { padding: 0 !important; max-width: 100% !important; }
     .glass-card, .kpi-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; background: #fff !important; break-inside: avoid; }
-    body:not(.print-profile-only):not(.print-opr-only):not(.print-skpk-only) .kpi-grid { display: grid !important; }
+    /* Secara lalai: sembunyikan semua section-view yang tidak aktif, cetak hanya section-view.active sahaja */
+    .section-view:not(.active) { display: none !important; }
+    .section-view.active { display: flex !important; width: 100% !important; }
+    /* Hanya paparkan 8 Kad KPI semasa mencetak Dashboard Utama (print-dashboard-kpi) */
+    body.print-dashboard-kpi .kpi-grid { display: grid !important; }
     body.print-profile-only .section-view:not(#view-profil) { display: none !important; }
     body.print-profile-only #view-profil { display: flex !important; }
     body.print-opr-only .section-view:not(#view-opr) { display: none !important; }
@@ -1751,60 +1755,36 @@ const MiniQR = (function() {
     </div>
 
     <div class="topbar-actions">
-      <div style="display:inline-flex; align-items:center; gap:5px; background:rgba(241,245,249,0.95); border:1px solid var(--slate-300); padding:3px; border-radius:99px;">
+      <div style="display:inline-flex; align-items:center; gap:4px; background:rgba(241,245,249,0.95); border:1px solid var(--slate-300); padding:3px; border-radius:99px;">
         <button type="button" id="btnModeGuru" class="role-status-pill is-editor" onclick="requestGuruEditorAccess()" title="Aktifkan Mod Edit Guru & PPM">
-          <span id="roleStatusText">Guru &amp; PPM: Akses Edit</span>
+          <span id="roleStatusText">Guru &amp; PPM: Edit</span>
         </button>
-        <button type="button" id="btnModePentadbir" class="role-status-pill" style="background:transparent; color:var(--slate-600);" onclick="enterPentadbirMode()" title="Aktifkan Mod Pentadbir (View Only / Lihat Sahaja)">
-          Pentadbir: View Only
+        <button type="button" id="btnModePentadbir" class="role-status-pill" style="background:transparent; color:var(--slate-600);" onclick="enterPentadbirMode()" title="Aktifkan Mod Pentadbir (View Only)">
+          Pentadbir: View
         </button>
       </div>
-      <button type="button" id="changePinBtn" class="btn btn-glass edit-only" style="padding:6px 10px; font-size:0.75rem;" onclick="openPinModal()" title="Tukar PIN Guru & PPM">
-        Tukar PIN
-      </button>
-      <button class="btn btn-primary" onclick="switchView('bacaan', document.querySelector('.nav-btn[data-view=bacaan]'))">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M19 19h2v2h-2z"/></svg>
-        Bacaan &amp; QR Murid
-      </button>
-      <button class="btn btn-emerald" onclick="switchView('kehadiran', document.querySelector('.nav-btn[data-view=kehadiran]'))">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
-        Kehadiran idMe
-      </button>
-      <button class="btn btn-violet" onclick="switchView('skpk', document.querySelector('.nav-btn[data-view=skpk]'))">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        Tapak SKPK 2.0
-      </button>
-      <button class="btn btn-glass" onclick="switchView('surat', document.querySelector('.nav-btn[data-view=surat]'))">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        Fail Pengurusan &amp; Surat
-      </button>
-      <button class="btn btn-glass" onclick="switchView('opr', document.querySelector('.nav-btn[data-view=opr]'))">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
-        OPR / OCR
-      </button>
-      <button class="btn btn-violet" onclick="switchView('kertaskerja', document.querySelector('.nav-btn[data-view=kertaskerja]'))">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
-        Bot Kertas Kerja
-      </button>
-      <button class="btn btn-glass" onclick="openScoreModal()">
+
+      <button type="button" class="btn btn-glass edit-only" onclick="openScoreModal()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
         Markah Murid
       </button>
-      <button class="btn btn-glass" onclick="openGradeModal()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        Skala Gred
-      </button>
-      <button type="button" class="btn btn-emerald" onclick="openBackupModal()" title="Muat turun salinan backup penuh (2026, 2027, 2028) atau pulihkan backup sedia ada">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-        Backup &amp; Restore
-      </button>
-      <button class="btn btn-glass" onclick="exportFilteredCSV()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Eksport CSV
-      </button>
-      <button class="btn btn-primary" onclick="printDashboard()">
+
+      <div style="position:relative; display:inline-block;" id="topbarToolsDropdownWrap">
+        <button type="button" class="btn btn-glass" onclick="toggleTopbarToolsMenu(event)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Tetapan &amp; Data ▾
+        </button>
+        <div id="topbarToolsMenu" style="display:none; position:absolute; right:0; top:calc(100% + 6px); min-width:215px; background:#ffffff; border:1px solid var(--slate-200); border-radius:14px; box-shadow:0 14px 34px rgba(15,23,42,0.16); padding:6px; z-index:90;">
+          <button type="button" class="nav-btn edit-only" style="padding:8px 10px; font-size:0.79rem; color:var(--slate-800);" onclick="closeTopbarToolsMenu(); openGradeModal();">Skala Gred &amp; Ambang Lulus</button>
+          <button type="button" class="nav-btn" style="padding:8px 10px; font-size:0.79rem; color:var(--emerald-dark); font-weight:700;" onclick="closeTopbarToolsMenu(); openBackupModal();">Backup &amp; Restore Fail (.JSON)</button>
+          <button type="button" class="nav-btn" style="padding:8px 10px; font-size:0.79rem; color:var(--blue); font-weight:700;" onclick="closeTopbarToolsMenu(); exportFilteredCSV();">Eksport Data Pentaksiran (CSV)</button>
+          <button type="button" class="nav-btn edit-only" style="padding:8px 10px; font-size:0.79rem; color:var(--slate-700);" onclick="closeTopbarToolsMenu(); openPinModal();">Tukar PIN Guru &amp; PPM</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" onclick="printCurrentActiveView()" title="Cetak hanya halaman aktif yang sedang dipaparkan sekarang">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-        Cetak Dashboard
+        <span id="smartPrintBtnLabel">Cetak Halaman Ini</span>
       </button>
     </div>
   </header>
@@ -9054,7 +9034,7 @@ function saveStudentScores() {
   saveAllSkpkToLocal(true); closeScoreModal(); updateAll();
 }
 
-function printDashboard() { document.body.classList.remove('print-profile-only', 'print-opr-only', 'print-skpk-only'); window.print(); }
+function printDashboard() { printCurrentActiveView(); }
 function printStudentProfilePDF() { document.body.classList.remove('print-opr-only', 'print-skpk-only'); document.body.classList.add('print-profile-only'); window.print(); setTimeout(() => document.body.classList.remove('print-profile-only'), 600); }
 
 function exportFilteredCSV() {
@@ -9088,7 +9068,27 @@ const VIEW_META = {
   laporan: { title: 'Pusat Pelaporan & Eksport Data', desc: 'Penjanaan rekod cetakan rasmi dan eksport CSV mengikut penapis semasa' }
 };
 
+let currentActiveViewKey = 'utama';
+
+function toggleTopbarToolsMenu(evt) {
+  if (evt) evt.stopPropagation();
+  const menu = document.getElementById('topbarToolsMenu');
+  if (!menu) return;
+  menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+}
+
+function closeTopbarToolsMenu() {
+  const menu = document.getElementById('topbarToolsMenu');
+  if (menu) menu.style.display = 'none';
+}
+
+document.addEventListener('click', function(e) {
+  const wrap = document.getElementById('topbarToolsDropdownWrap');
+  if (wrap && !wrap.contains(e.target)) closeTopbarToolsMenu();
+});
+
 function switchView(viewKey, btnEl) {
+  currentActiveViewKey = viewKey;
   document.querySelectorAll('.section-view').forEach(sec => sec.classList.remove('active'));
   document.getElementById('view-' + viewKey).classList.add('active');
   if (viewKey === 'surat') { renderFailManagementGrid(); renderTulangFailGrid(); renderSuratModule(); }
@@ -9101,7 +9101,51 @@ function switchView(viewKey, btnEl) {
   document.getElementById('globalKpiGrid').style.display = showGlobalBars ? 'grid' : 'none';
   const meta = VIEW_META[viewKey];
   if (meta) { document.getElementById('headerTitle').textContent = meta.title; document.getElementById('headerDesc').textContent = meta.desc; }
+
+  const printLabels = {
+    utama: 'Cetak Dashboard Utama',
+    keseluruhan: 'Cetak Prestasi Keseluruhan',
+    subjek: 'Cetak Analisis Subjek',
+    kelas: 'Cetak Analisis Kelas',
+    ranking: 'Cetak Ranking Murid',
+    intervensi: 'Cetak Analisis Intervensi',
+    profil: 'Cetak Profil Murid (PDF)',
+    kehadiran: 'Cetak Rekod Kehadiran',
+    bacaan: 'Cetak Rekod Bacaan',
+    skpk: 'Cetak SKPK 2.0 (PDF)',
+    surat: 'Cetak Rekod Surat',
+    opr: 'Cetak OPR (1 Muka)',
+    kertaskerja: 'Cetak Kertas Kerja',
+    laporan: 'Cetak Laporan Penuh'
+  };
+  const lblEl = document.getElementById('smartPrintBtnLabel');
+  if (lblEl) lblEl.textContent = printLabels[viewKey] || 'Cetak Halaman Ini';
   toggleSidebar(false);
+}
+
+function clearAllPrintClasses() {
+  document.body.classList.remove(
+    'print-dashboard-kpi', 'print-profile-only', 'print-opr-only',
+    'print-skpk-only', 'print-skpk-full', 'print-kehadiran-only',
+    'print-bacaan-only', 'print-qr-only', 'print-surat-only',
+    'print-fail-only', 'print-tulang-only', 'print-kk-only'
+  );
+}
+
+function printCurrentActiveView() {
+  clearAllPrintClasses();
+  if (currentActiveViewKey === 'profil') { printStudentProfilePDF(); return; }
+  if (currentActiveViewKey === 'opr') { printOprPDF(); return; }
+  if (currentActiveViewKey === 'skpk') { printSkpkPDF(); return; }
+  if (currentActiveViewKey === 'kehadiran') { printAttendancePDF(); return; }
+  if (currentActiveViewKey === 'bacaan') { printBacaanPDF(); return; }
+  if (currentActiveViewKey === 'surat') { printSuratAnnualPDF(); return; }
+  if (currentActiveViewKey === 'kertaskerja') { printKertasKerjaPDF(); return; }
+  if (currentActiveViewKey === 'utama') {
+    document.body.classList.add('print-dashboard-kpi');
+  }
+  window.print();
+  setTimeout(clearAllPrintClasses, 600);
 }
 
 function toggleSidebar(open) {
