@@ -4144,6 +4144,49 @@ let SKPK_SESSIONS = {
 };
 SKPK_DATA = SKPK_SESSIONS[activeSkpkYear];
 
+const SKPK_2026_DEFAULT_PROFILE = {
+  kod: 'ABA 8239',
+  sekolah: 'SEKOLAH KEBANGSAAN PASIR KUBU, 36800 KAMPUNG GAJAH, PERAK',
+  kelas: 'PRASEKOLAH BESTARI',
+  ppd: 'PPD PERAK TENGAH • PERAK (1 SESI)',
+  premis: 'Luar Bandar • Banglo',
+  tahun: '2013',
+  enrolmen: {
+    u3: { L: 0, P: 0, R: 0 },
+    u4: { L: 5, P: 6, R: 0 },
+    u5: { L: 2, P: 3, R: 0 },
+    lain: { L: 0, P: 0, R: 0 }
+  }
+};
+
+function applySkpk2026ProfileAndDutyAddress(target2026) {
+  if (!target2026) return;
+  if (!target2026.schoolProfile) {
+    target2026.schoolProfile = JSON.parse(JSON.stringify(SKPK_2026_DEFAULT_PROFILE));
+  } else {
+    target2026.schoolProfile.enrolmen = JSON.parse(JSON.stringify(SKPK_2026_DEFAULT_PROFILE.enrolmen));
+    if (!target2026.schoolProfile.kod) target2026.schoolProfile.kod = SKPK_2026_DEFAULT_PROFILE.kod;
+    if (!target2026.schoolProfile.sekolah) target2026.schoolProfile.sekolah = SKPK_2026_DEFAULT_PROFILE.sekolah;
+    if (!target2026.schoolProfile.kelas) target2026.schoolProfile.kelas = SKPK_2026_DEFAULT_PROFILE.kelas;
+    if (!target2026.schoolProfile.ppd) target2026.schoolProfile.ppd = SKPK_2026_DEFAULT_PROFILE.ppd;
+    if (!target2026.schoolProfile.premis) target2026.schoolProfile.premis = SKPK_2026_DEFAULT_PROFILE.premis;
+    if (!target2026.schoolProfile.tahun) target2026.schoolProfile.tahun = SKPK_2026_DEFAULT_PROFILE.tahun;
+  }
+  if (target2026.dk1 && target2026.dk1.teacher) {
+    target2026.dk1.teacher.dutyAddress = 'SK PASIR KUBU';
+  }
+  if (target2026.dk1 && target2026.dk1.ppm) {
+    target2026.dk1.ppm.dutyAddress = 'SK PASIR KUBU';
+  }
+}
+
+applySkpk2026ProfileAndDutyAddress(SKPK_SESSIONS['2026']);
+if (SKPK_SESSIONS['2027']?.dk1?.teacher) SKPK_SESSIONS['2027'].dk1.teacher.dutyAddress = 'SK PASIR KUBU';
+if (SKPK_SESSIONS['2027']?.dk1?.ppm) SKPK_SESSIONS['2027'].dk1.ppm.dutyAddress = 'SK PASIR KUBU';
+if (SKPK_SESSIONS['2028']?.dk1?.teacher) SKPK_SESSIONS['2028'].dk1.teacher.dutyAddress = 'SK PASIR KUBU';
+if (SKPK_SESSIONS['2028']?.dk1?.ppm) SKPK_SESSIONS['2028'].dk1.ppm.dutyAddress = 'SK PASIR KUBU';
+
+
 function resetSkpkTapakToEmpty() {
   if (!confirm(`Adakah anda pasti mahu RESET SEMULA keseluruhan Tapak SKPK 2.0 (Sesi ${activeSkpkYear}) kepada kosong dan padam semua maklumat daripada sistem SMPK?`)) return;
   const freshBlank = createBlankOrSessionSkpk(SKPK_DATA, activeSkpkYear);
@@ -5099,6 +5142,17 @@ function switchSkpkSession(yearStr, btnEl) {
   if (printHead) {
     printHead.textContent = `SEKOLAH KEBANGSAAN PASIR KUBU (ABA 8239) • PRASEKOLAH BESTARI • SESI ${yearStr}`;
   }
+  if (yearStr === '2026') {
+    applySkpk2026ProfileAndDutyAddress(SKPK_DATA);
+    const sp = SKPK_DATA.schoolProfile;
+    if (document.getElementById('skpkKod')) document.getElementById('skpkKod').value = sp.kod || 'ABA 8239';
+    if (document.getElementById('skpkSekolah')) document.getElementById('skpkSekolah').value = sp.sekolah || 'SEKOLAH KEBANGSAAN PASIR KUBU, 36800 KAMPUNG GAJAH, PERAK';
+    if (document.getElementById('skpkKelas')) document.getElementById('skpkKelas').value = sp.kelas || 'PRASEKOLAH BESTARI';
+    if (document.getElementById('skpkPpd')) document.getElementById('skpkPpd').value = sp.ppd || 'PPD PERAK TENGAH • PERAK (1 SESI)';
+    if (document.getElementById('skpkPremis')) document.getElementById('skpkPremis').value = sp.premis || 'Luar Bandar • Banglo';
+    if (document.getElementById('skpkTahunDaftar')) document.getElementById('skpkTahunDaftar').value = sp.tahun || '2013';
+    syncSkpkHeader();
+  }
 
   saveAllSkpkToLocal(true);
   renderSkpkModule();
@@ -5347,12 +5401,22 @@ function renderSkpkTabContent() {
     const premisLok = document.getElementById('skpkPremis')?.value || '-';
     const thnDaftar = document.getElementById('skpkTahunDaftar')?.value || '-';
 
+    if (activeSkpkYear === '2026') applySkpk2026ProfileAndDutyAddress(SKPK_DATA);
     const sessionStudents = STUDENTS_DATA.filter(s => s.year === activeSkpkYear);
     const muridList = sessionStudents;
     const c4 = muridList.filter(m => m.cohort === '4+');
     const c5 = muridList.filter(m => m.cohort === '5+');
-    const totL = muridList.filter(m => m.gender === 'L').length;
-    const totP = muridList.filter(m => m.gender === 'P').length;
+    const enr = SKPK_DATA.schoolProfile?.enrolmen || (activeSkpkYear === '2026' ? SKPK_2026_DEFAULT_PROFILE.enrolmen : {
+      u3: { L: 0, P: 0, R: 0 },
+      u4: { L: c4.filter(m=>m.gender==='L').length, P: c4.filter(m=>m.gender==='P').length, R: 0 },
+      u5: { L: c5.filter(m=>m.gender==='L').length, P: c5.filter(m=>m.gender==='P').length, R: 0 },
+      lain: { L: 0, P: 0, R: 0 }
+    });
+    const sumRow = r => (Number(r.L)||0) + (Number(r.P)||0) + (Number(r.R)||0);
+    const totL = (Number(enr.u3.L)||0) + (Number(enr.u4.L)||0) + (Number(enr.u5.L)||0) + (Number(enr.lain.L)||0);
+    const totP = (Number(enr.u3.P)||0) + (Number(enr.u4.P)||0) + (Number(enr.u5.P)||0) + (Number(enr.lain.P)||0);
+    const totR = (Number(enr.u3.R)||0) + (Number(enr.u4.R)||0) + (Number(enr.u5.R)||0) + (Number(enr.lain.R)||0);
+    const grandEnrol = totL + totP + totR;
 
     const booksEv = SKPK_DATA.booksEvidens2026 || BOOKS_2026_EVIDENS_DEFAULT;
     const bmCols = booksEv.bm || [];
@@ -5424,13 +5488,22 @@ function renderSkpkTabContent() {
             </tbody>
           </table>
           <table>
-            <thead><tr><th>PERKARA</th><th style="text-align:center;">BILANGAN / PECAHAN</th></tr></thead>
+            <thead>
+              <tr><th colspan="5" style="text-align:center;">JUMLAH ENROLMEN MURID MENGIKUT KOHORT UMUR DAN JANTINA</th></tr>
+              <tr>
+                <th>KOHORT UMUR</th>
+                <th style="text-align:center;">L</th>
+                <th style="text-align:center;">P</th>
+                <th style="text-align:center;">R</th>
+                <th style="text-align:center;">JUMLAH</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr><td>Bilangan Kelas / Guru / PPM</td><td style="text-align:center;"><strong>1 Kelas • 1 Guru • 1 PPM</strong></td></tr>
-              <tr><td>Murid Umur 3+</td><td style="text-align:center;">0 Orang</td></tr>
-              <tr><td>Murid Umur 4+</td><td style="text-align:center;"><strong>${c4.length} Orang</strong> (${c4.filter(m=>m.gender==='L').length} Lelaki, ${c4.filter(m=>m.gender==='P').length} Perempuan)</td></tr>
-              <tr><td>Murid Umur 5+</td><td style="text-align:center;"><strong>${c5.length} Orang</strong> (${c5.filter(m=>m.gender==='L').length} Lelaki, ${c5.filter(m=>m.gender==='P').length} Perempuan)</td></tr>
-              <tr style="background:#f5f3ff;"><th>JUMLAH KESELURUHAN MURID</th><td style="text-align:center;"><strong>${muridList.length} Orang (${totL} Lelaki, ${totP} Perempuan)</strong></td></tr>
+              <tr><td><strong>3+</strong></td><td style="text-align:center;">${enr.u3.L}</td><td style="text-align:center;">${enr.u3.P}</td><td style="text-align:center;">${enr.u3.R}</td><td style="text-align:center; font-weight:700;">${sumRow(enr.u3)}</td></tr>
+              <tr><td><strong>4+</strong></td><td style="text-align:center;">${enr.u4.L}</td><td style="text-align:center;">${enr.u4.P}</td><td style="text-align:center;">${enr.u4.R}</td><td style="text-align:center; font-weight:700;">${sumRow(enr.u4)}</td></tr>
+              <tr><td><strong>5+</strong></td><td style="text-align:center;">${enr.u5.L}</td><td style="text-align:center;">${enr.u5.P}</td><td style="text-align:center;">${enr.u5.R}</td><td style="text-align:center; font-weight:700;">${sumRow(enr.u5)}</td></tr>
+              <tr><td><strong>LAIN-LAIN</strong></td><td style="text-align:center;">${enr.lain.L}</td><td style="text-align:center;">${enr.lain.P}</td><td style="text-align:center;">${enr.lain.R}</td><td style="text-align:center; font-weight:700;">${sumRow(enr.lain)}</td></tr>
+              <tr style="background:#f5f3ff;"><th>JUMLAH</th><th style="text-align:center;">${totL}</th><th style="text-align:center;">${totP}</th><th style="text-align:center;">${totR}</th><th style="text-align:center; font-weight:900; color:#4c1d95;">${grandEnrol}</th></tr>
             </tbody>
           </table>
         </div>
@@ -5447,7 +5520,7 @@ function renderSkpkTabContent() {
               <tr><td><strong>Pengalaman Mengajar</strong></td><td>Arus Perdana: ${gp.expPerdana}<br>Semasa: ${gp.expCurrent}</td></tr>
               <tr><td><strong>Kelayakan Tertinggi</strong></td><td>${gp.academic}</td></tr>
               <tr><td><strong>Kelayakan Ikhtisas</strong></td><td>${gp.professional}</td></tr>
-              <tr><td><strong>Alamat Bertugas</strong></td><td>${gp.address}</td></tr>
+              <tr><td><strong>Alamat Bertugas</strong></td><td><strong>${gp.dutyAddress || 'SK PASIR KUBU'}</strong></td></tr>
             </tbody>
           </table>
           <table>
@@ -5459,7 +5532,7 @@ function renderSkpkTabContent() {
               <tr><td><strong>Pengalaman PPM</strong></td><td>Keseluruhan: ${ppm.expTotal}<br>Semasa: ${ppm.expCurrent}</td></tr>
               <tr><td><strong>Jenis Kelayakan</strong></td><td>${ppm.academic}</td></tr>
               <tr><td><strong>Status</strong></td><td>${ppm.status}</td></tr>
-              <tr><td><strong>Alamat Bertugas</strong></td><td>${ppm.address}</td></tr>
+              <tr><td><strong>Alamat Bertugas</strong></td><td><strong>${ppm.dutyAddress || 'SK PASIR KUBU'}</strong></td></tr>
             </tbody>
           </table>
         </div>
@@ -5653,7 +5726,8 @@ function renderSkpkTabContent() {
             <div><label style="font-size:0.72rem; font-weight:600;">Pengalaman Prasekolah Semasa</label><input class="filter-input" value="${gp.expCurrent}" onchange="SKPK_DATA.dk1.teacher.expCurrent=this.value; saveAllSkpkToLocal(true);"></div>
             <div><label style="font-size:0.72rem; font-weight:600;">Kelayakan Tertinggi</label><input class="filter-input" value="${gp.academic}" onchange="SKPK_DATA.dk1.teacher.academic=this.value; saveAllSkpkToLocal(true);"></div>
             <div><label style="font-size:0.72rem; font-weight:600;">Kelayakan Ikhtisas</label><input class="filter-input" value="${gp.professional}" onchange="SKPK_DATA.dk1.teacher.professional=this.value; saveAllSkpkToLocal(true);"></div>
-            <div style="grid-column:span 2;"><label style="font-size:0.72rem; font-weight:600;">Alamat Rumah</label><input class="filter-input" value="${gp.address}" onchange="SKPK_DATA.dk1.teacher.address=this.value; saveAllSkpkToLocal(true);"></div>
+            <div><label style="font-size:0.72rem; font-weight:600;">Alamat Bertugas</label><input class="filter-input" value="${gp.dutyAddress || 'SK PASIR KUBU'}" onchange="SKPK_DATA.dk1.teacher.dutyAddress=this.value; saveAllSkpkToLocal(true);"></div>
+            <div><label style="font-size:0.72rem; font-weight:600;">Alamat Rumah</label><input class="filter-input" value="${gp.address}" onchange="SKPK_DATA.dk1.teacher.address=this.value; saveAllSkpkToLocal(true);"></div>
           </div>
           <div style="font-size:0.8rem; font-weight:700; margin-bottom:6px;">B. Penglibatan Profesional Guru (Jam)</div>
           <table style="margin-bottom:10px;"><thead><tr><th>Bil</th><th>Item</th><th>Jam</th></tr></thead><tbody>
@@ -5702,7 +5776,8 @@ function renderSkpkTabContent() {
             <div><label style="font-size:0.72rem; font-weight:600;">No. Telefon</label><input class="filter-input" value="${ppm.phone}" onchange="SKPK_DATA.dk1.ppm.phone=this.value; saveAllSkpkToLocal(true);"></div>
             <div><label style="font-size:0.72rem; font-weight:600;">Pengalaman Di Prasekolah</label><input class="filter-input" value="${ppm.expTotal}" onchange="SKPK_DATA.dk1.ppm.expTotal=this.value; saveAllSkpkToLocal(true);"></div>
             <div><label style="font-size:0.72rem; font-weight:600;">Pengalaman Semasa</label><input class="filter-input" value="${ppm.expCurrent}" onchange="SKPK_DATA.dk1.ppm.expCurrent=this.value; saveAllSkpkToLocal(true);"></div>
-            <div style="grid-column:span 2;"><label style="font-size:0.72rem; font-weight:600;">Jenis Kelayakan</label><input class="filter-input" value="${ppm.academic}" onchange="SKPK_DATA.dk1.ppm.academic=this.value; saveAllSkpkToLocal(true);"></div>
+            <div><label style="font-size:0.72rem; font-weight:600;">Jenis Kelayakan</label><input class="filter-input" value="${ppm.academic}" onchange="SKPK_DATA.dk1.ppm.academic=this.value; saveAllSkpkToLocal(true);"></div>
+            <div><label style="font-size:0.72rem; font-weight:600;">Alamat Bertugas</label><input class="filter-input" value="${ppm.dutyAddress || 'SK PASIR KUBU'}" onchange="SKPK_DATA.dk1.ppm.dutyAddress=this.value; saveAllSkpkToLocal(true);"></div>
           </div>
           <div style="font-size:0.8rem; font-weight:700; margin-bottom:6px;">B. Penglibatan Profesional Pembantu Pengurusan Murid (SKPK 2.0)</div>
           <table style="margin-bottom:12px;"><thead><tr><th style="width:45px;">Bil</th><th>Item</th><th style="width:95px; text-align:center;">Jumlah Jam</th></tr></thead><tbody>
@@ -6599,6 +6674,9 @@ function loadFromLocal() {
             SKPK_SESSIONS[yr].assets = JSON.parse(JSON.stringify(ASSETS_2026_KEWPA7));
           }
           sortSkpkAssetsBySerial(SKPK_SESSIONS[yr].assets);
+          if (yr === '2026') applySkpk2026ProfileAndDutyAddress(SKPK_SESSIONS['2026']);
+          if (SKPK_SESSIONS[yr].dk1?.teacher && !SKPK_SESSIONS[yr].dk1.teacher.dutyAddress) SKPK_SESSIONS[yr].dk1.teacher.dutyAddress = 'SK PASIR KUBU';
+          if (SKPK_SESSIONS[yr].dk1?.ppm && !SKPK_SESSIONS[yr].dk1.ppm.dutyAddress) SKPK_SESSIONS[yr].dk1.ppm.dutyAddress = 'SK PASIR KUBU';
           if (SKPK_SESSIONS[yr].dk2?.smpkApplication2027) delete SKPK_SESSIONS[yr].dk2.smpkApplication2027;
           if (SKPK_SESSIONS[yr].officialReport2026?.submittedMykad) delete SKPK_SESSIONS[yr].officialReport2026.submittedMykad;
           if (SKPK_SESSIONS[yr].dk1?.ppm?.hrmisSummary) delete SKPK_SESSIONS[yr].dk1.ppm.hrmisSummary;
@@ -6660,6 +6738,16 @@ function loadFromLocal() {
       document.getElementById('skpkPpd').value = parsed.meta.ppd ?? '';
       document.getElementById('skpkPremis').value = parsed.meta.premis ?? '';
       document.getElementById('skpkTahunDaftar').value = parsed.meta.tahun ?? '';
+      syncSkpkHeader();
+    }
+    if (activeSkpkYear === '2026' && SKPK_SESSIONS['2026']?.schoolProfile) {
+      const sp = SKPK_SESSIONS['2026'].schoolProfile;
+      if (!document.getElementById('skpkKod').value) document.getElementById('skpkKod').value = sp.kod;
+      if (!document.getElementById('skpkSekolah').value) document.getElementById('skpkSekolah').value = sp.sekolah;
+      if (!document.getElementById('skpkKelas').value) document.getElementById('skpkKelas').value = sp.kelas;
+      if (!document.getElementById('skpkPpd').value) document.getElementById('skpkPpd').value = sp.ppd;
+      if (!document.getElementById('skpkPremis').value) document.getElementById('skpkPremis').value = sp.premis;
+      if (!document.getElementById('skpkTahunDaftar').value) document.getElementById('skpkTahunDaftar').value = sp.tahun;
       syncSkpkHeader();
     }
   } catch (e) {}
