@@ -3788,6 +3788,43 @@ let STUDENTS_DATA = [
 const BOOKS_2026_EVIDENS_DEFAULT = { bm: [], bi: [], dwibahasa: [], pelbagai: [] };
 
 
+const ASSETS_2026_KEWPA7 = {
+  pembelajaran: [
+    { name: 'Rak TV (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/6', status: 'Baik & Berfungsi' },
+    { name: 'Rak Pigeon Hole (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/7', status: 'Baik & Berfungsi' },
+    { name: 'Troli Beroda (3 Tingkat) (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/18/2', status: 'Baik & Berfungsi' },
+    { name: 'Meja Makan [Ruang Pembelajaran] (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/11', status: 'Baik & Berfungsi' },
+    { name: 'Meja Trapezium (Kuantiti: 2)', code: 'KPM/JPNPER/ABA8239/R/13/17-18', status: 'Baik & Berfungsi' },
+    { name: 'Meja Trapezium (Kuantiti: 2)', code: 'KPM/JPNPER/ABA8239/R/13/19-20', status: 'Baik & Berfungsi' },
+    { name: 'Kerusi Murid (Kuantiti: 25)', code: 'KPM/JPNPER/ABA8239/R/13/21-25', status: 'Baik & Berfungsi' },
+    { name: 'Rak Fail (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/10/1', status: 'Baik & Berfungsi' },
+    { name: 'Rak Peralatan ABM Terbuka (Kuantiti: 2)', code: 'KPM/JPNPER/ABA8239/R/13/28-29', status: 'Baik & Berfungsi' },
+    { name: 'Meja Makan [Ruang Pembelajaran] (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/10', status: 'Baik & Berfungsi' },
+    { name: 'Meja Makan [Ruang Pembelajaran] (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/9', status: 'Baik & Berfungsi' },
+    { name: 'Rak Mainan (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/19/11', status: 'Baik & Berfungsi' },
+    { name: 'Rak Laci Beroda (10 Laci Berwarna) (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/19/12', status: 'Baik & Berfungsi' },
+    { name: 'Papan Esel / WhiteBoard (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/12', status: 'Baik & Berfungsi' }
+  ],
+  makan: [
+    { name: 'Rak Laci Beroda (2 Laci) (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/18/3', status: 'Baik & Berfungsi' },
+    { name: 'Almari Pakaian (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/17/1', status: 'Baik & Berfungsi' },
+    { name: 'Meja Trapezium (Kuantiti: 2)', code: 'KPM/JPNPER/ABA8239/R/13/13-14', status: 'Baik & Berfungsi' },
+    { name: 'Meja Makan (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/8', status: 'Baik & Berfungsi' }
+  ],
+  dapur: [
+    { name: 'Meja Murid Trapezium (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/15', status: 'Baik & Berfungsi' },
+    { name: 'Gas Cooker Pensonic (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/5', status: 'Baik & Berfungsi' },
+    { name: 'Peti Ais (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/4', status: 'Baik & Berfungsi' },
+    { name: 'Rice Cooker Panasonic (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/15/08', status: 'Baik & Berfungsi' },
+    { name: 'Rice Cooker Besar (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/3', status: 'Baik & Berfungsi' },
+    { name: 'Cerek Elektrik Automatik (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/5', status: 'Baik & Berfungsi' }
+  ],
+  stor: [
+    { name: 'Rak Kasut (Kuantiti: 2)', code: 'KPM/JPNPER/ABA8239/R/13/26-27', status: 'Baik & Berfungsi' },
+    { name: 'Meja Trapezium (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/16', status: 'Baik & Berfungsi' }
+  ]
+};
+
 let SKPK_DATA = {
   dk1: {
     teacher: {
@@ -4088,7 +4125,7 @@ function createBlankOrSessionSkpk(templateData, yearStr) {
     m.by = '';
     m.note = '';
   });
-  clone.assets = { pembelajaran: [], makan: [], dapur: [], stor: [] };
+  clone.assets = (yearStr === '2026') ? JSON.parse(JSON.stringify(ASSETS_2026_KEWPA7)) : { pembelajaran: [], makan: [], dapur: [], stor: [] };
   clone.booksEvidens2026 = { bm: [], bi: [], dwibahasa: [], pelbagai: [] };
   clone.books = { bm: [], bi: [], pi: [] };
   clone.equipment = { tmk: [], outdoor: [], music: [] };
@@ -4110,6 +4147,10 @@ SKPK_DATA = SKPK_SESSIONS[activeSkpkYear];
 function resetSkpkTapakToEmpty() {
   if (!confirm(`Adakah anda pasti mahu RESET SEMULA keseluruhan Tapak SKPK 2.0 (Sesi ${activeSkpkYear}) kepada kosong dan padam semua maklumat daripada sistem SMPK?`)) return;
   const freshBlank = createBlankOrSessionSkpk(SKPK_DATA, activeSkpkYear);
+  if (activeSkpkYear === '2026') {
+    freshBlank.assets = { pembelajaran: [], makan: [], dapur: [], stor: [] };
+    freshBlank._assets2026ClearedByUser = true;
+  }
   SKPK_SESSIONS[activeSkpkYear] = freshBlank;
   SKPK_DATA = freshBlank;
 
@@ -5283,6 +5324,16 @@ function syncDk3TpMatrixFromStudents() {
   renderSkpkTabContent();
 }
 
+function restore2026KewPa7Assets() {
+  if (!confirm(`Masukkan semula 26 item Aset Alih (KEW.PA-7) ke dalam Sesi ${activeSkpkYear}?`)) return;
+  SKPK_DATA.assets = JSON.parse(JSON.stringify(ASSETS_2026_KEWPA7));
+  delete SKPK_DATA._assets2026ClearedByUser;
+  SKPK_SESSIONS[activeSkpkYear] = SKPK_DATA;
+  saveAllSkpkToLocal(true);
+  renderSkpkTabContent();
+  alert(`26 item Aset Alih (KEW.PA-7) berjaya dimasukkan ke dalam Bahagian Aset (Sesi ${activeSkpkYear}) dan sedia untuk diedit!`);
+}
+
 function renderSkpkTabContent() {
   const box = document.getElementById('skpkTabContent');
 
@@ -5922,19 +5973,21 @@ function renderSkpkTabContent() {
     const escAttr = (val) => String(val ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
     const renderAssetBox = (title, key) => `
       <div style="background:#fff; border:1px solid var(--slate-200); border-radius:14px; padding:14px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <h4 style="font-size:0.86rem; font-weight:800;">${title}</h4>
-          <button type="button" class="btn btn-glass edit-only" style="padding:3px 8px; font-size:0.72rem;" onclick="SKPK_DATA.assets['${key}'].push({name:'Aset Baharu', code:'KPM/PRA/00', status:'Baik'}); saveAllSkpkToLocal(true); renderSkpkTabContent();">+ Tambah</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+          <h4 style="font-size:0.86rem; font-weight:800;">${title} <span class="badge badge-blue" style="margin-left:4px;">${SKPK_DATA.assets[key].length} Item</span></h4>
+          <button type="button" class="btn btn-glass edit-only" style="padding:3px 8px; font-size:0.72rem;" onclick="SKPK_DATA.assets['${key}'].push({name:'Aset Baharu (Kuantiti: 1)', code:'KPM/JPNPER/ABA8239/R/', status:'Baik & Berfungsi'}); saveAllSkpkToLocal(true); renderSkpkTabContent();">+ Tambah</button>
         </div>
-        <table><thead><tr><th>Bil</th><th>Nama Aset</th><th>Kod Aset</th><th>Status</th><th class="no-print edit-only" style="width:44px; text-align:center;">Padam</th></tr></thead><tbody>
-          ${SKPK_DATA.assets[key].map((a, i) => `<tr>
-            <td>${i+1}</td>
-            <td><input class="filter-input" style="padding:3px 6px;" value="${escAttr(a.name)}" onchange="SKPK_DATA.assets['${key}'][${i}].name=this.value; saveAllSkpkToLocal(true);"></td>
-            <td><input class="filter-input" style="padding:3px 6px; width:115px;" value="${escAttr(a.code)}" onchange="SKPK_DATA.assets['${key}'][${i}].code=this.value; saveAllSkpkToLocal(true);"></td>
-            <td><input class="filter-input" style="padding:3px 6px; width:110px;" value="${escAttr(a.status)}" onchange="SKPK_DATA.assets['${key}'][${i}].status=this.value; saveAllSkpkToLocal(true);"></td>
-            <td class="no-print edit-only" style="text-align:center;"><button type="button" class="btn btn-rose" style="padding:2px 7px; font-size:0.72rem;" title="Padam Aset" onclick="if(confirm('Padam aset ini?')){SKPK_DATA.assets['${key}'].splice(${i},1); saveAllSkpkToLocal(true); renderSkpkTabContent();}">×</button></td>
-          </tr>`).join('')}
-        </tbody></table>
+        <div class="table-wrap">
+          <table><thead><tr><th style="width:36px;">Bil</th><th>Keterangan Aset &amp; Kuantiti</th><th style="width:195px;">No. Siri Pendaftaran</th><th style="width:125px;">Status</th><th class="no-print edit-only" style="width:42px; text-align:center;">Padam</th></tr></thead><tbody>
+            ${SKPK_DATA.assets[key].map((a, i) => `<tr>
+              <td style="text-align:center; font-weight:700;">${i+1}</td>
+              <td><input class="filter-input" style="padding:4px 7px; min-width:165px; font-size:0.77rem;" value="${escAttr(a.name)}" onchange="SKPK_DATA.assets['${key}'][${i}].name=this.value; saveAllSkpkToLocal(true);"></td>
+              <td><input class="filter-input" style="padding:4px 7px; width:190px; font-family:monospace; font-size:0.73rem;" value="${escAttr(a.code)}" onchange="SKPK_DATA.assets['${key}'][${i}].code=this.value; saveAllSkpkToLocal(true);"></td>
+              <td><input class="filter-input" style="padding:4px 7px; width:120px; font-size:0.75rem;" value="${escAttr(a.status)}" onchange="SKPK_DATA.assets['${key}'][${i}].status=this.value; saveAllSkpkToLocal(true);"></td>
+              <td class="no-print edit-only" style="text-align:center;"><button type="button" class="btn btn-rose" style="padding:2px 7px; font-size:0.72rem;" title="Padam Aset" onclick="if(confirm('Padam aset ini?')){SKPK_DATA.assets['${key}'].splice(${i},1); saveAllSkpkToLocal(true); renderSkpkTabContent();}">×</button></td>
+            </tr>`).join('')}
+          </tbody></table>
+        </div>
       </div>`;
 
     const totBm = SKPK_DATA.books.bm.reduce((s, b) => s + Number(b.qty || 0), 0);
@@ -5942,11 +5995,17 @@ function renderSkpkTabContent() {
     const totPi = SKPK_DATA.books.pi.reduce((s, b) => s + Number(b.qty || 0), 0);
 
     box.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:rgba(37,99,235,0.06); border:1px solid rgba(37,99,235,0.22); border-radius:12px; padding:10px 14px; margin-bottom:14px;">
+        <div style="font-size:0.79rem; color:var(--slate-800);">
+          <strong>Inventori Aset Alih (KEW.PA-7) • Sesi ${activeSkpkYear}:</strong> Semua medan <em>Nama Aset</em>, <em>No. Siri Pendaftaran</em> dan <em>Status</em> boleh diedit terus, ditambah (`+ Tambah`) atau dipadam (`×`).
+        </div>
+        <button type="button" class="btn btn-primary edit-only" style="padding:5px 11px; font-size:0.75rem;" onclick="restore2026KewPa7Assets()">Muat Masuk Senarai KEW.PA-7 (2026)</button>
+      </div>
       <div class="grid-2" style="margin-bottom:16px;">
-        ${renderAssetBox('Senarai Aset: Ruang Pembelajaran', 'pembelajaran')}
-        ${renderAssetBox('Senarai Aset: Ruang Makan', 'makan')}
-        ${renderAssetBox('Senarai Aset: Ruang Penyediaan Makanan', 'dapur')}
-        ${renderAssetBox('Senarai Aset: Ruang Penyimpanan Bahan/Stor', 'stor')}
+        ${renderAssetBox('Senarai Aset: Ruang Pembelajaran (Lokasi: Prasekolah)', 'pembelajaran')}
+        ${renderAssetBox('Senarai Aset: Ruang Makan (Lokasi: Ruang Makan Prasekolah)', 'makan')}
+        ${renderAssetBox('Senarai Aset: Ruang Penyediaan Makanan (Lokasi: Prasekolah Dapur)', 'dapur')}
+        ${renderAssetBox('Senarai Aset: Ruang Penyimpanan Bahan/Stor (Lokasi: Stor Prasekolah)', 'stor')}
       </div>
       <div class="grid-2">
         <div style="background:#fff; border:1px solid var(--slate-200); border-radius:14px; padding:16px;">
@@ -6516,6 +6575,13 @@ function loadFromLocal() {
       ['2026', '2027', '2028'].forEach(yr => {
         if (parsed.skpkSessions[yr]) {
           SKPK_SESSIONS[yr] = parsed.skpkSessions[yr];
+          if (yr === '2026') {
+            const a26 = SKPK_SESSIONS['2026'].assets || {};
+            const total26Assets = (a26.pembelajaran?.length || 0) + (a26.makan?.length || 0) + (a26.dapur?.length || 0) + (a26.stor?.length || 0);
+            if (total26Assets === 0 && !SKPK_SESSIONS['2026']._assets2026ClearedByUser) {
+              SKPK_SESSIONS['2026'].assets = JSON.parse(JSON.stringify(ASSETS_2026_KEWPA7));
+            }
+          }
           if (SKPK_SESSIONS[yr].dk2?.smpkApplication2027) delete SKPK_SESSIONS[yr].dk2.smpkApplication2027;
           if (SKPK_SESSIONS[yr].dk1?.ppm?.hrmisSummary) delete SKPK_SESSIONS[yr].dk1.ppm.hrmisSummary;
           if (SKPK_SESSIONS[yr].dk1?.teacher?.noKp) delete SKPK_SESSIONS[yr].dk1.teacher.noKp;
