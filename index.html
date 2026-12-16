@@ -4485,7 +4485,7 @@ function renderGradientBarChart(containerId, items) {
     const barH = Math.max(4, (item.value / 100) * plotH);
     const y = padT + plotH - barH;
     const tip = `<strong>${item.fullLabel || item.label}</strong><br>Purata Skor: <b>${item.value.toFixed(1)}%</b><br>Kadar Menguasai: <b>${item.passRate.toFixed(1)}%</b>`;
-    bars += `<g style="cursor:pointer" onmouseenter="showTooltip(evt, '${tip.replace(/'/g, "'")}')" onmousemove="moveTooltip(evt)" onmouseleave="hideTooltip()">
+    bars += `<g style="cursor:pointer" onmouseenter="showTooltip(evt, '${tip.replace(/'/g, "&#39;")}')" onmousemove="moveTooltip(evt)" onmouseleave="hideTooltip()">
       <rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="8" fill="url(#${containerId}-g${i})"/>
       <text x="${x + barW / 2}" y="${y - 7}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">${item.value.toFixed(1)}%</text>
       <text x="${x + barW / 2}" y="${padT + plotH + 18}" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">${item.label}</text>
@@ -4506,7 +4506,7 @@ function renderDoughnutChart(containerId, slices) {
     const pct = sl.count / total, dash = pct * circ;
     const tip = `<strong>${sl.grade}</strong><br>${sl.label}<br>Bilangan: <b>${sl.count} murid (${(pct * 100).toFixed(1)}%)</b>`;
     if (sl.count > 0) {
-      arcs += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${sl.color}" stroke-width="${strokeW}" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" style="cursor:pointer;" onmouseenter="showTooltip(evt, '${tip.replace(/'/g, "'")}')" onmousemove="moveTooltip(evt)" onmouseleave="hideTooltip()"/>`;
+      arcs += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${sl.color}" stroke-width="${strokeW}" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" style="cursor:pointer;" onmouseenter="showTooltip(evt, '${tip.replace(/'/g, "&#39;")}')" onmousemove="moveTooltip(evt)" onmouseleave="hideTooltip()"/>`;
     }
     offset += dash;
   });
@@ -4545,7 +4545,7 @@ function renderLineChart(containerId, series) {
   let dots = '';
   pts.forEach(p => {
     const tip = `<strong>${p.label}</strong><br>Purata Skor: <b>${p.value.toFixed(1)}%</b><br>Peratus Menguasai: <b>${p.passRate.toFixed(1)}%</b>`;
-    dots += `<g style="cursor:pointer" onmouseenter="showTooltip(evt, '${tip.replace(/'/g, "'")}')" onmousemove="moveTooltip(evt)" onmouseleave="hideTooltip()">
+    dots += `<g style="cursor:pointer" onmouseenter="showTooltip(evt, '${tip.replace(/'/g, "&#39;")}')" onmousemove="moveTooltip(evt)" onmouseleave="hideTooltip()">
       <circle cx="${p.x}" cy="${p.y}" r="7" fill="#fff" stroke="#2563eb" stroke-width="3"/>
       <text x="${p.x}" y="${p.y - 12}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">${p.value.toFixed(1)}%</text>
       <text x="${p.x}" y="${padT + plotH + 22}" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">${p.label}</text>
@@ -4565,7 +4565,7 @@ function renderHorizontalBarChart(containerId, items) {
   items.forEach((it, i) => {
     const y = padT + i * rowH, barW = Math.max(6, (it.value / 100) * plotW);
     const tip = `<strong>${it.label}</strong><br>Purata Skor: <b>${it.value.toFixed(1)}%</b><br>${it.extra || ''}`;
-    rows += `<g style="cursor:pointer" onmouseenter="showTooltip(evt, '${tip.replace(/'/g, "'")}')" onmousemove="moveTooltip(evt)" onmouseleave="hideTooltip()">
+    rows += `<g style="cursor:pointer" onmouseenter="showTooltip(evt, '${tip.replace(/'/g, "&#39;")}')" onmousemove="moveTooltip(evt)" onmouseleave="hideTooltip()">
       <text x="${padL - 10}" y="${y + 20}" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">${it.label}</text>
       <rect x="${padL}" y="${y + 7}" width="${plotW}" height="18" rx="9" fill="#f1f5f9"/>
       <rect x="${padL}" y="${y + 7}" width="${barW}" height="18" rx="9" fill="url(#${containerId}-grad)"/>
