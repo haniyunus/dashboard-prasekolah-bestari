@@ -3793,14 +3793,14 @@ const ASSETS_2026_KEWPA7 = {
     { name: 'Rak TV (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/6', status: 'Baik & Berfungsi' },
     { name: 'Rak Pigeon Hole (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/7', status: 'Baik & Berfungsi' },
     { name: 'Troli Beroda (3 Tingkat) (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/18/2', status: 'Baik & Berfungsi' },
-    { name: 'Meja Makan (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/11', status: 'Baik & Berfungsi' },
+    { name: 'Meja Makan [Ruang Pembelajaran] (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/11', status: 'Baik & Berfungsi' },
     { name: 'Meja Trapezium (Kuantiti: 2)', code: 'KPM/JPNPER/ABA8239/R/13/17-18', status: 'Baik & Berfungsi' },
     { name: 'Meja Trapezium (Kuantiti: 2)', code: 'KPM/JPNPER/ABA8239/R/13/19-20', status: 'Baik & Berfungsi' },
     { name: 'Kerusi Murid (Kuantiti: 25)', code: 'KPM/JPNPER/ABA8239/R/13/21-25', status: 'Baik & Berfungsi' },
     { name: 'Rak Fail (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/10/1', status: 'Baik & Berfungsi' },
     { name: 'Rak Peralatan ABM Terbuka (Kuantiti: 2)', code: 'KPM/JPNPER/ABA8239/R/13/28-29', status: 'Baik & Berfungsi' },
-    { name: 'Meja Makan (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/10', status: 'Baik & Berfungsi' },
-    { name: 'Meja Makan (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/9', status: 'Baik & Berfungsi' },
+    { name: 'Meja Makan [Ruang Pembelajaran] (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/10', status: 'Baik & Berfungsi' },
+    { name: 'Meja Makan [Ruang Pembelajaran] (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/9', status: 'Baik & Berfungsi' },
     { name: 'Rak Mainan (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/19/11', status: 'Baik & Berfungsi' },
     { name: 'Rak Laci Beroda (10 Laci Berwarna) (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/19/12', status: 'Baik & Berfungsi' },
     { name: 'Papan Esel / WhiteBoard (Kuantiti: 1)', code: 'KPM/JPNPER/ABA8239/R/13/12', status: 'Baik & Berfungsi' }
@@ -4125,7 +4125,7 @@ function createBlankOrSessionSkpk(templateData, yearStr) {
     m.by = '';
     m.note = '';
   });
-  clone.assets = JSON.parse(JSON.stringify(ASSETS_2026_KEWPA7));
+  clone.assets = (yearStr === '2026') ? JSON.parse(JSON.stringify(ASSETS_2026_KEWPA7)) : { pembelajaran: [], makan: [], dapur: [], stor: [] };
   clone.booksEvidens2026 = { bm: [], bi: [], dwibahasa: [], pelbagai: [] };
   clone.books = { bm: [], bi: [], pi: [] };
   clone.equipment = { tmk: [], outdoor: [], music: [] };
@@ -4147,8 +4147,10 @@ SKPK_DATA = SKPK_SESSIONS[activeSkpkYear];
 function resetSkpkTapakToEmpty() {
   if (!confirm(`Adakah anda pasti mahu RESET SEMULA keseluruhan Tapak SKPK 2.0 (Sesi ${activeSkpkYear}) kepada kosong dan padam semua maklumat daripada sistem SMPK?`)) return;
   const freshBlank = createBlankOrSessionSkpk(SKPK_DATA, activeSkpkYear);
-  freshBlank.assets = { pembelajaran: [], makan: [], dapur: [], stor: [] };
-  freshBlank._assets2026ClearedByUser = true;
+  if (activeSkpkYear === '2026') {
+    freshBlank.assets = { pembelajaran: [], makan: [], dapur: [], stor: [] };
+    freshBlank._assets2026ClearedByUser = true;
+  }
   SKPK_SESSIONS[activeSkpkYear] = freshBlank;
   SKPK_DATA = freshBlank;
 
@@ -6573,10 +6575,12 @@ function loadFromLocal() {
       ['2026', '2027', '2028'].forEach(yr => {
         if (parsed.skpkSessions[yr]) {
           SKPK_SESSIONS[yr] = parsed.skpkSessions[yr];
-          const ay = SKPK_SESSIONS[yr].assets || {};
-          const totalYrAssets = (ay.pembelajaran?.length || 0) + (ay.makan?.length || 0) + (ay.dapur?.length || 0) + (ay.stor?.length || 0);
-          if (totalYrAssets === 0 && !SKPK_SESSIONS[yr]._assets2026ClearedByUser) {
-            SKPK_SESSIONS[yr].assets = JSON.parse(JSON.stringify(ASSETS_2026_KEWPA7));
+          if (yr === '2026') {
+            const a26 = SKPK_SESSIONS['2026'].assets || {};
+            const total26Assets = (a26.pembelajaran?.length || 0) + (a26.makan?.length || 0) + (a26.dapur?.length || 0) + (a26.stor?.length || 0);
+            if (total26Assets === 0 && !SKPK_SESSIONS['2026']._assets2026ClearedByUser) {
+              SKPK_SESSIONS['2026'].assets = JSON.parse(JSON.stringify(ASSETS_2026_KEWPA7));
+            }
           }
           if (SKPK_SESSIONS[yr].dk2?.smpkApplication2027) delete SKPK_SESSIONS[yr].dk2.smpkApplication2027;
           if (SKPK_SESSIONS[yr].dk1?.ppm?.hrmisSummary) delete SKPK_SESSIONS[yr].dk1.ppm.hrmisSummary;
