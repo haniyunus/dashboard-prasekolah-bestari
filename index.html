@@ -4122,36 +4122,18 @@ function createBlankOrSessionSkpk(templateData, yearStr) {
     clone.dk1.teacher.grade = 'DG44';
     clone.dk1.teacher.category = 'GURU (Tetap & Berpencen • KUP)';
     clone.dk1.teacher.phone = '010-4473463';
-    clone.dk1.teacher.noFailJpn = 'A 56136';
-    clone.dk1.teacher.birthState = 'PERAK';
-    clone.dk1.teacher.dateFirstService = '03/01/2005';
-    clone.dk1.teacher.dateCurrentSchool = '05/01/2026';
-    clone.dk1.teacher.dateCurrentGrade = '18/12/2022';
-    clone.dk1.teacher.dateTeachPrasekolah = '03/01/2005';
-    clone.dk1.teacher.expPerdana = '21 Tahun 7 Bulan (Sejak 03/01/2005)';
-    clone.dk1.teacher.expCurrent = 'Sejak 05/01/2026 (SK Pasir Kubu)';
-    clone.dk1.teacher.academic = 'IJAZAH SARJANA MUDA (B.A., B.EC., B.SC., B.ED.)';
-    clone.dk1.teacher.specialization = 'PENGAJIAN PRASEKOLAH / PENGAJIAN MELAYU';
-    clone.dk1.teacher.professional = 'DIPLOMA PERGURUAN MALAYSIA (KELUARAN KPDM)';
-    clone.dk1.teacher.optionIkhtisas = 'PENGAJIAN PENDIDIKAN PRASEKOLAH / PENGAJIAN MELAYU';
-    clone.dk1.teacher.certNotes = 'Sijil PITO: Tiada | Pendidik PERMATA: Tidak | Guru Cemerlang: Tidak';
-    clone.dk1.teacher.salaryInfo = 'No. Gaji: 14748693 | Gaji Pokok: RM 7,039.49 | Jumlah Pendapatan: RM 7,989.49 (ITP RM400, COLA RM150, Keraian RM400) | TPG: Oktober';
-    clone.dk1.teacher.smpkUpdated = '02/03/2026 - 09:32:29';
+    clone.dk1.teacher.expPerdana = '21 Tahun 7 Bulan';
+    clone.dk1.teacher.expCurrent = '1 Tahun (SK Pasir Kubu)';
+    clone.dk1.teacher.academic = 'IJAZAH SARJANA MUDA (PENGAJIAN PRASEKOLAH / PENGAJIAN MELAYU)';
+    clone.dk1.teacher.professional = 'DIPLOMA PERGURUAN MALAYSIA (PENGAJIAN PENDIDIKAN PRASEKOLAH / PENGAJIAN MELAYU)';
 
     clone.dk1.ppm.name = 'PUAN AZHANI BINTI MOHD YUNUS';
     clone.dk1.ppm.grade = 'N22';
     clone.dk1.ppm.category = 'PPM (Tetap & Berpencen • Hakiki)';
     clone.dk1.ppm.phone = '019-5407835';
-    clone.dk1.ppm.noFailJpn = 'A31796';
-    clone.dk1.ppm.birthState = 'PERAK';
-    clone.dk1.ppm.dateFirstService = '29/04/2010';
-    clone.dk1.ppm.dateCurrentSchool = '22/09/2025';
-    clone.dk1.ppm.dateCurrentGrade = '26/04/2010';
-    clone.dk1.ppm.expTotal = '12 Tahun 7 Bulan (Mula: 29/04/2010)';
-    clone.dk1.ppm.expCurrent = 'Sejak 22/09/2025 (SK Pasir Kubu)';
-    clone.dk1.ppm.academic = 'SPM/MCE/SPMV/SIJIL POLITEKNIK/4 THANAWI/SIJIL (Bukan Siswazah)';
-    clone.dk1.ppm.salaryInfo = 'No. Gaji: 20301987 | Gaji Pokok: RM 3,360.77 | Jumlah Pendapatan: RM 3,975.77 (ITP RM300, ITKA RM115, COLA RM200) | TPG: April';
-    clone.dk1.ppm.smpkUpdated = '24/07/2026 08:38:34';
+    clone.dk1.ppm.expTotal = '12 Tahun 7 Bulan';
+    clone.dk1.ppm.expCurrent = '1 Tahun (SK Pasir Kubu)';
+    clone.dk1.ppm.academic = 'SPM / SIJIL (BUKAN SISWAZAH)';
 
     // Rekod Koleksi & Evidens Bergambar Bahan Bacaan Prasekolah Bestari (33 Koleksi Utama, Bilangan = 1 setiap koleksi)
     clone.booksEvidens2026 = JSON.parse(JSON.stringify(BOOKS_2026_EVIDENS_DEFAULT));
@@ -5609,7 +5591,7 @@ function renderSkpkTabContent() {
             <tbody>
               <tr><td style="width:38%;"><strong>Nama Guru</strong></td><td><strong>${gp.name}</strong></td></tr>
               <tr><td><strong>Gred / Kategori</strong></td><td>${gp.grade} • ${gp.category}</td></tr>
-              <tr><td><strong>No. Fail JPN / Tel</strong></td><td>${gp.noFailJpn || 'A 56136'} • ${gp.phone}</td></tr>
+              <tr><td><strong>No. Telefon</strong></td><td>${gp.phone}</td></tr>
               <tr><td><strong>Pengalaman Mengajar</strong></td><td>Arus Perdana: ${gp.expPerdana}<br>Semasa: ${gp.expCurrent}</td></tr>
               <tr><td><strong>Kelayakan Tertinggi</strong></td><td>${gp.academic}</td></tr>
               <tr><td><strong>Kelayakan Ikhtisas</strong></td><td>${gp.professional}</td></tr>
@@ -5621,7 +5603,7 @@ function renderSkpkTabContent() {
             <tbody>
               <tr><td style="width:38%;"><strong>Nama PPM</strong></td><td><strong>${ppm.name}</strong></td></tr>
               <tr><td><strong>Gred / Kategori</strong></td><td>${ppm.grade} • ${ppm.category}</td></tr>
-              <tr><td><strong>No. Fail JPN / Tel</strong></td><td>${ppm.noFailJpn || 'A31796'} • ${ppm.phone}</td></tr>
+              <tr><td><strong>No. Telefon</strong></td><td>${ppm.phone}</td></tr>
               <tr><td><strong>Pengalaman PPM</strong></td><td>Keseluruhan: ${ppm.expTotal}<br>Semasa: ${ppm.expCurrent}</td></tr>
               <tr><td><strong>Jenis Kelayakan</strong></td><td>${ppm.academic}</td></tr>
               <tr><td><strong>Status</strong></td><td>${ppm.status}</td></tr>
@@ -5926,49 +5908,7 @@ function renderSkpkTabContent() {
           </div>
         </div>
       </div>
-      ${(gp.noFailJpn || ppm.noFailJpn || gp.smpkUpdated || ppm.smpkUpdated) ? `
-      <div class="grid-2" style="margin-top:16px;">
-        <div style="background:#fff; border:1.5px solid rgba(124,58,237,0.28); border-radius:16px; padding:16px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <h4 style="font-size:0.88rem; font-weight:800; color:var(--violet);">Maklumat Rasmi Perkhidmatan &amp; SMPK — Guru Prasekolah</h4>
-            <span class="badge badge-violet">Kemaskini SMPK: ${gp.smpkUpdated || '-'}</span>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <tbody>
-                <tr><td style="width:38%; font-weight:700;">No. Fail JPN</td><td><strong>${gp.noFailJpn || '-'}</strong></td></tr>
-                <tr><td style="font-weight:700;">Jantina / Kaum / Negeri Lahir</td><td>Perempuan • MELAYU • <strong>${gp.birthState || 'PERAK'}</strong></td></tr>
-                <tr><td style="font-weight:700;">Tarikh Mula Berkhidmat</td><td><strong>${gp.dateFirstService || '-'}</strong> (Mengajar Prasekolah: ${gp.dateTeachPrasekolah || '-'})</td></tr>
-                <tr><td style="font-weight:700;">Tarikh Di Sekolah Semasa</td><td><strong>${gp.dateCurrentSchool || '-'}</strong> (Lantikan Gred ${gp.grade}: ${gp.dateCurrentGrade || '-'})</td></tr>
-                <tr><td style="font-weight:700;">Kategori &amp; Pengisian Jawatan</td><td>${gp.category || '-'}</td></tr>
-                <tr><td style="font-weight:700;">Pengkhususan &amp; Opsyen Ikhtisas</td><td>${gp.specialization || '-'}<br><span style="font-size:0.74rem; color:var(--slate-600);">Opsyen: ${gp.optionIkhtisas || '-'}</span></td></tr>
-                <tr><td style="font-weight:700;">Status Sijil Khas</td><td>${gp.certNotes || '-'}</td></tr>
-                <tr><td style="font-weight:700;">Butiran Gaji &amp; Elaun</td><td style="font-size:0.75rem;">${gp.salaryInfo || '-'}</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div style="background:#fff; border:1.5px solid rgba(37,99,235,0.28); border-radius:16px; padding:16px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <h4 style="font-size:0.88rem; font-weight:800; color:var(--blue);">Maklumat Rasmi Perkhidmatan &amp; SMPK — PPM</h4>
-            <span class="badge badge-blue">Kemaskini SMPK: ${ppm.smpkUpdated || '-'}</span>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <tbody>
-                <tr><td style="width:38%; font-weight:700;">No. Fail JPN</td><td><strong>${ppm.noFailJpn || '-'}</strong></td></tr>
-                <tr><td style="font-weight:700;">Jantina / Kaum / Negeri Lahir</td><td>Perempuan • MELAYU • <strong>${ppm.birthState || 'PERAK'}</strong></td></tr>
-                <tr><td style="font-weight:700;">Tarikh Mula Berkhidmat</td><td><strong>${ppm.dateFirstService || '-'}</strong></td></tr>
-                <tr><td style="font-weight:700;">Tarikh Di Sekolah Semasa</td><td><strong>${ppm.dateCurrentSchool || '-'}</strong> (Lantikan Gred ${ppm.grade}: ${ppm.dateCurrentGrade || '-'})</td></tr>
-                <tr><td style="font-weight:700;">Kategori &amp; Pengisian Jawatan</td><td>${ppm.category || '-'}</td></tr>
-                <tr><td style="font-weight:700;">Kelayakan Akademik</td><td>${ppm.academic || '-'}</td></tr>
-                <tr><td style="font-weight:700;">Butiran Gaji &amp; Elaun</td><td style="font-size:0.75rem;">${ppm.salaryInfo || '-'}</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>` : ''}`;
+`;
     return;
   }
 
