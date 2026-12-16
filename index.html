@@ -1375,7 +1375,7 @@
 <script>
 // Penjana QR Code Standard ISO/IEC 18004 (Byte Mode, Version 1-10, Error Correction L)
 const MiniQR = (function() {
-  const EXP = new Array(256), LOG = new Array(256);
+  const EXP = new Array(512), LOG = new Array(256);
   let x = 1;
   for (let i = 0; i < 255; i++) {
     EXP[i] = x; LOG[x] = i;
@@ -1408,7 +1408,7 @@ const MiniQR = (function() {
     return res.slice(data.length);
   }
 
-  // Kapasiti Byte Mode EC Level L: V1..V14
+  // Kapasiti Byte Mode EC Level L: V1..V14 (Piawaian ISO/IEC 18004)
   const CAP_L = [0, 17, 32, 53, 78, 106, 134, 154, 192, 230, 271, 321, 367, 425, 458];
   const EC_L  = [0,  7, 10, 15, 20,  26,  18,  20,  24,  30,  18,  20,  24,  26,  30];
   const BLK_L = [0,  1,  1,  1,  1,   1,   2,   2,   2,   2,   4,   4,   4,   4,   4];
@@ -1450,7 +1450,7 @@ const MiniQR = (function() {
     for (let i = 0; i < ap.length; i++) {
       for (let j = 0; j < ap.length; j++) {
         const r = ap[i], c = ap[j];
-        if (func[r][c]) continue;
+        if ((r <= 8 && c <= 8) || (r <= 8 && c >= size - 9) || (r >= size - 9 && c <= 8)) continue;
         for (let dr = -2; dr <= 2; dr++) {
           for (let dc = -2; dc <= 2; dc++) {
             setFunc(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1 ? 1 : 0);
@@ -1542,11 +1542,14 @@ const MiniQR = (function() {
       dirUp = !dirUp;
     }
 
-    // Format info untuk EC L (01) & Mask 0 (000) -> 0x77c4
+    // Format info untuk EC L (01) & Mask 0 (000) -> 0x77c4 (Susunan Piawaian ISO 18004)
     const fmt = 0x77c4;
-    for (let i = 0; i < 6; i++) { setFunc(8, i, (fmt >>> (14 - i)) & 1); setFunc(size - 1 - i, 8, (fmt >>> i) & 1); }
-    setFunc(8, 7, (fmt >>> 8) & 1); setFunc(8, 8, (fmt >>> 7) & 1); setFunc(7, 8, (fmt >>> 6) & 1);
+    for (let i = 0; i < 6; i++) setFunc(8, i, (fmt >>> (14 - i)) & 1);
+    setFunc(8, 7, (fmt >>> 8) & 1);
+    setFunc(8, 8, (fmt >>> 7) & 1);
+    setFunc(7, 8, (fmt >>> 6) & 1);
     for (let i = 0; i < 6; i++) setFunc(5 - i, 8, (fmt >>> (5 - i)) & 1);
+    for (let i = 0; i < 7; i++) setFunc(size - 1 - i, 8, (fmt >>> (14 - i)) & 1);
     for (let i = 0; i < 8; i++) setFunc(8, size - 8 + i, (fmt >>> (7 - i)) & 1);
 
     return mod;
@@ -1555,7 +1558,7 @@ const MiniQR = (function() {
   function toSVG(text, px = 150) {
     const m = createMatrix(text);
     const n = m.length;
-    const quiet = 3;
+    const quiet = 4;
     const total = n + quiet * 2;
     let rects = '';
     for (let r = 0; r < n; r++) {
@@ -1563,7 +1566,7 @@ const MiniQR = (function() {
         if (m[r][c] === 1) rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1"/>`;
       }
     }
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${px}" height="${px}" shape-rendering="crispEdges" style="background:#fff; border-radius:8px; border:1px solid #cbd5e1;"><g fill="#0f172a">${rects}</g></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${px}" height="${px}" shape-rendering="crispEdges" style="background:#fff; border-radius:8px; border:1px solid #cbd5e1; display:block; margin:0 auto;"><rect width="${total}" height="${total}" fill="#ffffff"/><g fill="#0f172a">${rects}</g></svg>`;
   }
 
   return { toSVG };
@@ -6286,27 +6289,60 @@ function renderSkpkTabContent() {
 
   // TAB 6: DK4 PELIBATAN IBU BAPA & KOMUNITI
   if (activeSkpkTab === 'dk4') {
+    const escAttr = (val) => String(val ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
     box.innerHTML = renderSkpkDimensionChecklist('dk4') + `
       <div style="background:#fff; border:1px solid var(--slate-200); border-radius:16px; padding:18px; margin-top:16px;">
-        <h4 style="font-size:0.92rem; font-weight:800; margin-bottom:8px;">Matriks Pelibatan Ibu Bapa (Bulan 1–12) &amp; Rekod Perjumpaan / Saluran</h4>
-        <div class="table-wrap" style="margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <h4 style="font-size:0.92rem; font-weight:800;">Matriks Pelibatan Ibu Bapa (Bulan 1–12) <span class="badge badge-blue" style="margin-left:4px;">${SKPK_DATA.dk4.parentMatrix.length} Aktiviti</span></h4>
+          <button type="button" class="btn btn-glass edit-only" style="padding:4px 10px; font-size:0.74rem;" onclick="SKPK_DATA.dk4.parentMatrix.push({aktiviti:'Aktiviti Pelibatan Baharu', m:[0,0,0,0,0,0,0,0,0,0,0,0]}); saveAllSkpkToLocal(true); renderSkpkTabContent();">+ Tambah Aktiviti</button>
+        </div>
+        <div class="table-wrap" style="margin-bottom:16px;">
           <table>
-            <thead><tr><th>Aktiviti Pelibatan Ibu Bapa</th>${[1,2,3,4,5,6,7,8,9,10,11,12].map(m => `<th style="text-align:center;">B${m}</th>`).join('')}</tr></thead>
+            <thead><tr><th style="width:36px;">Bil</th><th>Aktiviti Pelibatan Ibu Bapa</th>${[1,2,3,4,5,6,7,8,9,10,11,12].map(m => `<th style="text-align:center;">B${m}</th>`).join('')}<th class="no-print edit-only" style="width:44px; text-align:center;">Padam</th></tr></thead>
             <tbody>
               ${SKPK_DATA.dk4.parentMatrix.map((row, rIdx) => `<tr>
-                <td><input class="filter-input" style="padding:4px 7px;" value="${row.aktiviti}" onchange="SKPK_DATA.dk4.parentMatrix[${rIdx}].aktiviti=this.value;"></td>
-                ${row.m.map((chk, mIdx) => `<td style="text-align:center;"><input type="checkbox" class="m-chk" ${chk ? 'checked' : ''} onchange="SKPK_DATA.dk4.parentMatrix[${rIdx}].m[${mIdx}]=this.checked?1:0;"></td>`).join('')}
+                <td style="text-align:center; font-weight:700;">${rIdx+1}</td>
+                <td><input class="filter-input" style="padding:4px 7px; min-width:190px;" value="${escAttr(row.aktiviti)}" onchange="SKPK_DATA.dk4.parentMatrix[${rIdx}].aktiviti=this.value; saveAllSkpkToLocal(true);"></td>
+                ${row.m.map((chk, mIdx) => `<td style="text-align:center;"><input type="checkbox" class="m-chk" ${chk ? 'checked' : ''} onchange="SKPK_DATA.dk4.parentMatrix[${rIdx}].m[${mIdx}]=this.checked?1:0; saveAllSkpkToLocal(true);"></td>`).join('')}
+                <td class="no-print edit-only" style="text-align:center;"><button type="button" class="btn btn-rose" style="padding:2px 7px; font-size:0.72rem;" title="Padam Aktiviti" onclick="if(confirm('Padam aktiviti pelibatan ini?')){SKPK_DATA.dk4.parentMatrix.splice(${rIdx},1); saveAllSkpkToLocal(true); renderSkpkTabContent();}">×</button></td>
               </tr>`).join('')}
             </tbody>
           </table>
         </div>
         <div class="grid-2">
-          <div class="table-wrap"><table><thead><tr><th>Nama Perjumpaan Formal</th><th>Memo</th><th>Kehadiran</th><th>Minit</th></tr></thead><tbody>
-            ${SKPK_DATA.dk4.formalMeetings.map((fm, i) => `<tr><td><input class="filter-input" style="padding:3px 6px;" value="${fm.name}" onchange="SKPK_DATA.dk4.formalMeetings[${i}].name=this.value;"></td><td>${fm.memo}</td><td><input class="filter-input" style="width:65px; padding:3px;" value="${fm.hadir}" onchange="SKPK_DATA.dk4.formalMeetings[${i}].hadir=this.value;"></td><td>${fm.minit}</td></tr>`).join('')}
-          </tbody></table></div>
-          <div class="table-wrap"><table><thead><tr><th>Jenis Saluran Maklum Balas</th><th>Sedia</th><th>Rekod</th><th>Tindakan Susulan</th></tr></thead><tbody>
-            ${SKPK_DATA.dk4.feedbackChannels.map((fc, i) => `<tr><td><input class="filter-input" style="padding:3px 6px;" value="${fc.channel}" onchange="SKPK_DATA.dk4.feedbackChannels[${i}].channel=this.value;"></td><td>${fc.sedia}</td><td>${fc.rekod}</td><td><input class="filter-input" style="padding:3px 6px;" value="${fc.tindakan}" onchange="SKPK_DATA.dk4.feedbackChannels[${i}].tindakan=this.value;"></td></tr>`).join('')}
-          </tbody></table></div>
+          <div style="background:#f8fafc; border:1px solid var(--slate-200); border-radius:14px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+              <h5 style="font-size:0.85rem; font-weight:800;">Rekod Perjumpaan Formal / Mesyuarat <span class="badge badge-blue" style="margin-left:4px;">${SKPK_DATA.dk4.formalMeetings.length} Rekod</span></h5>
+              <button type="button" class="btn btn-glass edit-only" style="padding:3px 8px; font-size:0.72rem;" onclick="SKPK_DATA.dk4.formalMeetings.push({name:'Perjumpaan / Mesyuarat Baharu', memo:'Ada', hadir:'16/16', minit:'Ada'}); saveAllSkpkToLocal(true); renderSkpkTabContent();">+ Tambah</button>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th style="width:34px;">Bil</th><th>Nama Perjumpaan Formal</th><th style="width:74px;">Memo</th><th style="width:78px;">Kehadiran</th><th style="width:74px;">Minit</th><th class="no-print edit-only" style="width:42px; text-align:center;">Padam</th></tr></thead><tbody>
+              ${SKPK_DATA.dk4.formalMeetings.length ? SKPK_DATA.dk4.formalMeetings.map((fm, i) => `<tr>
+                <td style="text-align:center; font-weight:700;">${i+1}</td>
+                <td><input class="filter-input" style="padding:3px 6px; min-width:130px;" value="${escAttr(fm.name)}" onchange="SKPK_DATA.dk4.formalMeetings[${i}].name=this.value; saveAllSkpkToLocal(true);"></td>
+                <td><input class="filter-input" style="width:68px; padding:3px 5px;" value="${escAttr(fm.memo)}" onchange="SKPK_DATA.dk4.formalMeetings[${i}].memo=this.value; saveAllSkpkToLocal(true);"></td>
+                <td><input class="filter-input" style="width:72px; padding:3px 5px;" value="${escAttr(fm.hadir)}" onchange="SKPK_DATA.dk4.formalMeetings[${i}].hadir=this.value; saveAllSkpkToLocal(true);"></td>
+                <td><input class="filter-input" style="width:68px; padding:3px 5px;" value="${escAttr(fm.minit)}" onchange="SKPK_DATA.dk4.formalMeetings[${i}].minit=this.value; saveAllSkpkToLocal(true);"></td>
+                <td class="no-print edit-only" style="text-align:center;"><button type="button" class="btn btn-rose" style="padding:2px 7px; font-size:0.72rem;" title="Padam Rekod" onclick="if(confirm('Padam rekod perjumpaan ini?')){SKPK_DATA.dk4.formalMeetings.splice(${i},1); saveAllSkpkToLocal(true); renderSkpkTabContent();}">×</button></td>
+              </tr>`).join('') : `<tr><td colspan="6" style="text-align:center; color:var(--slate-500); font-size:0.76rem; padding:12px;">Tiada rekod. Klik <strong>+ Tambah</strong> untuk menambah perjumpaan formal.</td></tr>`}
+            </tbody></table></div>
+          </div>
+
+          <div style="background:#f8fafc; border:1px solid var(--slate-200); border-radius:14px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+              <h5 style="font-size:0.85rem; font-weight:800;">Saluran Maklum Balas Ibu Bapa <span class="badge badge-emerald" style="margin-left:4px;">${SKPK_DATA.dk4.feedbackChannels.length} Saluran</span></h5>
+              <button type="button" class="btn btn-glass edit-only" style="padding:3px 8px; font-size:0.72rem;" onclick="SKPK_DATA.dk4.feedbackChannels.push({channel:'Saluran Baharu (cth: WhatsApp / Google Form)', sedia:'Ada', rekod:'Direkod', tindakan:'Diambil tindakan'}); saveAllSkpkToLocal(true); renderSkpkTabContent();">+ Tambah</button>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th style="width:34px;">Bil</th><th>Jenis Saluran Maklum Balas</th><th style="width:72px;">Sedia</th><th style="width:82px;">Rekod</th><th>Tindakan Susulan</th><th class="no-print edit-only" style="width:42px; text-align:center;">Padam</th></tr></thead><tbody>
+              ${SKPK_DATA.dk4.feedbackChannels.length ? SKPK_DATA.dk4.feedbackChannels.map((fc, i) => `<tr>
+                <td style="text-align:center; font-weight:700;">${i+1}</td>
+                <td><input class="filter-input" style="padding:3px 6px; min-width:120px;" value="${escAttr(fc.channel)}" onchange="SKPK_DATA.dk4.feedbackChannels[${i}].channel=this.value; saveAllSkpkToLocal(true);"></td>
+                <td><input class="filter-input" style="width:66px; padding:3px 5px;" value="${escAttr(fc.sedia)}" onchange="SKPK_DATA.dk4.feedbackChannels[${i}].sedia=this.value; saveAllSkpkToLocal(true);"></td>
+                <td><input class="filter-input" style="width:76px; padding:3px 5px;" value="${escAttr(fc.rekod)}" onchange="SKPK_DATA.dk4.feedbackChannels[${i}].rekod=this.value; saveAllSkpkToLocal(true);"></td>
+                <td><input class="filter-input" style="padding:3px 6px; min-width:120px;" value="${escAttr(fc.tindakan)}" onchange="SKPK_DATA.dk4.feedbackChannels[${i}].tindakan=this.value; saveAllSkpkToLocal(true);"></td>
+                <td class="no-print edit-only" style="text-align:center;"><button type="button" class="btn btn-rose" style="padding:2px 7px; font-size:0.72rem;" title="Padam Saluran" onclick="if(confirm('Padam saluran maklum balas ini?')){SKPK_DATA.dk4.feedbackChannels.splice(${i},1); saveAllSkpkToLocal(true); renderSkpkTabContent();}">×</button></td>
+              </tr>`).join('') : `<tr><td colspan="6" style="text-align:center; color:var(--slate-500); font-size:0.76rem; padding:12px;">Tiada rekod. Klik <strong>+ Tambah</strong> untuk menambah saluran maklum balas.</td></tr>`}
+            </tbody></table></div>
+          </div>
         </div>
       </div>`;
     return;
