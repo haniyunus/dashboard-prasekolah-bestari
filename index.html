@@ -6833,7 +6833,19 @@ function loadFromLocal() {
     }
     if (SKPK_SESSIONS[activeSkpkYear]) SKPK_DATA = SKPK_SESSIONS[activeSkpkYear];
     if (SKPK_DATA.officialReport2026?.submittedMykad) delete SKPK_DATA.officialReport2026.submittedMykad;
-    if (parsed.students) STUDENTS_DATA = parsed.students;
+    if (parsed.students) {
+      // Kekalkan markah lama jika ada, tetapi sentiasa selaraskan senarai 17 murid terkini (termasuk MUHAMMAD RAYYAN NAUFAL & ejaan MUHAMAD KAMAL ASYRAF)
+      const oldByName = {};
+      parsed.students.forEach(s => { if (s && s.name) oldByName[s.name.trim().toUpperCase()] = s; });
+      if (parsed.students.length >= STUDENTS_DATA.length) {
+        STUDENTS_DATA = parsed.students;
+      } else {
+        STUDENTS_DATA = STUDENTS_DATA.map(defSt => {
+          const found = oldByName[defSt.name.trim().toUpperCase()] || (defSt.name.includes('MATEEN') ? parsed.students.find(s => s.name && s.name.includes('MATEEN')) : null);
+          return found ? { ...defSt, scores: found.scores || defSt.scores } : defSt;
+        });
+      }
+    }
     if (parsed.attendance) ATTENDANCE_DATA = parsed.attendance;
     if (parsed.reading) READING_DATA = parsed.reading;
     if (parsed.surat) {
