@@ -1371,6 +1371,61 @@
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35) !important;
   }
 
+
+  /* ==========================================================================
+     RUANG SEMAKAN & PENGESAHAN PENTADBIR (EKSLUSIF UNTUK MOD PENTADBIR)
+     ========================================================================== */
+  .admin-review-card {
+    border: 2px solid rgba(16, 185, 129, 0.35);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.06), rgba(37, 99, 235, 0.05));
+  }
+  .admin-sig-pad {
+    width: 100%;
+    height: 150px;
+    background: #ffffff;
+    border: 2px dashed #94a3b8;
+    border-radius: 12px;
+    cursor: crosshair;
+    touch-action: none;
+    display: block;
+  }
+  .admin-checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+    margin: 10px 0 14px;
+  }
+  .admin-chk-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid var(--slate-200);
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: var(--slate-800);
+    cursor: pointer;
+  }
+  .admin-chk-label input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--emerald-dark);
+    cursor: pointer;
+  }
+  /* Kunci Ruang Semakan Pentadbir apabila dalam Mod Guru & PPM */
+  body.role-editor .admin-only-control {
+    pointer-events: none !important;
+    opacity: 0.65;
+  }
+  body.role-editor #adminReviewActionBtns {
+    display: none !important;
+  }
+  body.role-pentadbir #adminReviewLockBadge {
+    background: rgba(16, 185, 129, 0.16);
+    color: #065f46;
+  }
 </style>
 
 <!-- Enjin Penjana Kod QR (Offline SVG Matrix + Sokongan Imbasan Telefon Pintar) -->
@@ -2133,6 +2188,64 @@ const MiniQR = (function() {
           <div class="insight-grid" id="autoInsightsMain"></div>
         </div>
       </div>
+    
+      <!-- 5. RUANG SEMAKAN & PENGESAHAN PENTADBIR (EKSKLUSIF MOD PENTADBIR) -->
+      <div class="glass-card admin-review-card" id="adminReviewCard">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div>
+            <div class="card-title" style="color:var(--emerald-dark); display:flex; align-items:center; gap:8px;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              Ruang Semakan &amp; Pengesahan Pentadbir
+            </div>
+            <div class="card-subtitle">Hanya <strong>Pentadbir (Mod Pentadbir: View)</strong> boleh menanda (<em>tick</em>), menulis ulasan, dan menurunkan tandatangan digital.</div>
+          </div>
+          <span class="badge badge-amber" id="adminReviewLockBadge">Mod Guru: Lihat Sahaja</span>
+        </div>
+
+        <div class="admin-checklist-grid" id="adminChecklistWrap">
+          <label class="admin-chk-label admin-only-control"><input type="checkbox" id="admChkSkpk" onchange="autoSaveAdminReviewDraft()"> Tapak SKPK 2.0 &amp; Evidens</label>
+          <label class="admin-chk-label admin-only-control"><input type="checkbox" id="admChkMurid" onchange="autoSaveAdminReviewDraft()"> Senarai Nama Murid (17)</label>
+          <label class="admin-chk-label admin-only-control"><input type="checkbox" id="admChkKehadiran" onchange="autoSaveAdminReviewDraft()"> Analisis Kehadiran (idMe)</label>
+          <label class="admin-chk-label admin-only-control"><input type="checkbox" id="admChkBacaan" onchange="autoSaveAdminReviewDraft()"> Rekod Bacaan &amp; QR Ibu Bapa</label>
+          <label class="admin-chk-label admin-only-control"><input type="checkbox" id="admChkOpr" onchange="autoSaveAdminReviewDraft()"> Tapak OPR &amp; Dokumentasi</label>
+        </div>
+
+        <div class="grid-2" style="gap:14px; align-items:start;">
+          <div>
+            <div class="filter-group" style="margin-bottom:9px;">
+              <label for="adminReviewerName">Nama &amp; Jawatan Pentadbir</label>
+              <input type="text" id="adminReviewerName" class="filter-input admin-only-control" placeholder="cth: NORAZMI BIN MOHAMED LAZIM (Guru Besar)" onchange="autoSaveAdminReviewDraft()">
+            </div>
+            <div class="filter-group" style="margin-bottom:9px;">
+              <label for="adminReviewDate">Tarikh Semakan</label>
+              <input type="date" id="adminReviewDate" class="filter-input admin-only-control" onchange="autoSaveAdminReviewDraft()">
+            </div>
+            <div class="filter-group">
+              <label for="adminReviewComment">Ulasan / Catatan Pentadbir</label>
+              <textarea id="adminReviewComment" class="filter-textarea admin-only-control" rows="3" placeholder="Tulis ulasan semakan atau arahan tindakan susulan di sini..." onchange="autoSaveAdminReviewDraft()"></textarea>
+            </div>
+          </div>
+
+          <div>
+            <label style="font-size:0.73rem; font-weight:700; color:var(--slate-700); display:block; margin-bottom:5px;">Tandatangan Digital Pentadbir (Lukis di bawah atau Muat Naik Imej)</label>
+            <canvas id="adminSigCanvas" class="admin-sig-pad admin-only-control" width="460" height="150"></canvas>
+            <div id="adminSigPreviewWrap" style="display:none; margin-top:6px; padding:8px; background:#fff; border:1px solid var(--slate-200); border-radius:10px; text-align:center;">
+              <img id="adminSigSavedImg" alt="Tandatangan Pentadbir" style="max-height:70px; max-width:100%;">
+              <div style="font-size:0.7rem; color:var(--emerald-dark); font-weight:700; margin-top:2px;">✓ Tandatangan Digital Tersimpan</div>
+            </div>
+            <div id="adminReviewActionBtns" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="btn btn-emerald" onclick="saveAdminReview()">Sahkan &amp; Simpan Semakan</button>
+              <button type="button" class="btn btn-glass" onclick="clearAdminSignaturePad()">Padam Tandatangan</button>
+              <label class="btn btn-glass" style="cursor:pointer;">
+                Upload Imej Tandatangan
+                <input type="file" accept="image/*" style="display:none;" onchange="uploadAdminSignatureImage(event)">
+              </label>
+            </div>
+            <div id="adminReviewStatusMsg" style="font-size:0.75rem; font-weight:700; color:var(--emerald-dark); margin-top:6px;"></div>
+          </div>
+        </div>
+      </div>
+
     </div>
 
     <!-- VIEW 2: PRESTASI KESELURUHAN -->
@@ -10514,5 +10627,165 @@ if (document.readyState === 'loading') {
   initDashboardApp();
 }
 </script>
+
+<script>
+// ============================================================================
+// MODUL RUANG SEMAKAN & PENGESAHAN PENTADBIR (SIMPANAN LOCALSTORAGE)
+// ============================================================================
+const ADMIN_REVIEW_KEY = 'PRASEKOLAH_ADMIN_REVIEW_V1';
+let adminSigDataUrl = null;
+let _admDrawing = false;
+
+function initAdminSignaturePad() {
+  const canvas = document.getElementById('adminSigCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.lineWidth = 2.4;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = '#0f172a';
+
+  const getPos = (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: (clientX - rect.left) * (canvas.width / rect.width),
+      y: (clientY - rect.top) * (canvas.height / rect.height)
+    };
+  };
+
+  const startDraw = (e) => {
+    if (!document.body.classList.contains('role-pentadbir')) return;
+    _admDrawing = true;
+    const p = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+  };
+  const moveDraw = (e) => {
+    if (!_admDrawing || !document.body.classList.contains('role-pentadbir')) return;
+    e.preventDefault();
+    const p = getPos(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  };
+  const endDraw = () => {
+    if (!_admDrawing) return;
+    _admDrawing = false;
+    adminSigDataUrl = canvas.toDataURL('image/png');
+  };
+
+  canvas.addEventListener('mousedown', startDraw);
+  canvas.addEventListener('mousemove', moveDraw);
+  window.addEventListener('mouseup', endDraw);
+  canvas.addEventListener('touchstart', startDraw, { passive: false });
+  canvas.addEventListener('touchmove', moveDraw, { passive: false });
+  window.addEventListener('touchend', endDraw);
+}
+
+function clearAdminSignaturePad() {
+  const canvas = document.getElementById('adminSigCanvas');
+  if (canvas) canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+  adminSigDataUrl = null;
+  const wrap = document.getElementById('adminSigPreviewWrap');
+  if (wrap) wrap.style.display = 'none';
+}
+
+function uploadAdminSignatureImage(evt) {
+  const file = evt.target.files && evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    adminSigDataUrl = e.target.result;
+    const img = document.getElementById('adminSigSavedImg');
+    const wrap = document.getElementById('adminSigPreviewWrap');
+    if (img && wrap) { img.src = adminSigDataUrl; wrap.style.display = 'block'; }
+  };
+  reader.readAsDataURL(file);
+}
+
+function updateAdminReviewRoleBadge() {
+  const badge = document.getElementById('adminReviewLockBadge');
+  if (!badge) return;
+  if (document.body.classList.contains('role-pentadbir')) {
+    badge.textContent = 'Mod Pentadbir: Boleh Tick & Tandatangan';
+    badge.className = 'badge badge-emerald';
+  } else {
+    badge.textContent = 'Mod Guru: Lihat Sahaja';
+    badge.className = 'badge badge-amber';
+  }
+}
+
+function collectAdminReviewData() {
+  return {
+    skpk: !!document.getElementById('admChkSkpk')?.checked,
+    murid: !!document.getElementById('admChkMurid')?.checked,
+    kehadiran: !!document.getElementById('admChkKehadiran')?.checked,
+    bacaan: !!document.getElementById('admChkBacaan')?.checked,
+    opr: !!document.getElementById('admChkOpr')?.checked,
+    name: document.getElementById('adminReviewerName')?.value || '',
+    date: document.getElementById('adminReviewDate')?.value || '',
+    comment: document.getElementById('adminReviewComment')?.value || '',
+    sig: adminSigDataUrl || null,
+    updatedAt: new Date().toLocaleString('ms-MY')
+  };
+}
+
+function autoSaveAdminReviewDraft() {
+  if (!document.body.classList.contains('role-pentadbir')) return;
+  localStorage.setItem(ADMIN_REVIEW_KEY, JSON.stringify(collectAdminReviewData()));
+}
+
+function saveAdminReview() {
+  if (!document.body.classList.contains('role-pentadbir')) {
+    alert('Hanya Pentadbir (Mod Pentadbir: View) boleh mengesahkan semakan ini.');
+    return;
+  }
+  const data = collectAdminReviewData();
+  localStorage.setItem(ADMIN_REVIEW_KEY, JSON.stringify(data));
+  if (data.sig) {
+    const img = document.getElementById('adminSigSavedImg');
+    const wrap = document.getElementById('adminSigPreviewWrap');
+    if (img && wrap) { img.src = data.sig; wrap.style.display = 'block'; }
+  }
+  const msg = document.getElementById('adminReviewStatusMsg');
+  if (msg) msg.textContent = `✓ Semakan pentadbir telah disahkan & disimpan pada ${data.updatedAt}`;
+  if (typeof saveAllSkpkToLocal === 'function') saveAllSkpkToLocal(true);
+}
+
+function loadAdminReviewData() {
+  try {
+    const raw = localStorage.getItem(ADMIN_REVIEW_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (document.getElementById('admChkSkpk')) document.getElementById('admChkSkpk').checked = !!d.skpk;
+    if (document.getElementById('admChkMurid')) document.getElementById('admChkMurid').checked = !!d.murid;
+    if (document.getElementById('admChkKehadiran')) document.getElementById('admChkKehadiran').checked = !!d.kehadiran;
+    if (document.getElementById('admChkBacaan')) document.getElementById('admChkBacaan').checked = !!d.bacaan;
+    if (document.getElementById('admChkOpr')) document.getElementById('admChkOpr').checked = !!d.opr;
+    if (document.getElementById('adminReviewerName')) document.getElementById('adminReviewerName').value = d.name || '';
+    if (document.getElementById('adminReviewDate')) document.getElementById('adminReviewDate').value = d.date || '';
+    if (document.getElementById('adminReviewComment')) document.getElementById('adminReviewComment').value = d.comment || '';
+    if (d.sig) {
+      adminSigDataUrl = d.sig;
+      const img = document.getElementById('adminSigSavedImg');
+      const wrap = document.getElementById('adminSigPreviewWrap');
+      if (img && wrap) { img.src = d.sig; wrap.style.display = 'block'; }
+    }
+    if (d.updatedAt) {
+      const msg = document.getElementById('adminReviewStatusMsg');
+      if (msg) msg.textContent = `Semakan terakhir disimpan pada ${d.updatedAt}`;
+    }
+  } catch (e) {}
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initAdminSignaturePad();
+  loadAdminReviewData();
+  updateAdminReviewRoleBadge();
+  const obs = new MutationObserver(updateAdminReviewRoleBadge);
+  obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+});
+</script>
+
 </body>
 </html>
