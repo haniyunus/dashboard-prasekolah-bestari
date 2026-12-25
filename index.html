@@ -1998,14 +1998,48 @@ const MiniQR = (function() {
       </div>
     </section>
 
-    <!-- VIEW 1: DASHBOARD UTAMA -->
+    <!-- VIEW 1: DASHBOARD UTAMA (DISELARASKAN MENGIKUT DOKUMEN KURIKULUM PRASEKOLAH KP2026) -->
     <div class="section-view active" id="view-utama">
+      <!-- 1. Ringkasan Eksekutif & Akses Pantas Modul Utama (SKPK, Senarai Nama, Kehadiran, Rekod Bacaan, OPR) -->
+      <div class="glass-card" style="background:linear-gradient(135deg, rgba(16,185,129,0.08), rgba(37,99,235,0.08), rgba(124,58,237,0.08)); border:1.5px solid rgba(59,130,246,0.22);">
+        <div class="card-header" style="margin-bottom:12px;">
+          <div>
+            <div class="card-title">Pusat Kawalan Utama — Kurikulum Prasekolah 2026 (KP2026) &amp; SKPK 2.0</div>
+            <div class="card-subtitle">Berpaksikan Kerangka KP2027 (<em>Insan Sejahtera</em>: Adab, Pengetahuan &amp; Kemahiran) • Akses pantas ke 5 modul teras</div>
+          </div>
+          <span class="badge badge-emerald">ISBN: 978-967-420-784-7</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:10px;">
+          <button type="button" class="btn btn-violet" style="justify-content:center; padding:11px 12px; font-size:0.82rem;" onclick="switchView('skpk', document.querySelector('.nav-btn[data-view=\'skpk\']'))">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Tapak SKPK 2.0
+          </button>
+          <button type="button" class="btn btn-primary" style="justify-content:center; padding:11px 12px; font-size:0.82rem;" onclick="switchView('ranking', document.querySelector('.nav-btn[data-view=\'ranking\']'))">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Senarai Nama Murid (16)
+          </button>
+          <button type="button" class="btn btn-emerald" style="justify-content:center; padding:11px 12px; font-size:0.82rem;" onclick="switchView('kehadiran', document.querySelector('.nav-btn[data-view=\'kehadiran\']'))">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><path d="m9 16 2 2 4-4"/></svg>
+            Kehadiran (idMe)
+          </button>
+          <button type="button" class="btn btn-glass" style="justify-content:center; padding:11px 12px; font-size:0.82rem; border-color:var(--blue); color:var(--blue);" onclick="switchView('bacaan', document.querySelector('.nav-btn[data-view=\'bacaan\']'))">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Rekod Bacaan &amp; QR
+          </button>
+          <button type="button" class="btn btn-glass" style="justify-content:center; padding:11px 12px; font-size:0.82rem; border-color:var(--cyan); color:#0e7490;" onclick="switchView('opr', document.querySelector('.nav-btn[data-view=\'opr\']'))">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            Tapak OPR &amp; OCR
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. 6 Bidang Pembelajaran KP2026 & Peruntukan Waktu 1,200 Minit Seminggu -->
       <div class="grid-3-2">
         <div class="glass-card">
           <div class="card-header">
             <div>
-              <div class="card-title">Purata Penguasaan Mengikut 6 Bidang Pembelajaran (KP2026)</div>
-              <div class="card-subtitle">Prasekolah Bestari • Perbandingan skor purata berasaskan pentaksiran berterusan bilik darjah</div>
+              <div class="card-title">Purata Penguasaan 6 Bidang Pembelajaran (KP2026)</div>
+              <div class="card-subtitle">Sosioemosi • Fizikal &amp; Kesejahteraan Diri • Kerohanian, Nilai &amp; Kewarganegaraan • Bahasa &amp; Literasi • Kognitif • Kreativiti &amp; Estetika</div>
             </div>
             <span class="badge badge-blue" id="badgeExamPhase">IPPK Akhir Penggal 2</span>
           </div>
@@ -2015,14 +2049,67 @@ const MiniQR = (function() {
         <div class="glass-card">
           <div class="card-header">
             <div>
-              <div class="card-title">Taburan Gred &amp; Tahap Penguasaan (TP1–TP3)</div>
-              <div class="card-subtitle">Pecahan 16 murid Prasekolah Bestari mengikut skala penggredan</div>
+              <div class="card-title">Tahap Penguasaan Umum Prasekolah (TP1–TP3)</div>
+              <div class="card-subtitle">Merujuk Jadual 8 Dokumen Kurikulum Prasekolah 2026</div>
             </div>
           </div>
           <div class="chart-box" id="chartDoughnutMain"></div>
+          <div style="margin-top:10px; font-size:0.74rem; line-height:1.45; color:var(--slate-700); background:#f8fafc; border:1px solid var(--slate-200); border-radius:10px; padding:8px 10px;">
+            <div><strong style="color:var(--emerald-dark);">TP3:</strong> Boleh membuat sesuatu perkara dengan beradab berasaskan pengetahuan dan kemahiran.</div>
+            <div><strong style="color:var(--blue);">TP2:</strong> Boleh menerangkan sesuatu perkara dengan beradab berasaskan pengetahuan dan kemahiran.</div>
+            <div><strong style="color:#b45309;">TP1:</strong> Boleh menyatakan sesuatu perkara dengan beradab berasaskan pengetahuan dan kemahiran.</div>
+          </div>
         </div>
       </div>
 
+      <!-- 3. 7 Kompetensi Utama KP2026 & Agihan Waktu Minimum 1,200 Minit Seminggu -->
+      <div class="grid-2">
+        <div class="glass-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">7 Kompetensi Utama (Kerangka KP2027)</div>
+              <div class="card-subtitle">Asas pembentukan <em>Insan Sejahtera</em> melalui Kandungan, Pedagogi &amp; Pentaksiran</div>
+            </div>
+            <span class="badge badge-violet">KP2026</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:8px; font-size:0.77rem;">
+            <div style="padding:8px 10px; border-radius:10px; background:rgba(16,185,129,0.09); border-left:4px solid var(--emerald);"><strong>1. Perkembangan Diri</strong><br><span style="color:var(--slate-600);">Kerohanian, Fizikal, Kendiri &amp; Sosial</span></div>
+            <div style="padding:8px 10px; border-radius:10px; background:rgba(59,130,246,0.09); border-left:4px solid var(--blue);"><strong>2. Komunikasi</strong><br><span style="color:var(--slate-600);">Intrapersonal, Interpersonal &amp; Global</span></div>
+            <div style="padding:8px 10px; border-radius:10px; background:rgba(124,58,237,0.09); border-left:4px solid var(--violet);"><strong>3. Tanggungjawab</strong><br><span style="color:var(--slate-600);">Kewarganegaraan, Alam Sekitar &amp; Inklusif</span></div>
+            <div style="padding:8px 10px; border-radius:10px; background:rgba(6,182,212,0.09); border-left:4px solid var(--cyan);"><strong>4. Fasih Digital</strong><br><span style="color:var(--slate-600);">Data, Teknologi &amp; Keselamatan Siber</span></div>
+            <div style="padding:8px 10px; border-radius:10px; background:rgba(245,158,11,0.1); border-left:4px solid var(--amber);"><strong>5. Literasi Pelbagai</strong><br><span style="color:var(--slate-600);">Multimodal, Visual, Media &amp; Kritis</span></div>
+            <div style="padding:8px 10px; border-radius:10px; background:rgba(225,29,72,0.08); border-left:4px solid var(--rose);"><strong>6. Kemahiran Berfikir</strong><br><span style="color:var(--slate-600);">Kritis, Kreatif &amp; Inovatif</span></div>
+            <div style="padding:8px 10px; border-radius:10px; background:rgba(20,184,166,0.09); border-left:4px solid var(--turquoise); grid-column:span 2;"><strong>7. Pembelajaran Sepanjang Hayat</strong> — Belajar Cara Belajar &amp; Budaya Membaca</div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Peruntukan Waktu Seminggu (1,200 Minit / 240 Minit Sehari)</div>
+              <div class="card-subtitle">Berdasarkan Jadual 10 Dokumen Kurikulum Prasekolah 2026</div>
+            </div>
+            <span class="badge badge-cyan">1,200 Minit</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Komponen PdP</th><th style="text-align:right;">Minit / Minggu</th><th style="text-align:right;">Peratus</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Aktiviti Fizikal</strong> (30 minit harian luar kelas)</td><td style="text-align:right; font-weight:700;">150 min</td><td style="text-align:right;">12.5%</td></tr>
+                <tr><td><strong>Pendidikan Islam / Pendidikan Moral</strong></td><td style="text-align:right; font-weight:700;">120 min</td><td style="text-align:right;">10.0%</td></tr>
+                <tr><td><strong>Perbualan Awal</strong> (20 minit sehari)</td><td style="text-align:right; font-weight:700;">100 min</td><td style="text-align:right;">8.3%</td></tr>
+                <tr><td><strong>Rehat</strong> (40 minit sehari — rutin &amp; adab makan)</td><td style="text-align:right; font-weight:700;">200 min</td><td style="text-align:right;">16.7%</td></tr>
+                <tr><td><strong>Aktiviti Penutup</strong> (10 minit sehari)</td><td style="text-align:right; font-weight:700;">50 min</td><td style="text-align:right;">4.2%</td></tr>
+                <tr><td><strong>Aktiviti Pembelajaran</strong> (Maks. 40% / 220m Kemahiran Asas)</td><td style="text-align:right; font-weight:700;">550 min</td><td style="text-align:right;">45.8%</td></tr>
+                <tr><td><strong>Baca Bersama</strong></td><td style="text-align:right; font-weight:700;">30 min</td><td style="text-align:right;">2.5%</td></tr>
+                <tr style="background:#f1f5f9;"><th>JUMLAH KESELURUHAN</th><th style="text-align:right; color:var(--blue);">1,200 min</th><th style="text-align:right;">100%</th></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Tren Perkembangan Merentas Fasa & Rumusan Eksekutif Automatik -->
       <div class="grid-2">
         <div class="glass-card">
           <div class="card-header">
@@ -6291,56 +6378,56 @@ function renderSkpkTabContent() {
   if (activeSkpkTab === 'dk4') {
     const escAttr = (val) => String(val ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
     box.innerHTML = renderSkpkDimensionChecklist('dk4') + `
-      <div style="background:#fff; border:1px solid var(--slate-200); border-radius:16px; padding:18px; margin-top:16px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-          <h4 style="font-size:0.92rem; font-weight:800;">Matriks Pelibatan Ibu Bapa (Bulan 1–12) <span class="badge badge-blue" style="margin-left:4px;">${SKPK_DATA.dk4.parentMatrix.length} Aktiviti</span></h4>
-          <button type="button" class="btn btn-glass edit-only" style="padding:4px 10px; font-size:0.74rem;" onclick="SKPK_DATA.dk4.parentMatrix.push({aktiviti:'Aktiviti Pelibatan Baharu', m:[0,0,0,0,0,0,0,0,0,0,0,0]}); saveAllSkpkToLocal(true); renderSkpkTabContent();">+ Tambah Aktiviti</button>
+      <div style="background:#fff; border:1.5px solid rgba(37,99,235,0.28); border-radius:16px; padding:18px; margin-top:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h4 style="font-size:0.94rem; font-weight:800; color:var(--blue);">Matriks Pelibatan Ibu Bapa (Bulan 1–12) <span class="badge badge-blue" style="margin-left:4px;">${SKPK_DATA.dk4.parentMatrix.length} Aktiviti</span></h4>
+          <button type="button" class="btn btn-primary no-print" style="padding:5px 12px; font-size:0.76rem;" onclick="if(document.body.classList.contains('role-pentadbir')){alert('Sila tukar ke Mod Guru & PPM: Edit di bahagian atas untuk menambah/memadam rekod.');return;} SKPK_DATA.dk4.parentMatrix.push({aktiviti:'Aktiviti Pelibatan Baharu', m:[0,0,0,0,0,0,0,0,0,0,0,0]}); saveAllSkpkToLocal(true); renderSkpkTabContent();">+ Tambah Aktiviti</button>
         </div>
-        <div class="table-wrap" style="margin-bottom:16px;">
+        <div class="table-wrap" style="margin-bottom:18px;">
           <table>
-            <thead><tr><th style="width:36px;">Bil</th><th>Aktiviti Pelibatan Ibu Bapa</th>${[1,2,3,4,5,6,7,8,9,10,11,12].map(m => `<th style="text-align:center;">B${m}</th>`).join('')}<th class="no-print edit-only" style="width:44px; text-align:center;">Padam</th></tr></thead>
+            <thead><tr><th style="width:36px;">Bil</th><th>Aktiviti Pelibatan Ibu Bapa</th>${[1,2,3,4,5,6,7,8,9,10,11,12].map(m => `<th style="text-align:center;">B${m}</th>`).join('')}<th class="no-print" style="width:52px; text-align:center;">Padam</th></tr></thead>
             <tbody>
               ${SKPK_DATA.dk4.parentMatrix.map((row, rIdx) => `<tr>
                 <td style="text-align:center; font-weight:700;">${rIdx+1}</td>
                 <td><input class="filter-input" style="padding:4px 7px; min-width:190px;" value="${escAttr(row.aktiviti)}" onchange="SKPK_DATA.dk4.parentMatrix[${rIdx}].aktiviti=this.value; saveAllSkpkToLocal(true);"></td>
                 ${row.m.map((chk, mIdx) => `<td style="text-align:center;"><input type="checkbox" class="m-chk" ${chk ? 'checked' : ''} onchange="SKPK_DATA.dk4.parentMatrix[${rIdx}].m[${mIdx}]=this.checked?1:0; saveAllSkpkToLocal(true);"></td>`).join('')}
-                <td class="no-print edit-only" style="text-align:center;"><button type="button" class="btn btn-rose" style="padding:2px 7px; font-size:0.72rem;" title="Padam Aktiviti" onclick="if(confirm('Padam aktiviti pelibatan ini?')){SKPK_DATA.dk4.parentMatrix.splice(${rIdx},1); saveAllSkpkToLocal(true); renderSkpkTabContent();}">×</button></td>
+                <td class="no-print" style="text-align:center;"><button type="button" class="btn btn-rose" style="padding:3px 8px; font-size:0.75rem; font-weight:800;" title="Padam Aktiviti" onclick="if(document.body.classList.contains('role-pentadbir')){alert('Sila tukar ke Mod Guru & PPM: Edit di bahagian atas.');return;} if(confirm('Padam aktiviti pelibatan ini?')){SKPK_DATA.dk4.parentMatrix.splice(${rIdx},1); saveAllSkpkToLocal(true); renderSkpkTabContent();}">×</button></td>
               </tr>`).join('')}
             </tbody>
           </table>
         </div>
         <div class="grid-2">
           <div style="background:#f8fafc; border:1px solid var(--slate-200); border-radius:14px; padding:14px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
-              <h5 style="font-size:0.85rem; font-weight:800;">Rekod Perjumpaan Formal / Mesyuarat <span class="badge badge-blue" style="margin-left:4px;">${SKPK_DATA.dk4.formalMeetings.length} Rekod</span></h5>
-              <button type="button" class="btn btn-glass edit-only" style="padding:3px 8px; font-size:0.72rem;" onclick="SKPK_DATA.dk4.formalMeetings.push({name:'Perjumpaan / Mesyuarat Baharu', memo:'Ada', hadir:'16/16', minit:'Ada'}); saveAllSkpkToLocal(true); renderSkpkTabContent();">+ Tambah</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+              <h5 style="font-size:0.86rem; font-weight:800; color:var(--slate-900);">Rekod Perjumpaan Formal / Mesyuarat <span class="badge badge-blue" style="margin-left:4px;">${SKPK_DATA.dk4.formalMeetings.length} Rekod</span></h5>
+              <button type="button" class="btn btn-emerald no-print" style="padding:4px 10px; font-size:0.74rem;" onclick="if(document.body.classList.contains('role-pentadbir')){alert('Sila tukar ke Mod Guru & PPM: Edit di bahagian atas.');return;} SKPK_DATA.dk4.formalMeetings.push({name:'Perjumpaan / Mesyuarat Baharu', memo:'Ada', hadir:'16/16', minit:'Ada'}); saveAllSkpkToLocal(true); renderSkpkTabContent();">+ Tambah</button>
             </div>
-            <div class="table-wrap"><table><thead><tr><th style="width:34px;">Bil</th><th>Nama Perjumpaan Formal</th><th style="width:74px;">Memo</th><th style="width:78px;">Kehadiran</th><th style="width:74px;">Minit</th><th class="no-print edit-only" style="width:42px; text-align:center;">Padam</th></tr></thead><tbody>
+            <div class="table-wrap"><table><thead><tr><th style="width:34px;">Bil</th><th>Nama Perjumpaan Formal</th><th style="width:74px;">Memo</th><th style="width:78px;">Kehadiran</th><th style="width:74px;">Minit</th><th class="no-print" style="width:48px; text-align:center;">Padam</th></tr></thead><tbody>
               ${SKPK_DATA.dk4.formalMeetings.length ? SKPK_DATA.dk4.formalMeetings.map((fm, i) => `<tr>
                 <td style="text-align:center; font-weight:700;">${i+1}</td>
                 <td><input class="filter-input" style="padding:3px 6px; min-width:130px;" value="${escAttr(fm.name)}" onchange="SKPK_DATA.dk4.formalMeetings[${i}].name=this.value; saveAllSkpkToLocal(true);"></td>
                 <td><input class="filter-input" style="width:68px; padding:3px 5px;" value="${escAttr(fm.memo)}" onchange="SKPK_DATA.dk4.formalMeetings[${i}].memo=this.value; saveAllSkpkToLocal(true);"></td>
                 <td><input class="filter-input" style="width:72px; padding:3px 5px;" value="${escAttr(fm.hadir)}" onchange="SKPK_DATA.dk4.formalMeetings[${i}].hadir=this.value; saveAllSkpkToLocal(true);"></td>
                 <td><input class="filter-input" style="width:68px; padding:3px 5px;" value="${escAttr(fm.minit)}" onchange="SKPK_DATA.dk4.formalMeetings[${i}].minit=this.value; saveAllSkpkToLocal(true);"></td>
-                <td class="no-print edit-only" style="text-align:center;"><button type="button" class="btn btn-rose" style="padding:2px 7px; font-size:0.72rem;" title="Padam Rekod" onclick="if(confirm('Padam rekod perjumpaan ini?')){SKPK_DATA.dk4.formalMeetings.splice(${i},1); saveAllSkpkToLocal(true); renderSkpkTabContent();}">×</button></td>
-              </tr>`).join('') : `<tr><td colspan="6" style="text-align:center; color:var(--slate-500); font-size:0.76rem; padding:12px;">Tiada rekod. Klik <strong>+ Tambah</strong> untuk menambah perjumpaan formal.</td></tr>`}
+                <td class="no-print" style="text-align:center;"><button type="button" class="btn btn-rose" style="padding:3px 8px; font-size:0.75rem; font-weight:800;" title="Padam Rekod" onclick="if(document.body.classList.contains('role-pentadbir')){alert('Sila tukar ke Mod Guru & PPM: Edit di bahagian atas.');return;} if(confirm('Padam rekod perjumpaan ini?')){SKPK_DATA.dk4.formalMeetings.splice(${i},1); saveAllSkpkToLocal(true); renderSkpkTabContent();}">×</button></td>
+              </tr>`).join('') : `<tr><td colspan="6" style="text-align:center; color:var(--slate-500); font-size:0.76rem; padding:12px;">Tiada rekod. Klik <strong>+ Tambah</strong> di atas untuk menambah perjumpaan formal.</td></tr>`}
             </tbody></table></div>
           </div>
 
           <div style="background:#f8fafc; border:1px solid var(--slate-200); border-radius:14px; padding:14px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
-              <h5 style="font-size:0.85rem; font-weight:800;">Saluran Maklum Balas Ibu Bapa <span class="badge badge-emerald" style="margin-left:4px;">${SKPK_DATA.dk4.feedbackChannels.length} Saluran</span></h5>
-              <button type="button" class="btn btn-glass edit-only" style="padding:3px 8px; font-size:0.72rem;" onclick="SKPK_DATA.dk4.feedbackChannels.push({channel:'Saluran Baharu (cth: WhatsApp / Google Form)', sedia:'Ada', rekod:'Direkod', tindakan:'Diambil tindakan'}); saveAllSkpkToLocal(true); renderSkpkTabContent();">+ Tambah</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+              <h5 style="font-size:0.86rem; font-weight:800; color:var(--slate-900);">Saluran Maklum Balas Ibu Bapa <span class="badge badge-emerald" style="margin-left:4px;">${SKPK_DATA.dk4.feedbackChannels.length} Saluran</span></h5>
+              <button type="button" class="btn btn-violet no-print" style="padding:4px 10px; font-size:0.74rem;" onclick="if(document.body.classList.contains('role-pentadbir')){alert('Sila tukar ke Mod Guru & PPM: Edit di bahagian atas.');return;} SKPK_DATA.dk4.feedbackChannels.push({channel:'Saluran Baharu (cth: WhatsApp / Google Form)', sedia:'Ada', rekod:'Direkod', tindakan:'Diambil tindakan'}); saveAllSkpkToLocal(true); renderSkpkTabContent();">+ Tambah</button>
             </div>
-            <div class="table-wrap"><table><thead><tr><th style="width:34px;">Bil</th><th>Jenis Saluran Maklum Balas</th><th style="width:72px;">Sedia</th><th style="width:82px;">Rekod</th><th>Tindakan Susulan</th><th class="no-print edit-only" style="width:42px; text-align:center;">Padam</th></tr></thead><tbody>
+            <div class="table-wrap"><table><thead><tr><th style="width:34px;">Bil</th><th>Jenis Saluran Maklum Balas</th><th style="width:72px;">Sedia</th><th style="width:82px;">Rekod</th><th>Tindakan Susulan</th><th class="no-print" style="width:48px; text-align:center;">Padam</th></tr></thead><tbody>
               ${SKPK_DATA.dk4.feedbackChannels.length ? SKPK_DATA.dk4.feedbackChannels.map((fc, i) => `<tr>
                 <td style="text-align:center; font-weight:700;">${i+1}</td>
                 <td><input class="filter-input" style="padding:3px 6px; min-width:120px;" value="${escAttr(fc.channel)}" onchange="SKPK_DATA.dk4.feedbackChannels[${i}].channel=this.value; saveAllSkpkToLocal(true);"></td>
                 <td><input class="filter-input" style="width:66px; padding:3px 5px;" value="${escAttr(fc.sedia)}" onchange="SKPK_DATA.dk4.feedbackChannels[${i}].sedia=this.value; saveAllSkpkToLocal(true);"></td>
                 <td><input class="filter-input" style="width:76px; padding:3px 5px;" value="${escAttr(fc.rekod)}" onchange="SKPK_DATA.dk4.feedbackChannels[${i}].rekod=this.value; saveAllSkpkToLocal(true);"></td>
                 <td><input class="filter-input" style="padding:3px 6px; min-width:120px;" value="${escAttr(fc.tindakan)}" onchange="SKPK_DATA.dk4.feedbackChannels[${i}].tindakan=this.value; saveAllSkpkToLocal(true);"></td>
-                <td class="no-print edit-only" style="text-align:center;"><button type="button" class="btn btn-rose" style="padding:2px 7px; font-size:0.72rem;" title="Padam Saluran" onclick="if(confirm('Padam saluran maklum balas ini?')){SKPK_DATA.dk4.feedbackChannels.splice(${i},1); saveAllSkpkToLocal(true); renderSkpkTabContent();}">×</button></td>
-              </tr>`).join('') : `<tr><td colspan="6" style="text-align:center; color:var(--slate-500); font-size:0.76rem; padding:12px;">Tiada rekod. Klik <strong>+ Tambah</strong> untuk menambah saluran maklum balas.</td></tr>`}
+                <td class="no-print" style="text-align:center;"><button type="button" class="btn btn-rose" style="padding:3px 8px; font-size:0.75rem; font-weight:800;" title="Padam Saluran" onclick="if(document.body.classList.contains('role-pentadbir')){alert('Sila tukar ke Mod Guru & PPM: Edit di bahagian atas.');return;} if(confirm('Padam saluran maklum balas ini?')){SKPK_DATA.dk4.feedbackChannels.splice(${i},1); saveAllSkpkToLocal(true); renderSkpkTabContent();}">×</button></td>
+              </tr>`).join('') : `<tr><td colspan="6" style="text-align:center; color:var(--slate-500); font-size:0.76rem; padding:12px;">Tiada rekod. Klik <strong>+ Tambah</strong> di atas untuk menambah saluran maklum balas.</td></tr>`}
             </tbody></table></div>
           </div>
         </div>
