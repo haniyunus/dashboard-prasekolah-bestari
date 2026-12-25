@@ -2233,7 +2233,7 @@ const MiniQR = (function() {
         <div class="card-header">
           <div>
             <div class="card-title">Ringkasan Prestasi Prasekolah Bestari</div>
-            <div class="card-subtitle">Perbandingan GPS kelas, peratus menguasai dan status kapasiti semasa (16/25 murid)</div>
+            <div class="card-subtitle">Perbandingan GPS kelas, peratus menguasai dan status kapasiti semasa (17/25 murid)</div>
           </div>
         </div>
         <div class="table-wrap" id="tableClassSummary"></div>
@@ -2733,7 +2733,7 @@ MOHAMAD AISY RAYYAN BIN MOHAMAD AZRUL FIRDAUS   19/20   95%"></textarea>
             </div>
             <div class="filter-group">
               <label for="oprTarget">Kumpulan Sasaran &amp; Kehadiran (Wajib)</label>
-              <input type="text" id="oprTarget" class="filter-input" value="16 Orang Murid Prasekolah Bestari &amp; Ibu Bapa/Penjaga (100%)" oninput="syncOprPreview()">
+              <input type="text" id="oprTarget" class="filter-input" value="17 Orang Murid Prasekolah Bestari &amp; Ibu Bapa/Penjaga (100%)" oninput="syncOprPreview()">
             </div>
             <div class="filter-group">
               <label for="oprAnjuran">Anjuran / Penyelaras (Wajib)</label>
@@ -2770,11 +2770,11 @@ MOHAMAD AISY RAYYAN BIN MOHAMAD AZRUL FIRDAUS   19/20   95%"></textarea>
             </div>
             <div class="filter-group" style="grid-column: span 2;">
               <label for="oprSummary">2. Ringkasan Pelaksanaan Aktiviti (Wajib)</label>
-              <textarea id="oprSummary" class="filter-textarea" rows="2" oninput="syncOprPreview()">Program kelas dimulakan dengan sesi suai kenal, penerokaan sudut pusat pembelajaran (Literasi, Kognitif & Manipulatif), aktiviti berkumpulan serta sesi ramah mesra bersama ibu bapa dan penjaga dengan penglibatan aktif 16 orang murid.</textarea>
+              <textarea id="oprSummary" class="filter-textarea" rows="2" oninput="syncOprPreview()">Program kelas dimulakan dengan sesi suai kenal, penerokaan sudut pusat pembelajaran (Literasi, Kognitif & Manipulatif), aktiviti berkumpulan serta sesi ramah mesra bersama ibu bapa dan penjaga dengan penglibatan aktif 17 orang murid.</textarea>
             </div>
             <div class="filter-group" style="grid-column: span 2;">
               <label for="oprStrength">3. Kekuatan Program (Wajib)</label>
-              <textarea id="oprStrength" class="filter-textarea" rows="2" oninput="syncOprPreview()">• Kehadiran dan komitmen murid serta ibu bapa mencapai 100% (16/16 murid) dengan kerjasama padu Guru Prasekolah dan PPM.
+              <textarea id="oprStrength" class="filter-textarea" rows="2" oninput="syncOprPreview()">• Kehadiran dan komitmen murid serta ibu bapa mencapai 100% (17/17 murid) dengan kerjasama padu Guru Prasekolah dan PPM.
 • Susun atur ruang kelas dan bahan bantu mengajar yang menarik berjaya merangsang keyakinan dan minat murid.</textarea>
             </div>
             <div class="filter-group">
@@ -3408,7 +3408,7 @@ MOHAMAD AISY RAYYAN BIN MOHAMAD AZRUL FIRDAUS   19/20   95%"></textarea>
             </div>
             <div class="filter-group">
               <label for="kkSasaranInput">Kumpulan Sasaran</label>
-              <input type="text" id="kkSasaranInput" class="filter-input" value="16 Orang Murid Prasekolah Bestari (Umur 4+ & 5+), Guru Prasekolah & PPM" oninput="syncKertasKerjaPreview()">
+              <input type="text" id="kkSasaranInput" class="filter-input" value="17 Orang Murid Prasekolah Bestari (Umur 4+ & 5+), Guru Prasekolah & PPM" oninput="syncKertasKerjaPreview()">
             </div>
             <div class="filter-group">
               <label for="kkSumberKewanganInput">Sumber Peruntukan Kewangan</label>
@@ -3442,7 +3442,7 @@ AJK Pelaksana & Penyediaan : Azhani Binti Mohd Yunus (Pembantu Pengurusan Murid 
               <label for="kkBajetInput">5.0 Anggaran Perbelanjaan (Format: Perkara | Kuantiti | Jumlah RM)</label>
               <textarea id="kkBajetInput" class="filter-textarea" rows="3" oninput="syncKertasKerjaPreview()">Roti bijirin penuh, telur, salad & keju | 4 set | 65.00
 Buah-buahan segar (tembikai, epal, anggur) & yogurt | 1 set | 55.00
-Peralatan pakai buang mesra alam & apron murid | 16 unit | 40.00</textarea>
+Peralatan pakai buang mesra alam & apron murid | 17 unit | 40.00</textarea>
             </div>
             <div class="filter-group" style="grid-column: span 2;">
               <label for="kkPenutupInput">6.0 Penutup</label>
@@ -3808,7 +3808,7 @@ function doPost(e) {
 
 <script>
 // ============================================================================
-// 1. KONFIGURASI KURIKULUM PRASEKOLAH 2026 & DATA 16 MURID PRASEKOLAH BESTARI
+// 1. KONFIGURASI KURIKULUM PRASEKOLAH 2026 & DATA 17 MURID PRASEKOLAH BESTARI
 // ============================================================================
 const SUBJECTS = [
   { code: 'BL', name: 'Bahasa & Literasi', short: 'Bahasa & Literasi', minWeek: 'BM & BI Seimbang + 30m Baca Bersama', desc: 'Kemahiran mendengar, bertutur, prabaca, bacaan suku kata (KV/KVK) & pratulis.' },
@@ -5531,10 +5531,10 @@ function renderSkpkTabContent() {
       </tr>
     `).join('');
 
-    const pcgTotal = (SKPK_DATA.finance.muridCount || 16) * (SKPK_DATA.finance.pcgRate || 100);
+    const pcgTotal = (SKPK_DATA.finance.muridCount || 17) * (SKPK_DATA.finance.pcgRate || 100);
     const pcgSpent = (SKPK_DATA.finance.pcgItems || []).reduce((s, it) => s + (Number(it.price || 0) * Number(it.qty || 0)), 0);
-    const bmpTotal = (SKPK_DATA.finance.muridCount || 16) * (SKPK_DATA.finance.bmpRate || 3) * (SKPK_DATA.finance.bmpDays || 200);
-    const bkkpTotal = (SKPK_DATA.finance.muridCount || 16) * (SKPK_DATA.finance.bkkpRate || 25);
+    const bmpTotal = (SKPK_DATA.finance.muridCount || 17) * (SKPK_DATA.finance.bmpRate || 3) * (SKPK_DATA.finance.bmpDays || 200);
+    const bkkpTotal = (SKPK_DATA.finance.muridCount || 17) * (SKPK_DATA.finance.bkkpRate || 25);
 
     const monthsHdr = ['1','2','3','4','5','6','7','8','9','10','11','12'].map(m => `<th style="text-align:center; width:26px;">${m}</th>`).join('');
     const renderMatrixRows = (list) => list.map((row, idx) => `
@@ -5686,13 +5686,13 @@ function renderSkpkTabContent() {
             </table>
           </div>
           <div>
-            <div style="font-size:0.8rem; font-weight:800; color:#4c1d95; margin-bottom:5px;">Anggaran Belanjawan Prasekolah (${SKPK_DATA.finance.muridCount || 16} Murid)</div>
+            <div style="font-size:0.8rem; font-weight:800; color:#4c1d95; margin-bottom:5px;">Anggaran Belanjawan Prasekolah (${SKPK_DATA.finance.muridCount || 17} Murid)</div>
             <table style="font-size:0.74rem;">
               <thead><tr><th>Jenis Peruntukan</th><th style="text-align:right;">Peruntukan</th><th style="text-align:right;">Belanja</th></tr></thead>
               <tbody>
-                <tr><td><strong>PCG Prasekolah</strong> (16 × RM100.00)</td><td style="text-align:right;">RM ${pcgTotal.toFixed(2)}</td><td style="text-align:right;">RM ${pcgSpent.toFixed(2)}</td></tr>
-                <tr><td><strong>BMP Prasekolah</strong> (16 × RM3.00 × 200 Hari)</td><td style="text-align:right;">RM ${bmpTotal.toFixed(2)}</td><td style="text-align:right;">RM ${Number(SKPK_DATA.finance.bmpSpent || 0).toFixed(2)}</td></tr>
-                <tr><td><strong>BKKP Prasekolah</strong> (16 × RM25.00)</td><td style="text-align:right;">RM ${bkkpTotal.toFixed(2)}</td><td style="text-align:right;">RM ${(SKPK_DATA.finance.bkkpItems || []).reduce((s,x)=>s+Number(x.amt||0),0).toFixed(2)}</td></tr>
+                <tr><td><strong>PCG Prasekolah</strong> (17 × RM100.00)</td><td style="text-align:right;">RM ${pcgTotal.toFixed(2)}</td><td style="text-align:right;">RM ${pcgSpent.toFixed(2)}</td></tr>
+                <tr><td><strong>BMP Prasekolah</strong> (17 × RM3.00 × 200 Hari)</td><td style="text-align:right;">RM ${bmpTotal.toFixed(2)}</td><td style="text-align:right;">RM ${Number(SKPK_DATA.finance.bmpSpent || 0).toFixed(2)}</td></tr>
+                <tr><td><strong>BKKP Prasekolah</strong> (17 × RM25.00)</td><td style="text-align:right;">RM ${bkkpTotal.toFixed(2)}</td><td style="text-align:right;">RM ${(SKPK_DATA.finance.bkkpItems || []).reduce((s,x)=>s+Number(x.amt||0),0).toFixed(2)}</td></tr>
               </tbody>
             </table>
             <div style="font-size:0.8rem; font-weight:800; color:#4c1d95; margin:8px 0 5px 0;">Senarai Aset Mengikut 4 Ruang Utama (${allAssets.length} Item)</div>
@@ -7044,11 +7044,11 @@ let savedOprList = [
     title: 'PROGRAM ORIENTASI, TRANSISI & SAMBUTAN HARI LAHIR MURID PRASEKOLAH BESTARI SESI 2027',
     date: '16 Februari 2027 (Isnin)',
     time: '8:00 Pagi – 11:30 Pagi • Kelas Prasekolah Bestari',
-    target: '16 Orang Murid Prasekolah Bestari & Ibu Bapa/Penjaga (100%)',
+    target: '17 Orang Murid Prasekolah Bestari & Ibu Bapa/Penjaga (100%)',
     anjuran: 'Unit Prasekolah Bestari & Permuafakatan Ibu Bapa (DK4 SKPK 2.0)',
     obj: '1. Membantu penyesuaian sosioemosi murid prasekolah dalam persekitaran pembelajaran kelas yang kondusif dan menyeronokkan.\n2. Mengukuhkan hubungan silaturahim antara murid, guru, PPM dan ibu bapa melalui aktiviti kelas bersepadu.',
-    summary: 'Program kelas dimulakan dengan sesi suai kenal, penerokaan sudut pusat pembelajaran (Literasi, Kognitif & Manipulatif), aktiviti berkumpulan serta sesi ramah mesra bersama ibu bapa dan penjaga dengan penglibatan aktif 16 orang murid.',
-    strength: '• Kehadiran dan komitmen murid serta ibu bapa mencapai 100% (16/16 murid) dengan kerjasama padu Guru Prasekolah dan PPM.\n• Susun atur ruang kelas dan bahan bantu mengajar yang menarik berjaya merangsang keyakinan dan minat murid.',
+    summary: 'Program kelas dimulakan dengan sesi suai kenal, penerokaan sudut pusat pembelajaran (Literasi, Kognitif & Manipulatif), aktiviti berkumpulan serta sesi ramah mesra bersama ibu bapa dan penjaga dengan penglibatan aktif 17 orang murid.',
+    strength: '• Kehadiran dan komitmen murid serta ibu bapa mencapai 100% (17/17 murid) dengan kerjasama padu Guru Prasekolah dan PPM.\n• Susun atur ruang kelas dan bahan bantu mengajar yang menarik berjaya merangsang keyakinan dan minat murid.',
     weakness: '• Masa sesi interaksi berkumpulan agak terhad kerana perlu diselaraskan dengan jadual rutin harian kelas prasekolah.',
     improvement: '• Menyediakan stesen aktiviti kelas yang lebih berfokus mengikut kumpulan umur 4+ dan 5+ bagi melancarkan pergerakan murid.',
     photoSide: 'right',
@@ -7062,11 +7062,11 @@ let savedOprList = [
     title: 'PROGRAM AMALI PEMAKANAN SIHAT & PENYEDIAAN MENU BERKHASIAT (PINGGAN SIHAT MALAYSIA)',
     date: '18 Mac 2027 (Khamis)',
     time: '8:30 Pagi – 11:00 Pagi • Ruang Makan & Dapur Prasekolah Bestari',
-    target: '16 Orang Murid Prasekolah Bestari (Umur 4+ & 5+)',
+    target: '17 Orang Murid Prasekolah Bestari (Umur 4+ & 5+)',
     anjuran: 'Unit Prasekolah Bestari (Peruntukan Lebihan BMP • DK5 PS 3 & PS 4 SKPK 2.0)',
     obj: '1. Mendedahkan murid prasekolah kepada konsep pemakanan seimbang (Suku-Suku Separuh) dan kepentingan pengambilan buah-buahan serta sayur-sayuran.\n2. Melatih kemahiran motor halus, kebersihan diri sebelum/selepas makan serta adab menghidang dan mengemas peralatan makan sendiri.',
     summary: 'Murid dibimbing oleh Guru Prasekolah dan PPM mengenal pasti kumpulan makanan berkhasiat sebelum melaksanakan amali penyediaan sandwic sihat dan salad buah. Murid turut mempraktikkan jadual bertugas menghidang makanan, membaca doa makan dan membersihkan ruang makan secara beradab.',
-    strength: '• Semua 16 orang murid sangat teruja dan berjaya menyediakan hidangan sihat sendiri mengikut langkah keselamatan dan kebersihan yang ditetapkan.\n• Menggunakan sumber lebihan peruntukan Bantuan Makanan Prasekolah (BMP) secara optimum serta menepati piawaian SKPK 2.0 (DK5 PS 3 & PS 4).',
+    strength: '• Semua 17 orang murid sangat teruja dan berjaya menyediakan hidangan sihat sendiri mengikut langkah keselamatan dan kebersihan yang ditetapkan.\n• Menggunakan sumber lebihan peruntukan Bantuan Makanan Prasekolah (BMP) secara optimum serta menepati piawaian SKPK 2.0 (DK5 PS 3 & PS 4).',
     weakness: '• Murid kohort umur 4+ memerlukan bimbingan tambahan semasa mengendalikan peralatan memotong plastik dan menyusun peralatan di sinki.',
     improvement: '• Membahagikan murid kepada 4 kumpulan kecil dengan gandingan murid 5+ sebagai pembimbing rakan sebaya semasa sesi amali pemakanan.',
     photoSide: 'right',
@@ -7093,7 +7093,7 @@ function applyOprTemplatePreset(type) {
     document.getElementById('oprTitle').value = '';
     document.getElementById('oprDate').value = '';
     document.getElementById('oprTime').value = '8:00 Pagi – 11:30 Pagi • Kelas Prasekolah Bestari';
-    document.getElementById('oprTarget').value = '16 Orang Murid Prasekolah Bestari';
+    document.getElementById('oprTarget').value = '17 Orang Murid Prasekolah Bestari';
     document.getElementById('oprAnjuran').value = 'Unit Prasekolah Bestari, SK Pasir Kubu';
     document.getElementById('oprObj').value = '1. \n2. ';
     document.getElementById('oprSummary').value = '';
@@ -7308,12 +7308,12 @@ async function runOcrScan() {
     outBox.value = `NAMA PROGRAM: ${cleanName} - PRASEKOLAH BESTARI
 TARIKH: 09 Disember 2027
 MASA & TEMPAT: 8:30 Pagi – 11:30 Pagi • Kelas Prasekolah Bestari
-SASARAN: 16 Orang Murid Prasekolah Bestari
+SASARAN: 17 Orang Murid Prasekolah Bestari
 OBJEKTIF:
 1. Meningkatkan penguasaan kemahiran asas murid prasekolah secara menyeronokkan.
 2. Memupuk kerjasama dan sahsiah terpuji selaras Kurikulum Prasekolah 2026.
 RINGKASAN AKTIVITI:
-Aktiviti dijalankan mengikut perancangan RPH dengan penglibatan aktif kesemua 16 murid Prasekolah Bestari.`;
+Aktiviti dijalankan mengikut perancangan RPH dengan penglibatan aktif kesemua 17 murid Prasekolah Bestari.`;
     statusEl.textContent = 'Imbasan imej selesai. Sila semak/kemaskini teks dan klik "Isi Automatik Ke Tapak OPR".';
   } catch (err) { barEl.style.width = '100%'; }
 }
@@ -7364,7 +7364,7 @@ const MONTHS_FULL = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai
 // Bilangan hari persekolahan setiap bulan (Jan-Dis 2027 - boleh ubah)
 let SCHOOL_DAYS_2027 = [20, 18, 21, 20, 19, 16, 22, 21, 19, 21, 18, 10];
 
-// Data kehadiran bulanan bagi 16 murid dikosongkan sepenuhnya kerana Sesi 2027 belum bermula
+// Data kehadiran bulanan bagi 17 murid dikosongkan sepenuhnya kerana Sesi 2027 belum bermula
 let ATTENDANCE_DATA = {
   'PRS-2601': Array(12).fill(null),
   'PRS-2602': Array(12).fill(null),
@@ -7559,7 +7559,7 @@ function fillFullAttendanceForMonth() {
   if (qMurid) openParentPortalById(qMurid);
   const stEl = document.getElementById('idmeUploadStatus');
   stEl.style.display = 'block';
-  stEl.textContent = `Semua 16 murid telah ditandakan hadir penuh (${sDays}/${sDays} hari) bagi bulan ${MONTHS_FULL[mIdx]} 2027.`;
+  stEl.textContent = `Semua 17 murid telah ditandakan hadir penuh (${sDays}/${sDays} hari) bagi bulan ${MONTHS_FULL[mIdx]} 2027.`;
 }
 
 async function handleIdmeUpload(evt) {
@@ -8028,7 +8028,7 @@ function buildSmartOfflineOprContent(title, target, anjuran, keywords, existingS
       summary: `Program ${title} telah berjaya menyemarakkan semangat cintakan tanah air dalam kalangan ${target}. Murid terlibat secara menyeluruh dalam aktiviti nyanyian lagu patriotik, penghasilan kraf Jalur Gemilang serta pertandingan bertema kebangsaan dengan sokongan padu daripada ibu bapa.`
     },
     kesihatan: {
-      obj: `1. Meningkatkan kesedaran murid tentang amalan penjagaan kebersihan diri, pemakanan sihat dan keselamatan diri (Modul PEERS & DK5 SKPK 2.0).\n2. Memberi pendedahan praktikal kepada murid tentang langkah pencegahan penyakit serta prosedur keselamatan kecemasan di prasekolah.\n3. Memastikan tahap kesihatan dan kesejahteraan fizikal kesemua 16 murid dipantau secara berkala.`,
+      obj: `1. Meningkatkan kesedaran murid tentang amalan penjagaan kebersihan diri, pemakanan sihat dan keselamatan diri (Modul PEERS & DK5 SKPK 2.0).\n2. Memberi pendedahan praktikal kepada murid tentang langkah pencegahan penyakit serta prosedur keselamatan kecemasan di prasekolah.\n3. Memastikan tahap kesihatan dan kesejahteraan fizikal kesemua 17 murid dipantau secara berkala.`,
       summary: `Aktiviti ${title} telah dilaksanakan dengan kerjasama ${anjuran} melibatkan ${target}. Murid dibimbing secara amali mengenai amalan kebersihan dan keselamatan harian, sekali gus mencapai objektif pembudayaan amalan 3K (Kebersihan, Kesihatan dan Keselamatan) di Prasekolah Bestari.`
     },
     ibubapa: {
@@ -8060,7 +8060,7 @@ function buildSmartOfflineOprContent(title, target, anjuran, keywords, existingS
 
 async function generateOprWithGemini(mode = 'both') {
   const title = document.getElementById('oprTitle').value.trim() || 'Aktiviti Prasekolah Bestari';
-  const target = document.getElementById('oprTarget').value.trim() || '16 Orang Murid Prasekolah Bestari';
+  const target = document.getElementById('oprTarget').value.trim() || '17 Orang Murid Prasekolah Bestari';
   const anjuran = document.getElementById('oprAnjuran').value.trim() || 'Unit Prasekolah Bestari';
   const keywords = document.getElementById('geminiOprKeywords').value.trim();
   const currentObj = document.getElementById('oprObj').value.trim();
@@ -8201,7 +8201,7 @@ let SURAT_DATA = [
     agensi: 'Kementerian Pendidikan Malaysia / JPN Perak',
     tarikhTerima: '2026-06-15',
     tarikhLaksana: 'Jun – Julai 2026',
-    catatan: 'Jawatankuasa Pemilihan Murid • 16 Murid Sesi 2027 Diluluskan (Fail B)'
+    catatan: 'Jawatankuasa Pemilihan Murid • 17 Murid Sesi 2027 Diluluskan (Fail B)'
   },
   {
     id: 'SRT-01',
@@ -8242,7 +8242,7 @@ let SURAT_DATA = [
     agensi: 'Pejabat Kesihatan Daerah Perak Tengah',
     tarikhTerima: '2027-03-02',
     tarikhLaksana: '10 Mac 2027 & 21 Julai 2027',
-    catatan: 'Cikgu Nurul Hayati & PPM Azhani • 16/16 murid diperiksa'
+    catatan: 'Cikgu Nurul Hayati & PPM Azhani • 17/17 murid diperiksa'
   },
   {
     id: 'SRT-05',
@@ -8533,7 +8533,7 @@ let FAIL_PENGURUSAN_DATA = [
       { text: 'vi. Profil Guru Prasekolah dan PPM', done: true },
       { text: 'vii. Penganugerahan / Pengiktirafan', done: true },
       { text: 'viii. Cetakan Laporan Standard Kualiti Prasekolah Kebangsaan (SKPK 2.0)', done: true },
-      { text: 'ix. Senarai Nama Murid Tahun Semasa (16 Murid)', done: true },
+      { text: 'ix. Senarai Nama Murid Tahun Semasa (17 Murid)', done: true },
       { text: 'x. Akta Pendidikan 1996 (Akta 550) & Surat Siaran KPM Bil. 4/2025 (GP Pengurusan Prasekolah Edisi 2025)', done: true }
     ]
   },
@@ -8605,12 +8605,12 @@ let FAIL_PENGURUSAN_DATA = [
   {
     code: 'FAIL-F',
     shortCode: 'F',
-    title: 'Fail Profil Murid (16 Murid)',
+    title: 'Fail Profil Murid (17 Murid)',
     color: 'linear-gradient(135deg, #4f46e5, #9333ea)',
     linkedView: 'profil',
     linkedLabel: 'Buka Portfolio & Profil Murid',
     items: [
-      { text: 'i. Maklumat / Dokumen Asas Murid dan Ibu Bapa / Penjaga (16/16 Lengkap)', done: true },
+      { text: 'i. Maklumat / Dokumen Asas Murid dan Ibu Bapa / Penjaga (17/17 Lengkap)', done: true },
       { text: 'ii. Borang Permohonan Kemasukan Prasekolah & Surat Terima Tawaran', done: true },
       { text: 'iii. Dokumen Kesihatan Murid, Rekod Imunisasi & Pengukuran BMI KKM', done: true },
       { text: 'iv. Portfolio Pentaksiran / Perkembangan Murid & Hasil Kerja Murid', done: true }
@@ -9512,13 +9512,13 @@ let savedKertasKerjaList = [
     title: 'KERTAS CADANGAN PROGRAM AMALI PEMAKANAN SIHAT & PINGGAN SIHAT MALAYSIA PRASEKOLAH BESTARI',
     tarikh: '18 Mac 2027 (Khamis)',
     masa: '8:30 Pagi – 11:00 Pagi • Kelas & Ruang Makan Prasekolah Bestari',
-    sasaran: '16 Orang Murid Prasekolah Bestari (Umur 4+ & 5+), Guru Prasekolah & PPM',
+    sasaran: '17 Orang Murid Prasekolah Bestari (Umur 4+ & 5+), Guru Prasekolah & PPM',
     sumber: 'Lebihan Bantuan Makanan Prasekolah (BMP)',
     rasional: 'Pemakanan seimbang merupakan asas penting dalam pertumbuhan fizikal dan perkembangan kognitif kanak-kanak prasekolah. Program amali ini dirangka bagi memberi pengalaman pembelajaran bermakna kepada murid Prasekolah Bestari selaras dengan Kurikulum Prasekolah 2026 serta piawaian SKPK 2.0 (Dimensi Kualiti 5: Kesihatan, Pemakanan dan Keselamatan).',
     objektif: '2.1 Memperkenalkan konsep pemakanan seimbang Suku-Suku Separuh (Pinggan Sihat Malaysia) kepada murid prasekolah.\n2.2 Melatih kemahiran motor halus, kebersihan diri dan amalan adab sebelum, semasa dan selepas makan.\n2.3 Mengoptimumkan penggunaan lebihan peruntukan Bantuan Makanan Prasekolah (BMP) untuk aktiviti pembelajaran kelas.',
     jawatankuasa: 'Pengerusi : Guru Besar, SK Pasir Kubu\nTimbalan Pengerusi : Penolong Kanan Pentadbiran / PK HEM\nPenyelaras / Setiausaha : Nurul Hayati Binti Abdul Manan (Guru Prasekolah Bestari)\nAJK Pelaksana & Penyediaan : Azhani Binti Mohd Yunus (Pembantu Pengurusan Murid N22)',
     tentatif: '8:30 pagi : Taklimat keselamatan, kebersihan tangan & pengenalan Piramid Makanan\n9:00 pagi : Amali penyediaan menu sihat berkumpulan (Sandwic Berkhasiat & Salad Buah)\n10:00 pagi : Adab menghidang, bacaan doa makan & jamuan bersama\n10:45 pagi : Mengemas ruang makan, refleksi PdP & bersurai',
-    bajet: 'Roti bijirin penuh, telur, salad & keju | 4 set | 65.00\nBuah-buahan segar (tembikai, epal, anggur) & yogurt | 1 set | 55.00\nPeralatan pakai buang mesra alam & apron murid | 16 unit | 40.00',
+    bajet: 'Roti bijirin penuh, telur, salad & keju | 4 set | 65.00\nBuah-buahan segar (tembikai, epal, anggur) & yogurt | 1 set | 55.00\nPeralatan pakai buang mesra alam & apron murid | 17 unit | 40.00',
     penutup: 'Diharapkan program ini dapat mencapai objektif yang digariskan serta memberi impak positif terhadap amalan pemakanan sihat murid Prasekolah Bestari. Segala pertimbangan dan kelulusan daripada pihak Tuan Guru Besar amatlah dihargai.'
   }
 ];
@@ -9599,48 +9599,48 @@ function runKertasKerjaBotPreset(type) {
       title: 'KERTAS CADANGAN PROGRAM ORIENTASI & TRANSISI MURID PRASEKOLAH BESTARI SESI 2027',
       tarikh: '16 Februari 2027 (Isnin)',
       masa: '8:00 Pagi – 11:30 Pagi • Kelas Prasekolah Bestari, SK Pasir Kubu',
-      sasaran: '16 Orang Murid Prasekolah Bestari & Ibu Bapa / Penjaga',
+      sasaran: '17 Orang Murid Prasekolah Bestari & Ibu Bapa / Penjaga',
       sumber: 'Peruntukan PCG Prasekolah / Sumbangan Permuafakatan',
       rasional: 'Hari orientasi dan minggu transisi merupakan langkah awal yang penting bagi membantu murid prasekolah menyesuaikan diri dengan persekitaran sekolah, rakan sebaya, Guru Prasekolah dan Pembantu Pengurusan Murid (PPM) secara positif.',
       objektif: '2.1 Membantu penyesuaian sosioemosi murid prasekolah dalam suasana bilik darjah yang ceria dan selamat.\n2.2 Memberi taklimat pelaksanaan Kurikulum Prasekolah 2026, pentaksiran IPPK serta peraturan prasekolah kepada ibu bapa.\n2.3 Mengeratkan hubungan pemuafakatan antara pihak sekolah dengan ibu bapa (SKPK 2.0 DK4).',
       tentatif: '8:00 pagi : Pendaftaran murid & ibu bapa di Kelas Prasekolah Bestari\n8:30 pagi : Ucapan aluan Guru Besar SK Pasir Kubu & taklimat Guru Prasekolah\n9:30 pagi : Sesi suai kenal & penerokaan pusat pembelajaran murid\n10:30 pagi : Kudapan pagi (Menu Standard BMP) & bersurai',
-      bajet: 'Fail peribadi murid, tanda nama & alat tulis orientasi | 16 set | 80.00\nBahan cetakan brosur panduan & buku program ibu bapa | 20 naskhah | 30.00',
+      bajet: 'Fail peribadi murid, tanda nama & alat tulis orientasi | 17 set | 80.00\nBahan cetakan brosur panduan & buku program ibu bapa | 20 naskhah | 30.00',
       penutup: 'Semoga pelaksanaan program ini dapat membina keyakinan diri murid sejak hari pertama persekolahan dan mendapat kelulusan daripada pihak pentadbir SK Pasir Kubu.'
     },
     pemakanan: {
       title: 'KERTAS CADANGAN PROGRAM AMALI PEMAKANAN SIHAT & PINGGAN SIHAT MALAYSIA PRASEKOLAH BESTARI',
       tarikh: '18 Mac 2027 (Khamis)',
       masa: '8:30 Pagi – 11:00 Pagi • Kelas & Ruang Makan Prasekolah Bestari',
-      sasaran: '16 Orang Murid Prasekolah Bestari (Umur 4+ & 5+), Guru Prasekolah & PPM',
+      sasaran: '17 Orang Murid Prasekolah Bestari (Umur 4+ & 5+), Guru Prasekolah & PPM',
       sumber: 'Lebihan Bantuan Makanan Prasekolah (BMP)',
       rasional: 'Pemakanan seimbang merupakan asas penting dalam pertumbuhan fizikal dan perkembangan kognitif kanak-kanak prasekolah. Program amali ini dirangka bagi memberi pengalaman pembelajaran bermakna kepada murid Prasekolah Bestari selaras dengan Kurikulum Prasekolah 2026 serta piawaian SKPK 2.0 (DK5: Kesihatan, Pemakanan dan Keselamatan).',
       objektif: '2.1 Memperkenalkan konsep pemakanan seimbang Suku-Suku Separuh (Pinggan Sihat Malaysia) kepada murid prasekolah.\n2.2 Melatih kemahiran motor halus, kebersihan diri dan amalan adab sebelum, semasa dan selepas makan.\n2.3 Mengoptimumkan penggunaan lebihan peruntukan Bantuan Makanan Prasekolah (BMP) untuk aktiviti pembelajaran kelas.',
       tentatif: '8:30 pagi : Taklimat keselamatan, kebersihan tangan & pengenalan Piramid Makanan\n9:00 pagi : Amali penyediaan menu sihat berkumpulan (Sandwic Berkhasiat & Salad Buah)\n10:00 pagi : Adab menghidang, bacaan doa makan & jamuan bersama\n10:45 pagi : Mengemas ruang makan, refleksi PdP & bersurai',
-      bajet: 'Roti bijirin penuh, telur, salad & keju | 4 set | 65.00\nBuah-buahan segar (tembikai, epal, anggur) & yogurt | 1 set | 55.00\nPeralatan pakai buang mesra alam & apron murid | 16 unit | 40.00',
+      bajet: 'Roti bijirin penuh, telur, salad & keju | 4 set | 65.00\nBuah-buahan segar (tembikai, epal, anggur) & yogurt | 1 set | 55.00\nPeralatan pakai buang mesra alam & apron murid | 17 unit | 40.00',
       penutup: 'Diharapkan program ini dapat mencapai objektif yang digariskan serta memberi impak positif terhadap amalan pemakanan sihat murid Prasekolah Bestari. Segala pertimbangan dan kelulusan daripada pihak Tuan Guru Besar amatlah dihargai.'
     },
     sukaneka: {
       title: 'KERTAS CADANGAN KEJOHANAN SUKANEKA & SAMBUTAN HARI KANAK-KANAK PRASEKOLAH BESTARI',
       tarikh: '14 Oktober 2027 (Khamis)',
       masa: '8:00 Pagi – 11:30 Pagi • Padang & Dataran SK Pasir Kubu',
-      sasaran: '16 Orang Murid Prasekolah Bestari',
+      sasaran: '17 Orang Murid Prasekolah Bestari',
       sumber: 'Bantuan Kokurikulum Prasekolah (BKKP)',
       rasional: 'Aktiviti fizikal dan sukaneka merupakan medium terbaik untuk merangsang perkembangan motor kasar, koordinasi mata-tangan serta semangat kesukanan murid prasekolah selaras dengan Bidang Fizikal & Kesejahteraan Diri (KP2026).',
       objektif: '2.1 Meningkatkan kemahiran motor kasar, keseimbangan dan ketangkasan fizikal murid prasekolah.\n2.2 Memupuk semangat kerjasama berpasukan, keyakinan diri dan nilai murni dalam kalangan murid.\n2.3 Mengiktiraf bakat dan potensi murid sempena Sambutan Hari Kanak-Kanak.',
       tentatif: '8:00 pagi : Senamrobik ceria & memanaskan badan\n8:30 pagi : Acara sukaneka berkumpulan (4 stesen permainan)\n10:00 pagi : Rehat & jamuan makan murid\n10:30 pagi : Penyampaian hadiah & sijil penyertaan semua murid',
-      bajet: 'Peralatan sukaneka & bahan aktiviti stesen | 1 pakej | 60.00\nHadiah galakan & cenderamata semua murid (16 orang) | 16 unit | 90.00',
+      bajet: 'Peralatan sukaneka & bahan aktiviti stesen | 1 pakej | 60.00\nHadiah galakan & cenderamata semua murid (17 orang) | 17 unit | 90.00',
       penutup: 'Sokongan dan kelulusan daripada Tuan Guru Besar amatlah diharapkan bagi menjayakan program kecemerlangan kokurikulum murid Prasekolah Bestari ini.'
     },
     lawatan: {
       title: 'KERTAS CADANGAN PROGRAM LAWATAN SAMBIL BELAJAR PRASEKOLAH BESTARI SK PASIR KUBU',
       tarikh: '19 Ogos 2027 (Khamis)',
       masa: '8:00 Pagi – 2:00 Petang • Perpustakaan Awam & Taman Pendidikan',
-      sasaran: '16 Orang Murid Prasekolah Bestari, Guru Prasekolah & PPM',
+      sasaran: '17 Orang Murid Prasekolah Bestari, Guru Prasekolah & PPM',
       sumber: 'Bantuan Kokurikulum Prasekolah (BKKP) & Sumbangan Ibu Bapa',
       rasional: 'Pembelajaran luar bilik darjah memberi pendedahan dunia sebenar kepada kanak-kanak prasekolah untuk meneroka persekitaran, memperkaya kosa kata serta meningkatkan kemahiran sosial dan disiplin diri.',
       objektif: '2.1 Memberi pengalaman pembelajaran kontekstual di luar bilik darjah kepada murid Prasekolah Bestari.\n2.2 Memupuk minat membaca, sifat ingin tahu dan kecintaan terhadap alam sekitar.\n2.3 Melatih murid mematuhi peraturan keselamatan semasa bergerak dalam kumpulan.',
       tentatif: '8:00 pagi : Berkumpul di SK Pasir Kubu, taklimat keselamatan & bertolak\n9:30 pagi : Lawatan berpandu & aktiviti bercerita interaktif\n11:30 pagi : Makan tengah hari & solat / pengurusan diri\n1:00 petang : Bertolak pulang ke SK Pasir Kubu',
-      bajet: 'Pengangkutan bas sekolah berpermit | 1 buah | 150.00\nTiket masuk & kit aktiviti pendidikan murid | 16 murid | 80.00',
+      bajet: 'Pengangkutan bas sekolah berpermit | 1 buah | 150.00\nTiket masuk & kit aktiviti pendidikan murid | 17 murid | 80.00',
       penutup: 'Besarlah harapan kami agar permohonan lawatan sambil belajar ini mendapat kelulusan daripada pihak Tuan Guru Besar.'
     }
   };
@@ -9679,7 +9679,7 @@ Pulangkan jawapan dalam format JSON sah sahaja tanpa markdown:
   "rasional": "Perenggan pendahuluan dan rasional program selaras Kurikulum Prasekolah 2026 & SKPK 2.0.",
   "objektif": "2.1 ...\n2.2 ...\n2.3 ...",
   "tentatif": "8:00 pagi : ...\n9:00 pagi : ...\n10:30 pagi : ...",
-  "bajet": "Perkara 1 | 16 unit | 80.00\nPerkara 2 | 1 set | 50.00",
+  "bajet": "Perkara 1 | 17 unit | 80.00\nPerkara 2 | 1 set | 50.00",
   "penutup": "Perenggan penutup memohon kelulusan Guru Besar SK Pasir Kubu."
 }`;
       const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
@@ -9710,9 +9710,9 @@ Pulangkan jawapan dalam format JSON sah sahaja tanpa markdown:
   const upperTitle = promptIdea.toUpperCase().startsWith('KERTAS') ? promptIdea.toUpperCase() : `KERTAS CADANGAN ${promptIdea.toUpperCase()} PRASEKOLAH BESTARI`;
   document.getElementById('kkTitleInput').value = upperTitle;
   document.getElementById('kkRasionalInput').value = `Pelaksanaan ${promptIdea} merupakan inisiatif penting Unit Prasekolah Bestari, SK Pasir Kubu bagi memperkukuh perkembangan holistik murid (4+ dan 5+) dari aspek kognitif, bahasa, sosioemosi, fizikal dan nilai murni selaras dengan Kurikulum Prasekolah 2026 serta instrumen SKPK 2.0.`;
-  document.getElementById('kkObjektifInput').value = `2.1 Memberi pendedahan dan pengalaman pembelajaran bersepadu kepada 16 orang murid Prasekolah Bestari melalui ${promptIdea}.\n2.2 Memupuk keyakinan diri, kerjasama berpasukan dan sahsiah terpuji dalam kalangan murid.\n2.3 Memperkukuh jalinan kerjasama antara pihak sekolah, PPM dan komuniti/ibu bapa SK Pasir Kubu.`;
+  document.getElementById('kkObjektifInput').value = `2.1 Memberi pendedahan dan pengalaman pembelajaran bersepadu kepada 17 orang murid Prasekolah Bestari melalui ${promptIdea}.\n2.2 Memupuk keyakinan diri, kerjasama berpasukan dan sahsiah terpuji dalam kalangan murid.\n2.3 Memperkukuh jalinan kerjasama antara pihak sekolah, PPM dan komuniti/ibu bapa SK Pasir Kubu.`;
   document.getElementById('kkTentatifInput').value = `8:00 pagi : Pendaftaran murid & taklimat ringkas aktiviti di Kelas Prasekolah Bestari\n8:30 pagi : Pelaksanaan aktiviti utama ${promptIdea} secara berkumpulan\n10:00 pagi : Rehat & kudapan pagi (Menu Standard Prasekolah)\n10:30 pagi : Sesi penyampaian penghargaan, rumusan PdP & bersurai`;
-  document.getElementById('kkBajetInput').value = `Bahan aktiviti & peralatan program ${promptIdea} | 16 murid | 80.00\nHadiah galakan & sijil penyertaan murid | 16 unit | 48.00`;
+  document.getElementById('kkBajetInput').value = `Bahan aktiviti & peralatan program ${promptIdea} | 17 murid | 80.00\nHadiah galakan & sijil penyertaan murid | 17 unit | 48.00`;
   document.getElementById('kkPenutupInput').value = `Diharapkan kertas cadangan ${promptIdea} ini mendapat pertimbangan dan kelulusan daripada pihak Tuan Guru Besar SK Pasir Kubu demi kecemerlangan murid Prasekolah Bestari.`;
   syncKertasKerjaPreview();
   statusEl.textContent = 'Kertas kerja lengkap berjaya dicipta!';
